@@ -1,0 +1,100 @@
+
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage{todonotes}
+\usepackage{tikz}
+
+\usetikzlibrary{shapes.geometric, arrows}
+\setmainlanguage{english}
+\setotherlanguage{persian}
+\newfontfamily\persianfont[Script=Arabic]{Amiri} % Amiri is a font that supports Persian and is available on Overleaf
+
+\geometry{margin=3cm}
+\graphicspath{{./images}}
+
+
+\newcommand\ainote[1]{\textcolor{green}{[AI: #1]}}
+\newcommand\arnote[1]{\textcolor{blue}{AR: #1}}
+
+
+\title{
+Analyzing Propaganda on Twitter Around The Women.Life.Freedom Movement}
+\vspace{20mm}
+\author{Ali Rahimi 
+    {\and}  
+     \vspace{20mm}
+\includegraphics[width=50mm,scale=0.5]{umlogo.png}
+{\and}
+  \vspace{25mm}Department of Advanced Computing Sciences
+    {\and} 
+      \vspace{5mm}  Maastricht University
+    {\and} 
+Netherlands}
+      \vspace{50mm} 
+\date{August 2023}
+
+
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\thispagestyle{empty}
+
+
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+
+\textit{
+This work is dedicated to the memory of Mahsa Amini, Nika Shahkarami, and Sarina Esmaeilzadeh. Mahsa, a young woman of just 22, faced an untimely death after being detained by the "Morality Police" for improper Hijab. Her tragic passing ignited the Women.Life.Freedom movement. Nika and Sarina, only 16, fearlessly took to the streets to join in the cries of Women.Life.Freedom, but their lives were tragically cut short. Their voices, now silent, still echo in our minds, serving as a stark reminder of the human struggle for basic rights.  May their courage inspire us to seek truth and justice relentlessly.
+}
+\end{center}
+\vfill % equivalent to \vspace{\fill}
+
+\newpage
+
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_intro}
+
+\input{sections/02_preliminaries} \label{sec:preliminaries}
+
+\input{sections/03_methodology}
+
+\input{sections/04_dataset}
+% \section{Dataset}
+
+
+
+\input{sections/06_analysis}
+
+
+
+% \input{sections/05_deadend}
+
+\section{Discussions and Conclusions}
+
+
+
+
+
+
+
+\bibliographystyle{plain}
+
+\bibliography{ref.bib}
+
+\end{document}

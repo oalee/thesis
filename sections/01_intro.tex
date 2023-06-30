@@ -1,0 +1,111 @@
+
+
+\section{Notes}
+
+
+Objectives: 
+\begin{itemize}
+    \item Main: identify propaganda techniques (strategies?) in Twitter discussions around the "Woman. Life. Freedom" movement in Iran 2022--2023. 
+    \item Or: identify propaganda techniques in multilingual text
+\end{itemize}
+
+Methodology: train on labeled PTC propaganda dataset. Compare with other techniques/models from the PTC submissions. Maybe also compare with chatGPT's performance. \ainote{Do we need human annotations/verifications?}
+
+
+Research questions?:
+\begin{enumerate}
+    \item Can large language models generalize data labeling across languages in the context of propaganda texts?
+    \item Can we use LLMs for propaganda classification tasks by predicting tokens, and do they have better accuracy compared to previous models
+    
+    
+\end{enumerate}
+
+\textbf{To do for 29/06}:
+\begin{enumerate}
+    \item topic processing, data analysis of trends, hashtag keywords (we abandoned the labeling effort for now)
+    \item (basic data analysis + NLP mainstream) 
+    \item write text with results and interpretations on the data analysis part; (perhaps in section~\ref{sec:methodology})
+    \item training the LLAMMA on the PTC dataset to show how it works; generating explanations and the reasoning for decisions on labels;  -- is this a "dead end" or is it something to extract from this experience/these results? \ainote{is this something that can lead to a paper in MISDOOM?}
+\end{enumerate}
+
+
+\textbf{To do for 21/06}:
+\begin{enumerate}
+\item by the 21/06 we know if we continue with labeling or we change tactics. Danger is to be stuck due to lack of resources. 
+    \item continue labeling. Change the methodology of labeling by labeling multiple tweets from the same type of propaganda. That would reduce the manual amount of work -- success metric number of labels per unit of time. 
+    \item write about dataset, labeling process, tweet selection for labeling. 
+    \item if in 2 weeks from now (end of June), LLM-based learning does not work well enough, than we use a mixed approach for labeling data (keywords + LLMs). 
+\end{enumerate}
+
+
+
+\textbf{Timeline} \arnote{to do this}: 
+\begin{enumerate}
+
+    \item PTC Training - 14/06 
+
+
+    \item Labeling data
+
+    \begin{itemize}
+        \item Validating labels - 14/06
+        \item Keep adding labels - 30/06
+        \item Training on this dataset - 14/06
+    \end{itemize}
+
+
+    \item Writing and documenting methodology
+    \begin{itemize}
+        \item Data collection, preprocessing
+        \item Data labeling methodology
+        \item Training and experimental setup
+        \item Deadends (?)
+    \end{itemize}
+    % \item Clean/preprocess PTC dataset.
+    %    \begin{itemize}
+    %        \item Created Instruction dataset for PTC Task 3 (Predicting propaganda labels from sentences) - Done
+    %        \item Create a multi-purpose dataset for all PTC Tasks - 20/05
+    %        \item Define a new loss function for this specific task (?)  30/05
+    %        \item Add a new layer and change the architecture for direct classification
+    %    \end{itemize} 
+    % \item Training on PTC dataset
+    %     \begin{itemize}
+    %         \item Training on PTC Task 3 instruction - 24/05
+    %         \item Training on PTC General task - 30/05
+    %     \end{itemize}
+    % \item Training unsupervised sentence embedding model
+    %     \begin{itemize}
+    %         \item Training a tokenizer - Done
+    %         \item Training unsupervised sentence embedding model with TSDAE (Tranformer-based Denoising AutoEncoder) - 30/05
+    %         \item Visualize the results and cluster sentences - 30/05
+    %     \end{itemize}
+        
+    \item Detect networks
+    \begin{itemize}
+        \item Retweet network
+        \item Coordinated network activity
+    \end{itemize}
+    
+\end{enumerate}
+
+\section{Introduction}
+
+In today's interconnected world, social media platforms have emerged as a powerful force, reshaping how individuals communicate, engage in activism, and raise awareness about various issues on social media platforms \cite{castells2015networks}. Their power in shaping individual perceptions, influencing public opinion, and fostering activism on various issues is indisputable \cite{castells2015networks}. While the transformative impact of social media has opened new avenues for disseminating information and mobilizing support for different causes, it has also given rise to new challenges, particularly in the form of misinformation and propaganda \cite{woolley2017computational}.
+
+\subsection{Problem Statement}
+The rampant spread of propaganda on social media platforms such as Twitter poses a considerable challenge for individuals, societies, and governments worldwide \cite{woolley2017computational}. This form of digital manipulation has been shown to sway public opinion, affect decision-making processes, and even alter political outcomes, as evidenced in the recent cases of the U.S. Presidential Election and the Brexit referendum \cite{allcott2017social,shevtsov2021identification}. Existing research has unveiled the tip of this iceberg, underscoring the deleterious effects of unregulated information flow on these platforms \cite{wardle2017information}. Despite the growing awareness of the problem, further research is still needed to understand the mechanisms of propaganda on social media and mitigate its effects on individuals and society.
+
+
+\subsection{Motivation}
+
+The motivation for this study stems from the recognition of social media platforms as double-edged swords; on one hand, they serve as powerful tools for empowering marginalized voices, fostering international dialogue, and mobilizing for social and political change. Conversely, their global reach and relative anonymity also provide fertile ground for the spread of propaganda and misinformation, which can undermine these very advantages \cite{castells2015networks}.
+
+The Women.Life.Freedom movement, emanating from Iran's heavily censored media environment and stringent socio-political climate, presents a compelling case to examine these dichotomies. As a profound embodiment of digital activism and women's rights advocacy, it offers unique insights into the interaction between movements striving for social change and the pervasive phenomenon of online propaganda. Consequently, analyzing the dynamics of propaganda within this context assumes significant importance \cite{kermani2023mahsaamini}. 
+
+This study is further motivated by the considerable potential of Artificial Intelligence (AI) in illuminating these complexities. With its capacity to process vast amounts of data, AI can decipher trends and relationships otherwise elusive to conventional methodologies. In an arena like social media, marked by an overwhelming volume of information and intricate propaganda mechanisms, AI offers promising opportunities for in-depth exploration \cite{woolley2017computational}.
+
+Despite increasing awareness about propaganda's influence on social media-driven movements, comprehensive AI-based research in this realm remains sparse, particularly in the context of ongoing movements like Women.Life.Freedom. This research aims to fill this void, providing insights that can inform activists, policymakers, and digital platform designers. By harnessing the capabilities of AI, this study seeks to chart a detailed landscape of propaganda within the Women.Life.Freedom movement, uncover its key actors and strategies and gauge its impact on the movement's trajectory. 
+
+
+\subsection{Research Question}
+

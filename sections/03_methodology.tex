@@ -1,0 +1,153 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Research Design}
+
+This study employs a mixed-methods research design to investigate the dynamics of propaganda within the Women.Life.Freedom movement on Twitter. By integrating qualitative and quantitative data, the mixed-methods approach allows for a more comprehensive understanding of the issue under study. Specifically, this research investigates propaganda techniques using different analytical approaches, including social network analysis, hashtag analysis, keyword and bag-of-words analysis, and timeline analysis.
+
+
+\subsection{Data Collection}
+
+\subsubsection{Data Sources and Tools}
+
+This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape, a Python library that scrapes Twitter data without the need for API access (see \url{https://github.com/JustAnotherArchivist/snscrape}). 
+In addition to Twitter data, this study integrates the Propaganda Technique Corpus (PTC), a secondary source encompassing a multilingual dataset with annotations of propaganda techniques.
+
+
+
+\subsubsection{Data Collection Process}
+
+For data collection, tweets containing specific Persian-language search queries were scraped to identify a relevant subset of Twitter users engaged in or affected by the movement. The search queries include \textpersian{“زن زندگی آزادی”} (translated as “Women Life Freedom”) and \textpersian{“مرد میهن آبادی”} (translated as “Men Homeland Prosperity”). These queries were employed as they are emblematic of the lexicon recurrently used in discussions and propaganda pertinent to the movement. These queries were used to scrape tweets on the 5th of April, 2023, leading to the identification of a pool of 465579 users. Subsequently, the complete timelines of these users were collected between the 5th of April to the 17th of April, 2023. %, to capture a comprehensive view of the discourse and interactions within this community. 
+Consequently, the dataset contains posts from \ainote{earliest post} to \ainote({last date}.
+
+% The search queries were collected on the 5th of April, 2023, and 465579 user's timelines were collected from the 5th of April to the 17th of April, 2023.   
+
+The rationale behind selecting these specific queries for gathering a user pool is based on the understanding that these terms are integral to the discourse surrounding the Women.Life.Freedom movement and are employed by a diverse array of Twitter users. Notably, while activists and supporters of the movement use these terms, they are also employed by other entities, such as state-associated propagandists and various political factions. These groups often use these terms to interact with, influence, or respond to the movement. By using these terms as queries, the data collection process can capture a representative pool of Twitter users actively engaging with the movement or its themes, either in support or otherwise. This enables the study to include a wide spectrum of perspectives and dynamics that reflect the complex environment in which the Women.Life.Freedom movement operates.
+
+% While the data was scraped across the users' entire timelines, the analysis is specifically concentrated on posts made between September 2022 and May 2023. This temporal focus was chosen to ensure a contemporary and targeted analysis of the propaganda mechanisms related to the movement.
+% The investigation into these search queries aspires to illuminate the diverse and often convoluted propaganda mechanisms operating within and around the Women.Life.Freedom movement.
+
+
+
+\subsection{Social Network Analysis}
+
+% The network nodes are defined as users and edges are defined when users share the same hashtag. The number of shared hashtags determines the weight of an edge. The Leiden algorithm is then applied to find communities with the same hashtags and identify the most frequently used hashtags within each community.
+
+The network in this study is modeled as a bipartite graph, where nodes represent users and hashtags, and edges are constructed when a user utilizes a particular hashtag. The weight of an edge is determined by the frequency of a user using a specific hashtag.
+
+\subsubsection{Cluster and Hashtag Identification}
+This step involves clustering the data and identifying hashtags from clusters to enable data analysis.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Perform clustering of the dataset, grouping similar data points together.
+\item Extract the most frequently used hashtags from each cluster.
+\item Analyze the extracted hashtags to identify propaganda-related content, trends, and topics.
+\end{itemize}
+
+\subsubsection{Pre-Existing Propaganda Networks}
+This step involves chronologically analyzing the data to examine the spread of propaganda-related hashtags from 2020-01-01 to 2022-09-14, and further investigating the impact of pre-existing propaganda networks on the movement.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Arrange data chronologically, focusing on the period since 2020-01-01.
+\item Analyze the spread of propaganda-related hashtags and their distribution across user networks.
+\item Investigate pre-existing propaganda networks and assess their influence on the movement.
+\end{itemize}
+
+\subsubsection{Labeling Propaganda Techniques}
+Once the clusters and hashtags are identified, they will be labeled according to the propaganda technique they represent, if applicable.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Review the identified clusters and most frequently used hashtags.
+\item Assign appropriate labels based on the propaganda technique utilized.
+\item Investigate relationships between labels and clusters.
+\end{itemize}
+
+\subsubsection{Super Spreader and Node Analysis}
+This step will identify and analyze influential and well-liked users and nodes spreading specific propaganda techniques for their roles in propaganda dissemination.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Explore the dataset to identify users with high levels of influence and a propensity for labeled propaganda techniques.
+\item Analyze the context in which influential users share specific words or themes.
+\item Assess the potential impact of the identified users on the overall spread of propaganda.
+\end{itemize}
+
+
+
+\subsubsection{Propaganda Keyword Mining}
+
+Propaganda Keyword Mining is a tailored approach to identify and analyze instances of propaganda by examining specific keywords and phrases in the text data. This method focuses on the occurrence of keywords that are pre-identified and labeled as specific propaganda techniques and associates these keywords with the corresponding user nodes in the graph.
+
+\textit{Procedure for Propaganda Keyword Mining:}
+\begin{itemize}
+\item Identify a set of keywords relevant to the study, specifically those that are labeled as particular propaganda techniques.
+\item Search for and count the occurrences of these pre-identified keywords within the dataset.
+\item Analyze the context in which these keywords are used, considering their relationship with the identified propaganda techniques.
+\item Associate the identified keywords and their occurrences with the corresponding user nodes in the graph, revealing users propagating these techniques.
+\item Label the identified instances within tweets and user nodes according to the specific propaganda techniques.
+% \item Additionally, compile a dataset of hate speech and degrading language towards targeted individuals. Identify and classify instances of name-calling and labeling, and link them to the relevant user nodes in the graph.
+\end{itemize}
+
+
+\subsection{Timeline Analysis}
+
+Timeline analysis examines the temporal aspect of the data. It involves arranging data points chronologically to observe trends, patterns, and changes over time. In the context of this study, it helps in understanding how propaganda techniques evolve and identifying significant events that might have influenced them.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Arrange data chronologically.
+\item Identify key events, messages, or changes in the dataset over time.
+\item Analyze trends and patterns concerning the temporal dimension.
+\end{itemize}
+
+
+\subsubsection{Root Analysis of Propaganda Slogans}
+Finally, root analysis of propaganda slogans (hashtags) will be conducted to trace their origins and development.
+
+\textit{Procedure:}
+\begin{itemize}
+\item Identify prevalent propaganda slogans from the dataset.
+\item Trace the origins of the identified slogans by examining their first occurrences and any potential precursors.
+\item Analyze the development of the slogans over time, identifying variations and adaptations.
+\item Assess the contextual factors that contributed to the creation and spread of the slogans.
+\end{itemize}
+
+
+
+% \subsection{Experimental Setting}
+% All the source code this study uses is available on GitHub\footnote{\url{https://github.com/oalee/twitterds}}. The study uses framework of Mate\footnote{\url{https://github.com/ilex-paraguariensis/yerbamate/}} for structing and modularizing hte project. Mate sets and modular structure to python project, and makes modules, such as the analysis module of this study sharabale and installable across projects. Computionations are done locally or on DSRI cluster.
+
+
+\subsection{Generating Propaganda Technique Corpus (PTC) Explanations With GPT3.5 }
+
+While the Propaganda Technique Corpus (PTC) is already labeled, further processing was conducted to generate explanations for the labels, which can be beneficial for training and improving model performance. Multiple explanations of the same input has been generated with GPT3.5, as a data augmentation method that would help the model learn different representation of the explanations.
+
+\begin{enumerate}
+\item \textbf{Initialization with Chain of Thought Prompt}: Similar to the process for Twitter data labeling, ChatGPT was primed with a Chain of Thought prompt to provide context regarding the study and the nature of the data contained in the PTC. The model was instructed to focus on generating explanations for the given propaganda labels.
+
+
+\item \textbf{Processing and Generating Explanations}: For each PTC entry, the text and its labels were provided to ChatGPT. The model was requested to generate an explanation for each label, describing how the label applies to the given text.
+
+\item \textbf{Storing Enhanced Data}: The generated explanations, along with the original text and labels, were compiled into an enhanced version of the PTC. This enriched dataset, with texts, labels, and explanations, was stored for further analysis and model training.
+
+\end{enumerate}
+
+This enhancement of the PTC can be viewed as a form of data augmentation. The inclusion of explanations for each label adds an informative layer to the dataset, offering greater context and insights into the manifestation of propaganda techniques in the text. Additionally, this augmentation has the potential to serve as a step toward explainable classification, where models do not merely assign labels but also provide rationales for their decisions. It is important to note that employing these explanations in an explainable classification system requires further research, particularly to assess the validity and usefulness of the explanations generated by ChatGPT.
+
+\subsubsection{Training the Model}
+
+The LLaMA 7B and 13B language models were utilized during the training phase. These models are designed to predict the probability of subsequent tokens given the prior ones in a sequence. We harnessed these pre-trained capabilities, along with the architecture of instruction-based models, to formulate the training data as follows:
+
+\begin{enumerate}
+
+\item \textbf{Structuring the Training Data}: Each instance in the training data was assembled to include an instruction, the input text, and the corresponding labels and explanations as the anticipated output. This setup essentially guided the model in executing the propaganda technique labeling task. A unique aspect of this training structure is that it prepared the model to predict a JSON output with two specific keys: 'labels', an array of strings, and 'explanation', a string. Moreover, as an augmentation to this training, the model was also trained to predict only the 'labels' in a JSON format, without the 'explanation'.
+
+
+\item \textbf{Fine-Tuning the Model}: The LLaMA 7B and 13B models were fine-tuned using this uniquely structured dataset, including Explanation Augmented PTC and Twitter data versions. The fine-tuning was conducted within the framework of casual language modeling, with the model's objective remaining the prediction of the subsequent tokens in the sequence. 
+
+\end{enumerate}
+
+By employing the Explanation Augmented PTC dataset in the training phase, we guided the model to predict a JSON object containing two keys: 'labels' and 'explanation'. This holistic approach enabled the model to assign labels and provide accompanying explanations, making the labeling process more comprehensive and explainable.

@@ -1,0 +1,30 @@
+
+
+\subsection{Labeling Twitter Data}
+
+A custom web application was developed for labeling the Twitter dataset, which communicated with OpenAI's ChatGPT API for semantic analysis and labeling assistance. The labeling process utilized the following algorithm:
+
+\begin{enumerate}
+    \item \textbf{Initialization with Chain of Thought Prompt}: The ChatGPT model is initially provided with a "Chain of Thought" prompt. This prompt includes the context of the study, an explanation of the propaganda labels to be identified, and a request for acknowledgment from the model. The model is expected to reply with "..." to indicate that it has understood the instructions.
+    
+    \item \textbf{Processing and Labeling Tweets}: Each tweet is fed to the ChatGPT model, which is requested to output a JSON file with the following fields:
+    \begin{itemize}
+        \item \texttt{translation}: English translation of the tweet.
+        \item \texttt{explanation}: Explanation of any propaganda techniques identified and the predicted labels.
+        \item \texttt{labels}: Propaganda labels, if any.
+        \item \texttt{positive\_target}: Targets that the tweet supports or promotes.
+        \item \texttt{negative\_target}: Targets that the tweet undermines or criticizes.
+        \item \texttt{objectives}: The objectives or aims of the propaganda, if identifiable.
+    \end{itemize}
+    The ChatGPT API is called repeatedly until a valid JSON is returned. If the output is not a valid JSON, a prompt informing the model that the output was not valid and a request for a valid JSON is sent back.
+    
+    \item \textbf{Automatic Re-evaluation by ChatGPT}: Once a valid JSON response is received, an automatic re-evaluation prompt is sent to ChatGPT. This prompt asks ChatGPT to self-criticize and revise any potential mistakes in the response.
+    
+    \item \textbf{Human Validation and Revision}: In the web application, a human labeler reviews the ChatGPT model's response, including any revisions made during the automatic re-evaluation. The labeler has the option to validate the response as correct, send a prompt to the model to correct any issues, or manually correct the issues themselves.
+    
+    \item \textbf{Storing the Validated Data}: Once the human labeler is satisfied with the labeling and the ChatGPT model has undergone re-evaluation, the validated data is stored in JSON format for further analysis.
+\end{enumerate}
+
+The outlined methodology was ultimately not pursued further due to a critical flaw in its design. During a two-week period, more than 350 tweets were labeled using this approach. However, this process necessitates a consensus among multiple data labelers. The lack of a collective decision-making mechanism posed significant challenges, causing the abandonment of this approach.
+
+In a similar endeavor, an entity-based sentiment analysis task was conducted. This involved determining the sentiment of a tweet towards a specific person or entity, and accordingly assigning explanation and various labels. Although the new method exhibited potential, it ran into the same hurdle. The methodology required the human validation of labels, which necessitates agreement among multiple labelers. The absence of a robust mechanism for collective validation once again led to the discontinuation of this approach.

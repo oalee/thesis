@@ -1,0 +1,116 @@
+
+\section{Datasets}
+
+
+\subsection{Explaination Augmented Propaganda Techniques Corpus (ExAug-PTC)}
+
+Dataset \cite{EMNLP19DaSanMartino}
+
+% \subsection{Propaganda Detection in Arabic shared task at WANLP}
+
+% Dataset \cite{propaganda-detection:WANLP2022-overview}
+
+
+\subsection{Iranian Tweetersphere Dataset}
+
+The dataset for this study includes 465,579 users and over 1 billion tweets and retweets.  Several visualizations provide insights into the dataset, such as user account creation dates and tweet volumes from new users. Figure \ref{fig:user-all} depicts the distribution of tweets for users. Figure \ref{fig:user-year-creation} shows a surge in user account creation after the movement began in September 2022. Figure \ref{fig:user-month-creation} offers a more granular perspective, highlighting an increase in account creation following the movement's initiation. Lastly, Figure \ref{fig:new-user-tweet} reveals that over 50\% of new users are relatively inactive, contributing fewer than 100 tweets.
+
+
+\subsubsection{Open Hashtag Dataset}
+While the complete dataset can't be distributed entirely due to Twitter's regulatory restrictions, a subset of the dataset encompassing anonymized user identifiers and their corresponding usage of hashtags per day is made publicly available online. This approach ensures the results of this research remain reproducible. \arnote{Can we share (anonymized) userIds and Hashtags?}
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{sections/images/distributions/user_tweet.png}
+    \caption{Distribution of Tweets for All Users}
+    \label{fig:user-all}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{sections/images/user_date_year.png}
+\caption{Yearly User Account Creation Dates Distribution.}
+\label{fig:user-year-creation}
+\end{figure}
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{sections/images/user_date_month_year.png}
+\caption{Monthly User Account Creation Dates Distribution Post-September 2022. }
+\label{fig:user-month-creation}
+\end{figure}
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{sections/images/distributions/new_users_tweet_distribution.png}
+\caption{Tweet Distribution Among New Users, Created After 2022-09-16}
+\label{fig:new-user-tweet}
+\end{figure}
+
+
+\subsection{Top Hashtags }
+Figure \ref{fig:top_25_hashtags} provides a graphical representation of the top 25 most frequently used hashtags in the time span from January 1, 2022, to May 1, 2023. A more detailed exploration is offered in Table \ref{table:top_20_hashtags}, where the top 20 hashtags from this period are listed alongside their respective counts and English translations.
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Hashtag} & \textbf{Count} & \textbf{English Translation} \\
+\hline
+\textpersian{مهسا امینی} & 73,409,255 & Mahsa Amini \\
+\hline
+OpIran & 19,736,001 & Op Iran \\
+\hline
+\textpersian{اعتصابات سراسری} & 14,456,105 & Nationwide Strikes \\
+\hline
+MahsaAmini & 13,588,991 & Mahsa Amini \\
+\hline
+IRGCterrorists & 6,625,876 & IRGC Terrorists \\
+\hline
+Mahsa\_Amini & 3,750,085 & Mahsa Amini \\
+\hline
+\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarmi \\
+\hline
+IranRevolution & 1,779,720 & Iran Revolution \\
+\hline
+\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
+\hline
+\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
+\hline
+\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi \\
+\hline
+StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
+\hline
+\textpersian{اعتراضات سراسری} & 1,176,858 & Nationwide Protests \\
+\hline
+Oplran & 1,140,946 & Op Iran \\
+\hline
+\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
+\hline
+\textpersian{جاویدشاه} & 958,202 & Eternal King\\
+\hline
+\textpersian{مهساامینی} & 951,496 & Mahsa Amini \\
+\hline
+mahsaamini & 869,485 & Mahsa Amini \\
+\hline
+\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi \\
+\hline
+\textpersian{کیرم تو بیت رهبری} & 813,663 & Vulgar Insult to Leadership (Khamenei) \\
+\hline
+\end{tabular}
+\caption{The 20 most prevalent hashtags between January 1, 2022, and May 1, 2023, along with their English translations and usage frequency.}
+\label{table:top_20_hashtags}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{sections/images/top_hashtags_1-25.png}
+    \caption{Frequency distribution of the top 25 hashtags used by users from January 1, 2022, to May 1, 2023.}
+    \label{fig:top_25_hashtags}
+\end{figure}
