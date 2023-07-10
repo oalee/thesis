@@ -12,164 +12,90 @@ Mate provides a structured and modular approach to Python projects, allowing for
 \subsection{Network Analysis}
 
 
-\subsubsection{Pre-Existing Propaganda Networks}
 
-The network analysis of hashtags used on social media platforms reveals the existence of eight communities formed between January 1, 2022, and September 14, 2022, before the period referred to as "Before Mahsa." These communities were identified using Leiden clustering, which took into account the top 1500 hashtags during this period and all the users that used these hashtags.
 
-Figure \ref{fig:pie-before} provides an overview of the distribution of these communities. The subsequent figures (\ref{fig:wordcloud-before-people}, \ref{fig:wordcloud-before-monarchy}, \ref{fig:wordcloud-before-mek}, \ref{fig:wordcloud-before-ir}) provide word clouds representing the most commonly used hashtags within specific communities.
+\subsubsection{Hashtag Activities of Pre-Existing Propaganda Networks}
 
-In more detail, community 0 (labelled "The People") has hashtags primarily in Farsi, representing a general Iranian populace. Community 1 (labelled "Monarchy") focuses on hashtags related to the Iranian monarchy, while community 2 (labelled "MEK") contains hashtags associated with the Mujahedin-e Khalq, an Iranian political–militant organization. Community 3 (labelled "Islamic Republic's") includes hashtags related to the current Islamic Republic.
+This section analyzes the hashtag activities of the network clusters identified before Mahsa, from January 1, 2022, to September 14, 2022. The same network clusters are also examined after Mahsa, from September 14, 2022, to April 17, 2023.
+Eight distinct communities were identified using Leiden clustering based on the top 1500 hashtags and all users who used these hashtags. Figure \ref{fig:pie-before} provides an overview of these communities. The subsequent figures (from Figure \ref{fig:wordcloud-community-0} to Figure \ref{fig:wordcloud-community-7}) offer word clouds that represent the most commonly used hashtags within each community before and after Mahsa. 
 
-Community 4 consists of Arabic and English hashtags, with an unclear affiliation. Community 5 is characterized by hashtags related to NFT (Non-Fungible Tokens), implying a group of crypto enthusiasts or digital artists. Community 6 represents the BTS community, which is a fanbase for the Korean pop group BTS. The seventh community is relatively small and the affiliation remains unclear due to the mixed nature of the top hashtags.
+Communitywise analysis reveals that the dominant theme across all communities after Mahsa was the \#MahsaAmini hashtag. Nationwide strikes were a prevalent theme in most communities.
 
-\begin{figure}[h!]
+
+In analyzing the hashtag activities before and after Mahsa, anomalies are observed. Interestingly, within communities 0 ("The People") and 2 ("MEK"), we notice a slight emergence of the slogan "At your service Khamenei" — an emblem of the Islamic Republic's propaganda network. In a similar vein, within community 1 ("Monarchy"), the slogan "Death To Oppressor, whether shah or leader" — usually associated with MEK — appeared modestly.
+
+These observations bring attention to the nuanced limitations of network clustering based on user and hashtag nodes. While this methodology does allow for the identification of prevalent slogans and hashtags across different propaganda networks, its precision in categorizing the number of each cluster or in validating a user's cluster membership is not completely reliable. However, despite these statistical overlaps, the dominating ideological themes within each community seem to hold their ground largely unaffected. 
+
+\include{sections/06_images_0}
+
+
+\subsubsection{In-Depth Network Analysis Through Refined Clustering}
+
+Addressing the issue of overlapping ideological slogans necessitated a more nuanced approach to our network analysis. We therefore applied a refinement technique that prioritized edges connecting unique ideological hashtags. This technique emphasizes the importance of edges that connect individual users to unique ideological or 'propaganda' hashtags, in an attempt to capture the nuances of ideological diffusion accurately. Here, 'edges' refer to the interactions or relationships connecting two nodes within the network - a user and a hashtag. A strategic emphasis was placed on assigning higher 'weights' to these edges. In this context, 'weight' is a metric that encapsulates the significance or intensity of a connection.
+
+By assigning augmented weights to edges connecting users to distinctive ideological hashtags, we elevated these interactions' importance within the context of the network analysis. This enhanced prioritization facilitates a more robust identification and tracking of the propagation of distinct ideologies or propaganda within the graph.
+Upon applying the Leiden algorithm to the newly formed graph, with its distinct edge weight assignment, we successfully isolated 16 discrete communities, each characterized by its unique ideological hashtags. Seven detected communities were of considerable size and distinctly discernible within the network. In contrast, though identifiable, the remaining communities were not as noticeable owing to their smaller size.
+
+Figure \ref{fig:pie-finetuned} visually illustrates the outcomes of this refined clustering process. It delineates the relative sizes and distributions of these communities. Figures \ref{fig:wordcloud-community-finetune-0} to \ref{fig:wordcloud-community-finetune-7} provide word clouds that signify the most frequently used hashtags within each of these prominent communities. The relative sizes of the words within these clouds correspond to the frequency of their usage, thereby giving us a window into the key themes and topics that dominate conversations within each community.
+
+
+The notable communities identified in the refined network are listed below:
+
+\begin{enumerate}
+\item Community 0: Grassroots Activists (People)
+\item Community 1: Islamic Republic Network
+\item Community 2: Multinational Activists
+\item Community 3: Kpop Fans
+\item Community 4: NFT Enthusiasts
+\item Community 5: Monarchy Network
+\item Community 6: MEK Network
+\item Community 7: ReStart Network
+\end{enumerate}
+
+\include{sections/06_images_1}
+
+With fine-tuning and edge weight adjustments, the network analysis provides a more refined categorization of the communities based on their ideological themes and hashtag activities. The word clouds offer valuable insights into each community's prevalent topics, discussions, and ideologies.
+
+\subsubsection{Analysis of Top 50 Hashtags Across Key Communities}
+
+This segment focuses on visualizing the utilization of the top 50 hashtags before Mahsa in five significant communities: 0, 1, 5, 6, and 7. Figure \ref{fig:top-hashtags-community-0} to \ref{fig:top-hashtags-community-7} represents the percentage of users engaging with the top 50 hashtags in each community. Each plot corresponds to a specific community, showcasing the prevalent hashtags within that group. This representation also facilitates the comparison of hashtag usage trends among the different communities.
+
+\begin{figure}[htbp]
 \centering
+\includegraphics[width=\textwidth]{sections/images/community_finetune/top_hashtag/graph_0_0.png}
+\caption{Usage Distribution of Top 50 Hashtags in Community 0}
+\label{fig:top-hashtags-community-0}
+\end{figure}
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.5\textwidth]{sections/images/network_before/output.png}
-\caption{Distribution of Network Clusters Prior to Mahsa's Involvement: This pie chart visualizes the proportion of various network clusters before Mahsa became involved. It gives an overview of the relative sizes and distributions of the different communities within the network.}
-\label{fig:pie-before}
+\includegraphics[width=\textwidth]{sections/images/community_finetune/top_hashtag/graph_0_1.png}
+\caption{Usage Distribution of Top 50 Hashtags in Community 1}
+\label{fig:top-hashtags-community-1}
 \end{figure}
 
 \begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_0.png}
-        \caption{Hashtags in original language}
-        \label{fig:wordcloud-before-people-origin}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_0.0_en.png}
-        \caption{Hashtags in English}
-        \label{fig:wordcloud-before-people-en}
-    \end{subfigure}
-\caption{Top Hashtags Used by The People's Community: This word cloud represents the most frequently used hashtags by community 0, labeled as "The People." It provides insight into the key topics and sentiments prevalent within this group.}
-    \label{fig:wordcloud-before-people}
-\end{figure}
-
-% \begin{figure}
-% \centering
-% \includegraphics[width=0.8\textwidth]{sections/images/network_before/community_0.png}
-% \caption{Top Hashtags Used by The People's Community: This word cloud represents the most frequently used hashtags by community 0, labeled as "The People." It provides insight into the key topics and sentiments prevalent within this group.}
-% \label{fig:wordcloud-before-people}
-% \end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_1.png}
-        \caption{Hashtags in original language}
-        \label{fig:wordcloud-before-monarchy-origin}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_1.0_en.png}
-        \caption{Hashtags in English}
-        \label{fig:wordcloud-before-monarchy-en}
-    \end{subfigure}
-\caption{Prevalent Hashtags within the Monarchy Community: This word cloud displays the top hashtags used within the Monarchy community (community 1). The size of the words corresponds to the frequency of their use, thus illustrating the primary themes and concerns of this community.}
-\label{fig:wordcloud-before-monarchy}
-\end{figure}
-
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_2.png}
-        \caption{Hashtags in original language}
-        \label{fig:wordcloud-before-mek-origin}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_2.0_en.png}
-        \caption{Hashtags in English}
-        \label{fig:wordcloud-before-mek-en}
-    \end{subfigure}
-\caption{Top Hashtags Among the MEK Community: This word cloud presents the most frequently used hashtags within the MEK community (community 2). It encapsulates the central narratives and discourses promoted by this community.}
-\label{fig:wordcloud-before-mek}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_3.png}
-        \caption{Hashtags in original language}
-        \label{fig:wordcloud-before-ir-origin}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/network_before/community_3_en.png}
-        \caption{Hashtags in English}
-        \label{fig:wordcloud-before-ir-en}
-    \end{subfigure}
-\caption{Dominant Hashtags within the Islamic Republic's Community: This word cloud showcases the top hashtags prevalent within the Islamic Republic's community (community 3). It indicates the major subjects and ideologies that this community frequently discusses.}
-\label{fig:wordcloud-before-ir}
-\end{figure}
-
-
-\begin{figure}[h!]
 \centering
-
-\begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{sections/images/network_before/community_4.png}
-    \caption{Community 4: }
-    \label{fig:wordcloud-before-4}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{sections/images/network_before/community_5.png}
-    \caption{Community 5: }
-    \label{fig:wordcloud-before-5}
-\end{subfigure}
-\newline
-\begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{sections/images/network_before/community_6.png}
-    \caption{Community 6 }
-    \label{fig:wordcloud-before-6}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.45\textwidth}
-    \includegraphics[width=\textwidth]{sections/images/network_before/community_7.png}
-    \caption{Community 7: }
-    \label{fig:wordcloud-before-7}
-\end{subfigure}
-
-\caption{ Top Hashtags in Communities 4, 5, 6, and 7.}
-\label{fig:wordcloud-before-communities_4_5_6_7}
-
+\includegraphics[width=\textwidth]{sections/images/community_finetune/top_hashtag/graph_0_5.png}
+\caption{Usage Distribution of Top 50 Hashtags in Community 5}
+\label{fig:top-hashtags-community-5}
 \end{figure}
 
- % \subsection{Top Hashtag Timeline WordCloud Visualization and Analysis}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sections/images/community_finetune/top_hashtag/graph_0_6.png}
+\caption{Usage Distribution of Top 50 Hashtags in Community 6}
+\label{fig:top-hashtags-community-6}
+\end{figure}
 
-% The top 200 hashtags from 2022-01-01 to 2023-04-16 are visualized and analyzed in this section. Before 2022-09-14 (Hospitalization of Mahsa Amini) the analysis is done monthly, and afterwards weekly. This can be used by running the module at \texttt{twitter/analysis/hashtag/top\_word\_cloud.ipynb}.
-
-% \subsubsection{2022-01-01 to 2022-01-31}
-% In this month, the most frequently used hashtag are related to BTS and KPOP culture, suggesting a influence of kpop to Iranian colture. Moreover, three hashtags prelevant to the sudy are identified here.  \textpersian{جاوید شاه} (Translated as "Eternal King"), is a slogan used to promote Monarchy and Reza Pahlavi specifically. 
-
-% \begin{figure}
-%     \centering
-%     \includegraphics[width=0.6\textwidth]{sections/images/hashtag_timeline/top_hashtags_wordcloud_2022-01-01_2022-01-31.png}
-%     \caption{Top Hashtags between on January 2022}
-%     \label{fig:january_2022_wordcloud}
-% \end{figure}
-
-
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{sections/images/community_finetune/top_hashtag/graph_0_7.png}
+\caption{Usage Distribution of Top 50 Hashtags in Community 7}
+\label{fig:top-hashtags-community-7}
+\end{figure}
 
 
-
-% \subsection{Social Analysis of the Iranian Twittersphere}
-
-% Having closely observed Twitter since the inception of the Women.Life.Freedom movement, I have witnessed the dynamic nature of the Iranian Twittersphere. In the early stages of the movement, a significant awareness campaign unfolded, driven by both the Iranian diaspora and the domestic population. The majority of individuals displayed determination and unity against the Islamic Republic, with public sentiment characterized by the use of loaded language directed at the regime, Sharia Law, mandatory hijab, and other related aspects.
-
-% Based on my observations, during the initial months of the movement, people exhibited a sense of unity that transcended political divisions. Politics did not play a significant role as the public was united under the common cause of the uprising and the need for change. The "Baraye" song by Shervin Hajipour particularly resonated with the public, encapsulating their reasons for participating in the movement. However, as time progressed, the regime sought to polarize the population and sow divisions among them.
-
-% The regime's operation on the Iranian Twittersphere can be observed through two distinct approaches. Firstly, some accounts transparently support the regime and seek to undermine the Women.Life.Freedom movement. These accounts actively propagate the regime's ideology and attempt to counter the narratives put forth by the movement. Secondly, some accounts pose opposition to the Islamic Republic but covertly aim to manipulate public sentiment and influence the population.
-
-% Several months into the movement, the public sentiment began to show variegation, with differing perspectives on the political direction for the future of Iran. The landscape saw the emergence of two dominant ideologies as alternatives to the Islamic Republic. Some individuals preferred a constitutional monarchy, with a mention of Reza Pahlavi, while others voiced support for establishing a republic in Iran. Additionally, a segment exhibited affinity towards leftist ideologies, particularly associated with the MEK (Mojahedin Khalq-e Iran), which historically combined communist and Islamic ideologies to oppose the Islamic Republic.
-
-% The MEK, however, has been a subject of varied public opinions, with certain reservations expressed regarding their objectives and methods.
-
-% Amidst this diversity in opinions and preferences, there is evidence suggesting that various factions, including the Islamic Republic, have been involved in attempts to exploit these differences. The Islamic Republic has seized this opportunity to exploit the polarization between these extreme ends of the political spectrum. The regime's cyber accounts strategically employ loaded language and positive messaging toward Reza Pahlavi and the concept of the monarchy while simultaneously disseminating conspiracy theories and undermining the credibility of other opposition figures, such as Masih Alinejad, Hamed Esmailion, and Abdullah Mohtadi.
 
 
 \include{sections/05_deadend}

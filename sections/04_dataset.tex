@@ -24,14 +24,14 @@ While the complete dataset can't be distributed entirely due to Twitter's regula
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.6\textwidth]{sections/images/distributions/user_tweet.png}
+    \includegraphics[width=0.5\textwidth]{sections/images/distributions/user_tweet.png}
     \caption{Distribution of Tweets for All Users}
     \label{fig:user-all}
 \end{figure}
 
 \begin{figure}[h!]
 \centering
-\includegraphics[width=0.6\textwidth]{sections/images/user_date_year.png}
+\includegraphics[width=0.5\textwidth]{sections/images/user_date_year.png}
 \caption{Yearly User Account Creation Dates Distribution.}
 \label{fig:user-year-creation}
 \end{figure}
@@ -39,18 +39,26 @@ While the complete dataset can't be distributed entirely due to Twitter's regula
 
 \begin{figure}[h!]
 \centering
-\includegraphics[width=0.6\textwidth]{sections/images/user_date_month_year.png}
+\includegraphics[width=0.5\textwidth]{sections/images/user_date_month_year.png}
 \caption{Monthly User Account Creation Dates Distribution Post-September 2022. }
 \label{fig:user-month-creation}
 \end{figure}
 
-
 \begin{figure}[h!]
 \centering
-\includegraphics[width=0.6\textwidth]{sections/images/distributions/new_users_tweet_distribution.png}
+\begin{subfigure}{0.45\textwidth}
+    \includegraphics[width=\textwidth]{sections/images/distributions/new_users_tweet_distribution.png}
+    \caption{Bar chart of users tweet count (log scale)}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.45\textwidth}
+    \includegraphics[width=\textwidth]{sections/images/new_user_tweets_distribution.png}
+    \caption{Pie chart of users tweet count}
+\end{subfigure}
 \caption{Tweet Distribution Among New Users, Created After 2022-09-16}
 \label{fig:new-user-tweet}
 \end{figure}
+
 
 
 \subsection{Top Hashtags }
@@ -93,7 +101,7 @@ Oplran & 1,140,946 & Op Iran \\
 \hline
 \textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
 \hline
-\textpersian{جاویدشاه} & 958,202 & Eternal King\\
+\textpersian{جاویدشاه} & 958,202 & Everlasting King\\
 \hline
 \textpersian{مهساامینی} & 951,496 & Mahsa Amini \\
 \hline
@@ -104,7 +112,7 @@ mahsaamini & 869,485 & Mahsa Amini \\
 \textpersian{کیرم تو بیت رهبری} & 813,663 & Vulgar Insult to Leadership (Khamenei) \\
 \hline
 \end{tabular}
-\caption{The 20 most prevalent hashtags between January 1, 2022, and May 1, 2023, along with their English translations and usage frequency.}
+\caption{The 20 most prevalent hashtags between January 1, 2022, and April 17, 2023, along with their English translations and usage frequency.}
 \label{table:top_20_hashtags}
 \end{table}
 
