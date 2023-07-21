@@ -2,6 +2,21 @@
 
 \section{Notes}
 
+\textbf{Discussions on the 19/07/2023}:
+\ainote{can you give me a clean draft with solid presentation of quantitative analysis of the datastet we have so far by end of Monday, 24. Also, draft some questions for Kermani for us to discuss. }
+\begin{itemize}
+
+    \item Clean up the outline and create a cleaned up draft
+    \item Plots:
+    \begin{enumerate}
+        \item Number of posts distribution -- might not match the number of followers
+        \item number of followers -- the distribution will be used to decide the cut-off of what you consider an influencer. 
+        \item distribution of mentions of some targets per user account  -- based on this, choose some accounts to zoom in. 
+        \item distribution of derogatory use of terms per target per account
+        \item connect the poisonous accounts in a network where connections are overlap in target or derogatory terms or something else?
+    \end{enumerate}
+    
+\end{itemize}
 
 \textbf{Story line proposal} as of 05/07/2023: use of Twitter for propaganda around ideological conflicts in Iran society; data analysis, a network-centric approach on the use of hashtags; with the advanceent of LLM tools there is more concern that propaganda will have cheap extra boost; we show that we can use the very same LLM-based tools to identify propaganda techniques and even educate/raise awareness for the public about them.  
 
@@ -11,7 +26,7 @@ Objectives:
     \item Or: identify propaganda techniques in multilingual text
 \end{itemize}
 
-Methodology: train on labeled PTC propaganda dataset. Compare with other techniques/models from the PTC submissions. Maybe also compare with chatGPT's performance. \ainote{Do we need human annotations/verifications?}
+Methodology: train on labeled PTC propaganda dataset. Compare with other techniques/models from the PTC submissions. Maybe also compare with chatGPT's performance. \ainote{Do we need human annotations/verification?}
 
 
 Research questions?:
@@ -20,6 +35,14 @@ Research questions?:
     \item Can we use LLMs for propaganda classification tasks by predicting tokens, and do they have better accuracy compared to previous models
     
     
+\end{enumerate}
+
+\textbf{Discussions on the 12/07/2023}:
+\begin{enumerate}
+\item table with keywords mapped onto political ideology
+\item we will eventually need an overview of the political context in Iran with the main characters as they appear in the corpus explained. This can wait until we understand what are the main discussion points. We need to be objective here.
+\item we discovered that we split the data by time (before and after Mahsa Amini) and by political ideology. We seem to ask questions in support of the hypothesis that hashtags are hijacked to drive polarization. \emph{How do we show this with data?} Apparently accounts that in the past supported one ideology seem to 
+\item \url{https://link.springer.com/article/10.1007/s10588-020-09322-9/tables/1}
 \end{enumerate}
 
 
@@ -53,55 +76,6 @@ Research questions?:
 
 
 
-\textbf{Timeline} \arnote{to do this}: 
-\begin{enumerate}
-
-    \item PTC Training - 14/06 
-
-
-    \item Labeling data
-
-    \begin{itemize}
-        \item Validating labels - 14/06
-        \item Keep adding labels - 30/06
-        \item Training on this dataset - 14/06
-    \end{itemize}
-
-
-    \item Writing and documenting methodology
-    \begin{itemize}
-        \item Data collection, preprocessing
-        \item Data labeling methodology
-        \item Training and experimental setup
-        \item Deadends (?)
-    \end{itemize}
-    % \item Clean/preprocess PTC dataset.
-    %    \begin{itemize}
-    %        \item Created Instruction dataset for PTC Task 3 (Predicting propaganda labels from sentences) - Done
-    %        \item Create a multi-purpose dataset for all PTC Tasks - 20/05
-    %        \item Define a new loss function for this specific task (?)  30/05
-    %        \item Add a new layer and change the architecture for direct classification
-    %    \end{itemize} 
-    % \item Training on PTC dataset
-    %     \begin{itemize}
-    %         \item Training on PTC Task 3 instruction - 24/05
-    %         \item Training on PTC General task - 30/05
-    %     \end{itemize}
-    % \item Training unsupervised sentence embedding model
-    %     \begin{itemize}
-    %         \item Training a tokenizer - Done
-    %         \item Training unsupervised sentence embedding model with TSDAE (Tranformer-based Denoising AutoEncoder) - 30/05
-    %         \item Visualize the results and cluster sentences - 30/05
-    %     \end{itemize}
-        
-    \item Detect networks
-    \begin{itemize}
-        \item Retweet network
-        \item Coordinated network activity
-    \end{itemize}
-    
-\end{enumerate}
-
 \section{Introduction}
 
 In today's interconnected world, social media platforms have emerged as a powerful force, reshaping how individuals communicate, engage in activism, and raise awareness about various issues on social media platforms \cite{castells2015networks}. Their power in shaping individual perceptions, influencing public opinion, and fostering activism on various issues is indisputable \cite{castells2015networks}. While the transformative impact of social media has opened new avenues for disseminating information and mobilizing support for different causes, it has also given rise to new challenges, particularly in the form of misinformation and propaganda \cite{woolley2017computational}.
@@ -121,5 +95,7 @@ This study is further motivated by the considerable potential of Artificial Inte
 Despite increasing awareness about propaganda's influence on social media-driven movements, comprehensive AI-based research in this realm remains sparse, particularly in the context of ongoing movements like Women.Life.Freedom. This research aims to fill this void, providing insights that can inform activists, policymakers, and digital platform designers. By harnessing the capabilities of AI, this study seeks to chart a detailed landscape of propaganda within the Women.Life.Freedom movement, uncover its key actors and strategies and gauge its impact on the movement's trajectory. 
 
 
-\subsection{Research Question}
+\subsection{Research Questions}
+
+
 
