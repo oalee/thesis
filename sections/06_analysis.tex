@@ -11,131 +11,142 @@ Mate provides a structured and modular approach to Python projects, allowing for
 
 \subsection{Network Analysis}
 
-\subsubsection{Initial Data Processing and Graph Construction}
+\subsubsection{Preliminary Clustering and Analysis}
 
-\ainote{it occurs to me that it depends on what we are looking at: propagandists or users possibly susceptible to propaganda? a propagandist will probably use some hashtags much more, thus we could prune a weighted network where the weight is the count of a particular hashtag use. If we want to use of the reach of propaganda, we might want to look at the emergence of hashtag use by some accounts -- when do they adopt it. }
+The initial analysis focused on two periods: from January 1, 2022, to September 14, 2022, labeled as "before Mahsa", and from September 14, 2023, to April 16, 2023, referred to as "after Mahsa". 
 
-\subsubsection{Preliminary Clustering}
+We found that using the top 1500 most frequently used hashtags led to forming distinct clusters, albeit with some ideological inconsistencies. Upon applying the Leiden algorithm for initial clustering on the constructed bipartite graph, we identified eight discernible communities, characterized by their associated hashtags (Figures \ref{fig:pie-before} through \ref{fig:wordcloud-community-7} provide visual representations of these communities and their associated top hashtags).
 
-The initial stage of our analysis involved gathering and processing Twitter data from January 1, 2022, to September 14, 2022, a timeframe designated as "before Mahsa". The period of September 14, 2023 to April 16, 2023 is referred to as "after Mahsa". The aim was to discern the contours of pre-existing propaganda networks within this phase before the surge of new users. 
-
-The data processing culminated in constructing a bipartite graph, involving two types of nodes: 'user nodes' signifying approximately 100,000 individual Twitter users, and 'hashtag nodes', corresponding to the top 1500 frequently used hashtags. Each user node established connections with various hashtag nodes with an edge weight of 1 if the user has used the hashtag in this period. Consequently, a user without using the top 1500 hashtags was excluded from the subsequent clustering. 
-
-With the graph constructed, we use the Leiden algorithm for initial clustering, leading to the emergence of eight discernible communities. These communities were characterized by the predominant themes derived from their associated hashtags (Figure \ref{fig:pie-before} visualizes the distribution of communities, \ref{fig:wordcloud-community-0} to Figure \ref{fig:wordcloud-community-7} visualized the world cloud of top hashtags used in these communities). This initial clustering revealed certain ideological overlaps and anomalies among the communities.
-
-Anomalies were detected by evaluating the hashtag activities before and after Mahsa. Within communities 0 and 2 (mostly associated with "MEK"), the slogan "At your service Khamenei" — a symbol of the Islamic Republic ideology — subtly emerged. Similarly, within community 1 (majorly associated with "Monarchy"), the slogan "Death To Oppressor, whether shah or leader" — typically affiliated with MEK and Left — appeared modestly.
+This initial clustering and analysis revealed ideological overlaps and anomalies among the communities, particularly evident when comparing the "before Mahsa" and "after Mahsa" periods. For example, within communities 0 and 2 (largely associated with "MEK" and Left), the slogan "At your service, O Khamenei"—a symbol of the Islamic Republic ideology—subtly emerged. Similarly, within community 1 (predominantly associated with "Monarchy"), the slogan "Death To Oppressor, whether shah or leader"—typically affiliated with "MEK" and the Left—appeared modestly.
 
 \include{sections/06_images_0}
- 
-\subsection{}
 
-\subsection{Activity Analysis of Propaganda Networks}
-\label{sec:activity_analysis}
+\subsection{Affiliation Identification}
+Through iterative testing and examination of the top 200 hashtags within each ideological group, it was determined that a threshold value of 5 (denoted as $\beta = 5$) provided the minimal value that yields the most consistent and accurate ideological affiliations. This threshold minimized ideological inconsistencies among users and was therefore adopted as the optimal value for our analysis.
 
-An analysis of the activities within the propaganda networks was conducted using the labels assigned to hashtags. This analysis was designed to understand temporal patterns in the network activities, based on two different metrics: the number of users using the associated hashtags on a monthly basis, and daily. The calculation of these activities relied on the associated ideological hashtags presented in Tables \ref{table:hashtagsDemocratsLeftMEK} to \ref{table:hashtagscontinuedShia}. Notably, due to similar contextual and ideological connotations, the terms 'Right', 'Nationalism', and 'Monarchy' were grouped under 'Monarchy', and 'Shia' and 'Islamic Republic' were also aggregated under 'Islamic Republic'.
+\include{sections/06_images_affiliation}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.75\textwidth]{sections/images/affilation_month.jpg}
-    \caption{Monthly Activity in Propaganda Networks: This plot showcases the number of users utilizing the associated hashtags each month. Clear temporal patterns and trends in the data can be observed, providing insights into how the use of propaganda hashtags fluctuates over time}
-    \label{fig:monthly_activity}
+
+\subsection{Influential Users Analysis}
+
+In this section, the calculated influence scores are analyzed to discern the influential actors within the dataset. We incorporate specific parameters for $\alpha$, $\beta$, and $\gamma$ as 0.5, 1, and 0.5, respectively, and set $\theta$ to 2.5%.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\textwidth]{sections/images/distributions/all_users_influence_scores.png}
+\caption{Distribution of Influence Scores}
+\label{fig:influence_score_distribution}
 \end{figure}
 
-Figure \ref{fig:monthly_activity} illustrates the number of users employing the associated hashtags each month. This monthly view offers an insightful perspective on the temporal fluctuations in propaganda network activities, revealing patterns of engagement and hashtag usage over more extended periods. These patterns may be related to larger socio-political events, network expansion, or other changes in the dynamics of the communities.
+Figure \ref{fig:influence_score_distribution} represents the distribution of influence scores among all users in the dataset
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.75\textwidth]{sections/images/affiliation_day.jpg}
-    \caption{Daily Activity in Propaganda Networks: This plot displays the number of users utilizing the associated hashtags each day. This finer-grained perspective allows us to identify daily trends and fluctuations in hashtag usage, which can be critical in understanding the dynamic nature of these propaganda networks.}
-    \label{fig:daily_activity}
-\end{figure}
+% \subsection{Activity Analysis of Propaganda Networks}
+% \label{sec:activity_analysis}
 
-\subsection{Hyphothesis}
+% An analysis of the activities within the propaganda networks was conducted using the labels assigned to hashtags. This analysis was designed to understand temporal patterns in the network activities, based on two different metrics: the number of users using the associated hashtags on a monthly basis, and daily. The calculation of these activities relied on the associated ideological hashtags presented in Tables \ref{table:hashtagsDemocratsLeftMEK} to \ref{table:hashtagscontinuedShia}. Notably, due to similar contextual and ideological connotations, the terms 'Right', 'Nationalism', and 'Monarchy' were grouped under 'Monarchy', and 'Shia' and 'Islamic Republic' were also aggregated under 'Islamic Republic'.
 
-Looking at the propaganda activity depicted in \ref{fig:daily_activity}, a peculiar pattern shows the overt propaganda activity of Islamic Republic is decreasing and Monarchy Propaganda is increasing. The working hypothesis is that the Islamic Republic's cyber army leverages infiltration strategies to disseminate propaganda more effectively among opposition groups. The premise is that people will be less susceptible to propaganda from overt, transparent networks. Infiltration enables the control of opposition narratives and ensures more effective propagation of the regime's propaganda within various ideological groups. This strategy also facilitates the regime's objective of polarizing public discourse and directing it toward conflict among its oppositions.
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.75\textwidth]{sections/images/affilation_month.jpg}
+%     \caption{Monthly Activity in Propaganda Networks: This plot showcases the number of users utilizing the associated hashtags each month. Clear temporal patterns and trends in the data can be observed, providing insights into how the use of propaganda hashtags fluctuates over time}
+%     \label{fig:monthly_activity}
+% \end{figure}
 
-To test this hypothesis, the following steps will be taken:
+% Figure \ref{fig:monthly_activity} illustrates the number of users employing the associated hashtags each month. This monthly view offers an insightful perspective on the temporal fluctuations in propaganda network activities, revealing patterns of engagement and hashtag usage over more extended periods. These patterns may be related to larger socio-political events, network expansion, or other changes in the dynamics of the communities.
 
-\begin{enumerate}
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.75\textwidth]{sections/images/affiliation_day.jpg}
+%     \caption{Daily Activity in Propaganda Networks: This plot displays the number of users utilizing the associated hashtags each day. This finer-grained perspective allows us to identify daily trends and fluctuations in hashtag usage, which can be critical in understanding the dynamic nature of these propaganda networks.}
+%     \label{fig:daily_activity}
+% \end{figure}
 
-\item \textbf{Transparent Propaganda Analysis}: Quantify the Islamic Republic's propaganda against notable opposition figures such as Masih Alinejad, Hamed Esmailion, and Reza Pahlavi. This will employ keyword and hashtag searches to illustrate and prove that this is the regime's propaganda from the overt clustered propaganda network.
+% \subsection{Hyphothesis}
 
-\item \textbf{Covert Propaganda Network Analysis}: Conduct a quantitative analysis of propaganda in other groups, identifying instances where the same propaganda against key figures is utilized in the same manner as in the Islamic Republic's overt networks.
+% Looking at the propaganda activity depicted in \ref{fig:daily_activity}, a peculiar pattern shows the overt propaganda activity of Islamic Republic is decreasing and Monarchy Propaganda is increasing. The working hypothesis is that the Islamic Republic's cyber army leverages infiltration strategies to disseminate propaganda more effectively among opposition groups. The premise is that people will be less susceptible to propaganda from overt, transparent networks. Infiltration enables the control of opposition narratives and ensures more effective propagation of the regime's propaganda within various ideological groups. This strategy also facilitates the regime's objective of polarizing public discourse and directing it toward conflict among its oppositions.
 
-\item \textbf{Super Influencer Analysis}:
-    \begin{enumerate}
+% To test this hypothesis, the following steps will be taken:
 
-    \item \textbf{Finding Super Influencers}: Use a simple number of followers metric to find super influencers within all clustered communities.
+% \begin{enumerate}
+
+% \item \textbf{Transparent Propaganda Analysis}: Quantify the Islamic Republic's propaganda against notable opposition figures such as Masih Alinejad, Hamed Esmailion, and Reza Pahlavi. This will employ keyword and hashtag searches to illustrate and prove that this is the regime's propaganda from the overt clustered propaganda network.
+
+% \item \textbf{Covert Propaganda Network Analysis}: Conduct a quantitative analysis of propaganda in other groups, identifying instances where the same propaganda against key figures is utilized in the same manner as in the Islamic Republic's overt networks.
+
+% \item \textbf{Super Influencer Analysis}:
+%     \begin{enumerate}
+
+%     \item \textbf{Finding Super Influencers}: Use a simple number of followers metric to find super influencers within all clustered communities.
           
-           \item \textbf{Qualitative Analysis}: Utilize the BEND framework for a qualitative examination of the super influencers, to comprehend how their actions align with the Islamic Republic's propaganda and to identify key drivers of polarization. Study super influencers' behavior and networks ahead of significant events like executions.
+%            \item \textbf{Qualitative Analysis}: Utilize the BEND framework for a qualitative examination of the super influencers, to comprehend how their actions align with the Islamic Republic's propaganda and to identify key drivers of polarization. Study super influencers' behavior and networks ahead of significant events like executions.
 
-        \item \textbf{Network Analysis}: Identify and examine the super influencers in various ideological clusters, especially those disseminating the Islamic Republic's narratives covertly and their network.
-    \end{enumerate}
+%         \item \textbf{Network Analysis}: Identify and examine the super influencers in various ideological clusters, especially those disseminating the Islamic Republic's narratives covertly and their network.
+%     \end{enumerate}
 
-\item \textbf{Misinformation Spread Analysis}: Examine instances of misinformation spread, such as the Savali case, linking executed individuals to MEK before executions, and the Kurdistan Benghazi case.
-
-
-
-\item \textbf{Qualitative Like Behavior Analysis}: Analyze the 'liking' behavior of selected infiltrated ideological groups that outwardly support the monarchy but like Islamic Republic's content. This analysis includes examining the activities of users who 'like' content from profiles such as Khamenei (Leader of the Islamic Republic) or the foreign ministry of the Islamic Republic. These groups exhibit a peculiar behavior where they 'like' a broad spectrum of content - from pro-monarchy to anti-monarchy to pro-Islamic Republic, and from accounts known for spreading the Islamic Republic's propaganda to Israel's foreign ministry in Persian. This may indicate a strategy the Islamic Republic employs to distract and manipulate public sentiment by offering seemingly contradictory narratives.
-
-\end{enumerate}
-
-\subsubsection{Analyzing Coordinated Propaganda Campaigns against Masih Alinejad, Hamed Esmailion and Reza Pahlavi}
-
-This section dissects the orchestrated propaganda campaigns devised to undermine the credibility of prominent opposition figures Masih Alinejad and Hamed Esmailion. Figure \ref{fig:overt_m_h} and Table \ref{tab:table1} illustrate how specific derogatory terms were strategically employed in character assassination attempts against these individuals. Figure \ref{fig:overt_m_h} portrays the weekly aggregated usage of derogatory term combinations from the overt propaganda networks against Masih and Hamed. The figure is calculated based on combinations of terms as shown in Table \ref{tab:table1}, with the y-axis representing the usage frequency of these combinations by each group over time.
-
-The visual representation underscores a coordinated effort between the overt networks of the Monarchy and the Islamic Republic. This supports the hypothesis of the potential existence of an undercover Islamic Republic propaganda network operating under the guise of the Monarchy.
-
-Looking at the history of these campaigns, Figure \ref{fig:overt_m_h} indicates that the Monarchy's overt network primarily targeted Masih, perhaps because the accusation of her exploiting Iran's political turmoil for personal gain resonated more with the public. However, a significant shift in this pattern emerged after Mahsa, leading to an intensified focus on discrediting Hamed Esmailion. It's important to note that the type of conspiracies utilized against Masih Alinejad would not be effective against Hamed Esmailion. Given the tragic loss of his wife and daughter in flight PS752, any attempt to depict him as a blood money seeker would likely meet public skepticism and resistance. Yet, it's apparent that the regime's propaganda machine has escalated its efforts against Hamed and is now more successful in the pro-Monarchist ideological group. 
-
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=1\textwidth]{sections/images/overt_masih_hamed.png}
-\caption{Weekly aggregated usage of derogatory term combinations against Masih Alinejad and Hamed Esmailion by the overt propaganda networks.}
-\label{fig:overt_m_h}
-\end{figure}
-
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=1\textwidth]{sections/images/overt_reza.png}
-\caption{Weekly aggregated usage of derogatory term combinations against Reza Pahlavi by the overt propaganda networks.}
-\label{fig:overt_r}
-\end{figure}
+% \item \textbf{Misinformation Spread Analysis}: Examine instances of misinformation spread, such as the Savali case, linking executed individuals to MEK before executions, and the Kurdistan Benghazi case.
 
 
 
-\begin{table}[h!]
-\centering
-\begin{tabular}{|p{3cm}|p{6cm}|p{6cm}|}
-\hline
-\textbf{Target} & \textbf{Derogatory Terms in Persian} & \textbf{English Translation} \\
-\hline
-Masih Alinejad & \textpersian{'@AlinejadMasih', 'مسیح', ' مصی', 'معصومه قمی', 'مسیح علینژاد', 'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'معصومه علینژاد'} & '@AlinejadMasih', 'Masih', 'Masi', 'Masomeh Qomi', 'Masih Alinejad', 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Masomeh Alinejad' \\
-\hline
-Hamed Esmailion & \textpersian{'@esmaeilion', 'اسماعیلیون', ' اسی', ' اصی', 'اسمال'} & '@esmaeilion', 'Esmailion', ' Asi', ' Esi', 'Esmal' \\
-\hline
-Reza Pahlavi & \textpersian{, '@PahlaviReza'  'پهلوی', 'اسپرم همایونی'} & 'Pahlavi', 'Homayouni's sperm' \\
-\hline
-Derogatory terms & \textpersian{'خونشور', 'فاند', 'کاسب خون', 'دوزاری', 'وطن فروش', 'سلبریتی', 'جنده', 'هرزه', 'اپوزوسیون قلابی','کونی', 'اسپرم', 'اسپرم همایونی', 'شیاد', 'گور پهلوی', 'حرومزاده', 'حرامزاده', 'حرام زاده', 'حروم زاده'} & 'Bloodthirsty', 'Fund', 'Blood broker', 'Degenerate', 'Country seller', 'Celebrity', 'Prostitute', 'Prostitute', 'Fake Opposition', 'Ass', 'Sperm', 'Homayouni's sperm', 'Charlatan', 'Pahlavi's grave', 'Bastard', 'Bastard', 'Bastard', 'Bastard' \\
-\hline
-One term enough & \textpersian{'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'اسپرم همایونی' } & 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Homayouni's sperm' \\
-\hline
-\end{tabular}
-\caption{Derogatory term combinations used against Masih Alinejad, Hamed Esmailion, and the Pahlavi dynasty with English translations. These terms were used to compute Figure \ref{fig:overt_m_h}. Target names were used as identifiers, and if a tweet contained both, a target name and a derogatory term, it was classified as propaganda. The category "One term enough" includes terms that are in themselves sufficient to classify a tweet as propaganda.}
-\label{tab:table1}
-\end{table}
+% \item \textbf{Qualitative Like Behavior Analysis}: Analyze the 'liking' behavior of selected infiltrated ideological groups that outwardly support the monarchy but like Islamic Republic's content. This analysis includes examining the activities of users who 'like' content from profiles such as Khamenei (Leader of the Islamic Republic) or the foreign ministry of the Islamic Republic. These groups exhibit a peculiar behavior where they 'like' a broad spectrum of content - from pro-monarchy to anti-monarchy to pro-Islamic Republic, and from accounts known for spreading the Islamic Republic's propaganda to Israel's foreign ministry in Persian. This may indicate a strategy the Islamic Republic employs to distract and manipulate public sentiment by offering seemingly contradictory narratives.
 
-\subsubsection{Super Influencer Analysis}
+% \end{enumerate}
 
-\textbf{Mehdi Hajati}
-\arnote{TODO fix this}
-The 'Benghazi Kurdistan' was one of these campaigns. Accusations surfaced that Hamed Esmailion proposed to establish Kurdistan as a no-flight zone during the Halifax International Security Forum 2022. Despite the absence of such discussions in the forum's public records and Esmailion's subsequent denial of the allegations in a BBC Persian interview, both the suspected undercover Islamic Republic operation (disguised as the Monarchy) and the overt Islamic Republic network exploited these allegations to tarnish Esmailion's reputation.
+% \subsubsection{Analyzing Coordinated Propaganda Campaigns against Masih Alinejad, Hamed Esmailion and Reza Pahlavi}
 
-State-backed propaganda outlets applauded Mehdi Hajati, the initiator of these accusations, for his "Honorable Sabotage," thereby amplifying the Islamic Republic's smear campaign against Hamed Esmailion.
+% This section dissects the orchestrated propaganda campaigns devised to undermine the credibility of prominent opposition figures Masih Alinejad and Hamed Esmailion. Figure \ref{fig:overt_m_h} and Table \ref{tab:table1} illustrate how specific derogatory terms were strategically employed in character assassination attempts against these individuals. Figure \ref{fig:overt_m_h} portrays the weekly aggregated usage of derogatory term combinations from the overt propaganda networks against Masih and Hamed. The figure is calculated based on combinations of terms as shown in Table \ref{tab:table1}, with the y-axis representing the usage frequency of these combinations by each group over time.
 
-Although a conclusive link between Mehdi Hajati and the Islamic Republic's covert operation remains elusive, as we cannot label this campaign as misinformation due to the restricted access to Halifax forum's private discussions, Hajati's past involvement in I.R politics as a reformist and propagating the Islamic Republic's narratives and his role in disseminating misinformation during recent uprisings raise suspicions. His questionable activities, such as spreading misinformation about Hossein Ronaghi's hospitalization, call for a more profound examination.
+% The visual representation underscores a coordinated effort between the overt networks of the Monarchy and the Islamic Republic. This supports the hypothesis of the potential existence of an undercover Islamic Republic propaganda network operating under the guise of the Monarchy.
+
+% Looking at the history of these campaigns, Figure \ref{fig:overt_m_h} indicates that the Monarchy's overt network primarily targeted Masih, perhaps because the accusation of her exploiting Iran's political turmoil for personal gain resonated more with the public. However, a significant shift in this pattern emerged after Mahsa, leading to an intensified focus on discrediting Hamed Esmailion. It's important to note that the type of conspiracies utilized against Masih Alinejad would not be effective against Hamed Esmailion. Given the tragic loss of his wife and daughter in flight PS752, any attempt to depict him as a blood money seeker would likely meet public skepticism and resistance. Yet, it's apparent that the regime's propaganda machine has escalated its efforts against Hamed and is now more successful in the pro-Monarchist ideological group. 
+
+
+% \begin{figure}[h]
+% \centering
+% \includegraphics[width=1\textwidth]{sections/images/overt_masih_hamed.png}
+% \caption{Weekly aggregated usage of derogatory term combinations against Masih Alinejad and Hamed Esmailion by the overt propaganda networks.}
+% \label{fig:overt_m_h}
+% \end{figure}
+
+
+% \begin{figure}[h]
+% \centering
+% \includegraphics[width=1\textwidth]{sections/images/overt_reza.png}
+% \caption{Weekly aggregated usage of derogatory term combinations against Reza Pahlavi by the overt propaganda networks.}
+% \label{fig:overt_r}
+% \end{figure}
+
+
+
+% \begin{table}[h!]
+% \centering
+% \begin{tabular}{|p{3cm}|p{6cm}|p{6cm}|}
+% \hline
+% \textbf{Target} & \textbf{Derogatory Terms in Persian} & \textbf{English Translation} \\
+% \hline
+% Masih Alinejad & \textpersian{'@AlinejadMasih', 'مسیح', ' مصی', 'معصومه قمی', 'مسیح علینژاد', 'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'معصومه علینژاد'} & '@AlinejadMasih', 'Masih', 'Masi', 'Masomeh Qomi', 'Masih Alinejad', 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Masomeh Alinejad' \\
+% \hline
+% Hamed Esmailion & \textpersian{'@esmaeilion', 'اسماعیلیون', ' اسی', ' اصی', 'اسمال'} & '@esmaeilion', 'Esmailion', ' Asi', ' Esi', 'Esmal' \\
+% \hline
+% Reza Pahlavi & \textpersian{, '@PahlaviReza'  'پهلوی', 'اسپرم همایونی'} & 'Pahlavi', 'Homayouni's sperm' \\
+% \hline
+% Derogatory terms & \textpersian{'خونشور', 'فاند', 'کاسب خون', 'دوزاری', 'وطن فروش', 'سلبریتی', 'جنده', 'هرزه', 'اپوزوسیون قلابی','کونی', 'اسپرم', 'اسپرم همایونی', 'شیاد', 'گور پهلوی', 'حرومزاده', 'حرامزاده', 'حرام زاده', 'حروم زاده'} & 'Bloodthirsty', 'Fund', 'Blood broker', 'Degenerate', 'Country seller', 'Celebrity', 'Prostitute', 'Prostitute', 'Fake Opposition', 'Ass', 'Sperm', 'Homayouni's sperm', 'Charlatan', 'Pahlavi's grave', 'Bastard', 'Bastard', 'Bastard', 'Bastard' \\
+% \hline
+% One term enough & \textpersian{'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'اسپرم همایونی' } & 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Homayouni's sperm' \\
+% \hline
+% \end{tabular}
+% \caption{Derogatory term combinations used against Masih Alinejad, Hamed Esmailion, and the Pahlavi dynasty with English translations. These terms were used to compute Figure \ref{fig:overt_m_h}. Target names were used as identifiers, and if a tweet contained both, a target name and a derogatory term, it was classified as propaganda. The category "One term enough" includes terms that are in themselves sufficient to classify a tweet as propaganda.}
+% \label{tab:table1}
+% \end{table}
+
+% \subsubsection{Super Influencer Analysis}
+
+% \textbf{Mehdi Hajati}
+% \arnote{TODO fix this}
+% The 'Benghazi Kurdistan' was one of these campaigns. Accusations surfaced that Hamed Esmailion proposed to establish Kurdistan as a no-flight zone during the Halifax International Security Forum 2022. Despite the absence of such discussions in the forum's public records and Esmailion's subsequent denial of the allegations in a BBC Persian interview, both the suspected undercover Islamic Republic operation (disguised as the Monarchy) and the overt Islamic Republic network exploited these allegations to tarnish Esmailion's reputation.
+
+% State-backed propaganda outlets applauded Mehdi Hajati, the initiator of these accusations, for his "Honorable Sabotage," thereby amplifying the Islamic Republic's smear campaign against Hamed Esmailion.
+
+% Although a conclusive link between Mehdi Hajati and the Islamic Republic's covert operation remains elusive, as we cannot label this campaign as misinformation due to the restricted access to Halifax forum's private discussions, Hajati's past involvement in I.R politics as a reformist and propagating the Islamic Republic's narratives and his role in disseminating misinformation during recent uprisings raise suspicions. His questionable activities, such as spreading misinformation about Hossein Ronaghi's hospitalization, call for a more profound examination.
 
 
 \include{sections/hashtag_labels}

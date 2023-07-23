@@ -13,35 +13,143 @@ Dataset \cite{EMNLP19DaSanMartino}
 
 \subsection{Iranian Tweetersphere Dataset}
 
-The dataset for this study includes 465,579 users and over 1 billion tweets and retweets.  Several visualizations provide insights into the dataset, such as user account creation dates and tweet volumes from new users. Figure \ref{fig:user-all} depicts the distribution of tweets for users. Figure \ref{fig:user-year-creation} shows a surge in user account creation after the movement began in September 2022. Figure \ref{fig:user-month-creation} offers a more granular perspective, highlighting an increase in account creation following the movement's initiation. Lastly, Figure \ref{fig:new-user-tweet} reveals that over 50\% of new users are relatively inactive, contributing fewer than 100 tweets.
+The dataset for this study includes 465,579 users and over 1 billion tweets and retweets.  Several visualizations provide insights into the dataset, such as user account creation dates, tweet volumes from new users, and distributions of various user metrics.
+
+Figure \ref{fig:user-favourites-distributions} and Figure \ref{fig:user-followers-distributions} show the distribution of favorites and followers for all users, respectively. Figure \ref{fig:user-friends-distributions} depicts the distribution of the number of friends (users followed) for all users. Figure \ref{fig:user-like-index-distributions} and Figure \ref{fig:user-retweet-index-distributions} present the average likes and retweets received per tweet for all users. Figure \ref{fig:user-tweet-count-distributions} shows the distribution of tweet count for all users.
+
+Figure \ref{fig:user-creation-dates} offers insight into the surge in user account creation dates, showing both yearly and monthly distributions after the movement began in September 2022. Lastly, Figure \ref{fig:new-user-tweet} reveals that over 50\% of new users are relatively inactive, contributing fewer than 100 tweets.
 
 
-\subsubsection{Open Hashtag Dataset}
-While the complete dataset can't be distributed entirely due to Twitter's regulatory restrictions, a subset of the dataset encompassing anonymized user identifiers and their corresponding usage of hashtags per day is made publicly available online. This approach ensures the results of this research remain reproducible. \arnote{Can we share (anonymized) userIds and Hashtags?}
+% \begin{figure}[h]
+%     \centering
+%     \begin{subfigure}{0.45\textwidth}
+%         \includegraphics[width=\textwidth]{sections/images/distributions/all_users_tweet_count_logscale.png}
+%         \caption{Distribution of Tweets Count(Log Frequency Scale)}
+%         \label{fig:user-all-tweet}
+%     \end{subfigure}
+%     \begin{subfigure}{0.45\textwidth}
+%         \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_tweet_count.png}
+%         \caption{Distribution of Log Tweets Count }
+%         \label{fig:user-all-tweets-log}
+%     \end{subfigure}
+%     \caption{Distribution of tweets and log tweets count for all users}
+%     \label{fig:user-distributions}
+% \end{figure}
 
 
-
-
-\begin{figure}
+\begin{figure}[h]
     \centering
-    \includegraphics[width=0.5\textwidth]{sections/images/distributions/user_tweet.png}
-    \caption{Distribution of Tweets for All Users}
-    \label{fig:user-all}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_favouritesCount_logscale.png}
+        \caption{Distribution of total likes given by all users (Log Frequency Scale)}
+        \label{fig:user-favourites-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_favouritesCount.png}
+        \caption{Distribution of log transformed total likes given by all users}
+        \label{fig:user-log-favourites}
+    \end{subfigure}
+    \caption{Distribution of favorites count (total likes given) for all users}
+    \label{fig:user-favourites-distributions}
 \end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.5\textwidth]{sections/images/user_date_year.png}
-\caption{Yearly User Account Creation Dates Distribution.}
-\label{fig:user-year-creation}
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_followersCount_logscale.png}
+        \caption{Distribution of follower counts for all users (Log Frequency Scale)}
+        \label{fig:user-followers-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_followersCount.png}
+        \caption{Distribution of log-transformed follower counts for all users}
+        \label{fig:user-log-followers}
+    \end{subfigure}
+    \caption{Distribution of followers count for all users}
+    \label{fig:user-followers-distributions}
+\end{figure}
+
+% Add similar figures for 'friendsCount', 'like_index', 'retweet_index', and 'tweet_count'
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_friendsCount_logscale.png}
+        \caption{Distribution of friends count for users (Log Frequency Scale)}
+        \label{fig:user-friends-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_friendsCount.png}
+        \caption{Distribution of log transformed friends count for all users}
+        \label{fig:user-log-friends}
+    \end{subfigure}
+    \caption{Distribution of friends count (number of users followed and followed backed) for all users}
+    \label{fig:user-friends-distributions}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_like_index_logscale.png}
+        \caption{Distribution of average likes received per tweet for all users (Log Frequency Scale)}
+        \label{fig:user-like-index-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_like_index.png}
+        \caption{Distribution of log transformed average likes received per tweet for all users}
+        \label{fig:user-log-like-index}
+    \end{subfigure}
+    \caption{Distribution of like index, average likes received per tweet for all users}
+    \label{fig:user-like-index-distributions}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_retweet_index_logscale.png}
+        \caption{Distribution of average retweets received per tweet for all users (Log Frequency Scale)}
+        \label{fig:user-retweet-index-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_retweet_index.png}
+        \caption{Distribution of log transformed average retweets received per tweet for all users}
+        \label{fig:user-log-retweet-index}
+    \end{subfigure}
+    \caption{Distribution of retweet index, average retweets received per tweet for all users}
+    \label{fig:user-retweet-index-distributions}
 \end{figure}
 
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.5\textwidth]{sections/images/user_date_month_year.png}
-\caption{Monthly User Account Creation Dates Distribution Post-September 2022. }
-\label{fig:user-month-creation}
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_tweet_count_logscale.png}
+        \caption{Distribution of tweet count for all users (Log Frequency Scale)}
+        \label{fig:user-tweet-count-logscale}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/distributions/all_users_log_tweet_count.png}
+        \caption{Distribution of log transformed tweet count for all users}
+        \label{fig:user-log-tweet-count}
+    \end{subfigure}
+    \caption{Distribution of tweet count for all users}
+    \label{fig:user-tweet-count-distributions}
+\end{figure}
+
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/user_date_year.png}
+        \caption{Yearly User Account Creation Dates Distribution}
+        \label{fig:user-year-creation}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/user_date_month_year.png}
+        \caption{Monthly User Account Creation Dates Distribution Post-September 2022}
+        \label{fig:user-month-creation}
+    \end{subfigure}
+    \caption{User Account Creation Dates Distribution}
+    \label{fig:user-creation-dates}
 \end{figure}
 
 \begin{figure}[h!]

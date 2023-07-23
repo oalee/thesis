@@ -27,21 +27,23 @@ The rationale behind selecting these specific queries for gathering a user pool 
 
 
 \subsection{Social Network Analysis}
-
-
-The network in this study is modeled as a bipartite graph, where nodes represent users and hashtags, and edges are constructed when a user utilizes a particular hashtag.  
+The Social Network Analysis (SNA) phase begins with an initial clustering phase, followed by labeling, algorithmic analysis, identification of influential figures, and topic modeling. 
 
 \subsubsection{Cluster and Hashtag Identification}
 
-This step involves clustering the data and identifying hashtags from clusters to enable data analysis. This process considers the hashtags used from 2022-01-01 to 2022-09-14, a period before the rise of the Women.Life.Freedom movement and a surge of new users on Twitter. The top 1500 hashtags from this period are included in the analysis. A bipartite graph is constructed with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during this period. Consequently, users who have not used any of the top 1500 hashtags are excluded from this clustering process. 
+This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
 
 \vspace{0.1em}
 
 \textit{Procedure:}
 \begin{enumerate}
-\item Construct a bipartite graph with users and the top 1500 hashtags as nodes. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period.
+\item Construct a bipartite graph with users and the top $n$ hashtags as nodes. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period.
 \item Apply the Leiden community detection algorithm to the bipartite graph to cluster the users and hashtags.
+\item Analyze the top 200 hashtags within each cluster for ideological overlaps to find the optimal number of hashtags ($n$) to include.
+
 \end{enumerate}
+
+
 
 \subsubsection{Hashtag Labeling}
 
@@ -61,7 +63,7 @@ Following the clustering process, the same users' cluster use of hashtags in the
 
 \subsubsection{Assigning Ideological Affiliation}
 
-Following unsupervised clustering and hashtag labeling, the study assigns an ideological affiliation to each user in the data set algorithmically. The methodology employs a filtering algorithm that considers various factors, such as the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, and a predefined threshold count for considering a user's affiliation.
+Following unsupervised clustering and hashtag labeling, the study assigns an ideological affiliation to each user in the data set algorithmically. The methodology employs a filtering algorithm that considers various factors, such as the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, and a predefined threshold count for considering a user's affiliation. While this methodology does not capture the ideological affiliation of all users—given that not everyone uses hashtags to express ideology—it is sufficient for identifying propaganda networks. This is due to the frequent use of hashtags as slogans by propagandists.
 
 \textit{Procedure:}
 
@@ -69,7 +71,7 @@ Following unsupervised clustering and hashtag labeling, the study assigns an ide
 
 \item \textbf{Count user's usage of affiliated hashtags:} For each user, we count the number of times they use affiliated hashtags throughout the dataset. Affiliated hashtags are the ones that have a known association with a particular ideological group. 
 
-\item \textbf{Aggregate counts and filter:} These counts are then aggregated for each user and affiliation. If a user has used an affiliated hashtag less than a set threshold, that affiliation is dropped for the user.
+\item \textbf{Aggregate counts and filter:} These counts are then aggregated for each user and affiliation. If a user has used an affiliated hashtag less than a set threshold $\beta$, that affiliation is dropped for the user.
 
 \item \textbf{Assign affiliation:} For each user, the algorithm identifies the most frequently used affiliated ideological group. This affiliation is assigned to the user with certain conditions as follows:
 
@@ -84,10 +86,11 @@ Following unsupervised clustering and hashtag labeling, the study assigns an ide
 
 \end{enumerate}
 
+The algorithm is applied iteratively with varying thresholds from 1 to 20 to establish a minimum threshold that does not exhibit ideological inconsistencies in ideological groups. This is achieved by examining the top 200 hashtags used within each ideological group for several iterations of this algorithm with different thresholds. 
 
 \subsubsection{Famous Socio-Political Character Assassination, Vulgar Insult, and Derogatory Mention Analysis}
 
-The next step in the analysis is to investigate the most influential socio-political actors within the context of the Women.Life.Freedom movement, focusing on their treatment in Twitter discussions. The actors selected for this analysis are major players, particularly the eight initial members of the Alliance for Democracy and Freedom for Iran (ADFI). Alongside these individuals, Khamenei, The Leader of the Islamic Republic of Iran, and Ali Ebrahimzade, the initiator of the \#NormalLife Campaign on Twitter, and the Normal Life Council (NLCouncil) are included.
+The next step in the analysis is to investigate the most influential socio-political actors within the context of the Women.Life.Freedom movement, focusing on their treatment in Twitter discussions. The actors selected for this analysis are major players, particularly the six initial members of the Alliance for Democracy and Freedom for Iran (ADFI)\footnote{\href{https://adfiran.com/en/}{https://adfiran.com/en/}}. Alongside these individuals, Khamenei, the supreme leader of the Islamic Republic, and Ali Ebrahimzade, the initiator of the \#NormalLife Campaign on Twitter and the Normal Life Council (NLCouncil)\footnote{\href{https://www.nlcouncil.org/about/}{https://www.nlcouncil.org/about/}} are included.
 
 \textit{Procedure:}
 \begin{enumerate}
@@ -107,17 +110,16 @@ The subsequent step involves identifying influential users within the Women.Life
 An influence score is calculated for each user as follows:
 
 \begin{equation}
-Influence Score = \alpha \cdot \log(like\_ratio) + \beta \cdot \log(followerCount) + \gamma \cdot \log(retweet\_ratio)
+Influence Score = \alpha \cdot \log(likeRatio) + \beta \cdot \log(followerCount) + \gamma \cdot \log(retweetRatio)
 \end{equation}
 
-In this equation, $\alpha = 0.3$, $\beta = 0.6$, and $\gamma = 0.1$. Users falling within the top 2\% of influence scores are selected as the most influential users.
+% In this equation, $\alpha = 0.3$, $\beta = 0.6$, and $\gamma = 0.1$. Users falling within the top 2\% of influence scores are selected as the most influential users.
+
+The calculation of the influence score incorporates three weighted factors: the ratio of likes received, the follower count, and the ratio of retweets per user. The weights attributed to these components ($\alpha$, $\beta$, and $\gamma$ respectively) are determined through an empirical investigation of the corresponding data distributions. This ensures a balanced representation of user influence that accurately reflects the underlying dynamics of user interactions on Twitter.
+
+Following the computation of influence scores, a subset of users falling within the upper $\theta$\% of the distribution are classified as 'influential'. The selection of $\theta$ is again data-driven, chosen by closely examining the distribution of influence scores and identifying points of significant change or divergence.
 
 
-% \textit{Procedure:}
-% \begin{enumerate}
-% \item Calculate the influence score for each user using the defined formula.
-% \item Identify the top 2\% of users based on the influence score.
-% \end{enumerate}
 
 \subsubsection{Topic Modeling and Timeline Analysis}
 
@@ -148,7 +150,7 @@ The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its valu
 \end{enumerate}
 
 By augmenting the PTC, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions. 
-% However, integrating these explanations into an explainable classification framework would require additional research to ensure the validity and utility of the explanations produced by GPT3.5.
+
 
 
 \subsubsection{Training the Model}
@@ -162,6 +164,9 @@ The LLaMA 7B language model was utilized during the training phase. The models a
 
 \item \textbf{Fine-Tuning the Model}: The LLaMA 7B models were fine-tuned using this structured dataset, including Explanation Augmented PTC. The fine-tuning was conducted within the framework of casual language modeling, with the model's objective remaining the prediction of the subsequent tokens in the sequence. 
 
+\item  \textbf{Evaluation}: To ensure the validity of our findings, our predictions were submitted to the organizers of the Propaganda Techniques Challenge (PTC). They evaluated the results independently, which allowed us to compare our findings with other submissions. 
 \end{enumerate}
 
 By employing the Explanation Augmented PTC dataset in the training phase, we guided the model to predict a JSON object containing two keys: 'labels' and 'explanation'. This holistic approach enabled the model to assign labels and provide accompanying explanations, making the classification process more comprehensive and explainable.
+
+
