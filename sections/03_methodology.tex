@@ -1,21 +1,22 @@
 \section{Methodology}
 \label{sec:methodology}
 
-\subsection{Research Design}
+
+\subsection{Social Network Analysis}
+
+\subsubsection{Research Design}
 
 This study employs a mixed-methods research design to investigate the dynamics of propaganda influence on Women.Life.Freedom grassroots movement on Twitter. By integrating qualitative and quantitative data, the mixed-methods approach allows for a more comprehensive understanding of the issue under study. Specifically, this research investigates propaganda techniques using different analytical approaches, including social network analysis, hashtag analysis, keyword and bag-of-words analysis, and timeline analysis.
 
 
-\subsection{Data Collection}
+\subsubsection{Data Collection}
 
-\subsubsection{Data Sources and Tools}
+
 
 This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape, a Python library that scrapes Twitter data without the need for API access (see \url{https://github.com/JustAnotherArchivist/snscrape}). 
 In addition to Twitter data, this study integrates the Propaganda Technique Corpus (PTC), a secondary source encompassing a multilingual dataset with annotations of propaganda techniques.
 
 
-
-\subsubsection{Data Collection Process}
 
 For data collection, tweets containing specific Persian-language search queries were scraped to identify a relevant subset of Twitter users engaged in or affected by the movement. The search queries include \textpersian{“زن زندگی آزادی”} (translated as “Women Life Freedom”) and \textpersian{“مرد میهن آبادی”} (translated as “Men Homeland Prosperity”). These queries were employed as they are emblematic of the lexicon recurrently used in discussions and propaganda pertinent to the movement. These queries were used to scrape tweets on the 5th of April, 2023, leading to the identification of a pool of 465579 users. Subsequently, the complete timelines of these users were collected between the 5th of April to the 17th of April, 2023.  
 Consequently, the dataset contains posts from September 25, 2006, to April 17, 2023.
@@ -26,7 +27,7 @@ The rationale behind selecting these specific queries for gathering a user pool 
 
 
 
-\subsection{Social Network Analysis}
+\subsubsection{Social Network Analysis}
 The Social Network Analysis (SNA) phase begins with an initial clustering phase, followed by labeling, algorithmic analysis, identification of influential figures, and topic modeling. 
 
 \subsubsection{Cluster and Hashtag Identification}
@@ -47,7 +48,7 @@ This step involves clustering the data and identifying hashtags from clusters to
 
 \subsubsection{Hashtag Labeling}
 
-Following the clustering process, the same users' cluster use of hashtags in the period from 2022-01-01 to 2023-04-16 is then analyzed, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsDemocratsLeftMEK} to \ref{table:hashtagscontinuedShia}.
+Following the clustering process, the same users' cluster use of hashtags in the period from 2022-01-01 to 2023-04-16 is then analyzed, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
 
 \textit{Procedure:}
 \begin{enumerate}
@@ -102,25 +103,17 @@ The next step in the analysis is to investigate the most influential socio-polit
 
 \end{enumerate}
 
-\subsection{Influential Users Analysis}
+\subsubsection{Influential Users Analysis}
 
-The subsequent step involves identifying influential users within the Women.Life.Freedom movement. This process combines follower count, like tweet ratio (the ratio of the number of likes a user receives per tweet), and retweet ratio (the ratio of the number of retweets a user receives per tweet) to identify key actors in the scene. The approach allows for the inclusion of users with a high follower count and those whose posts are frequently liked and retweeted, suggesting agreement and influence within the community.
+\subsubsection{Identifying Influential Users}
 
+Here the objective is to identify influential users and propagandists within the Women.Life.Freedom movement. 
+This analysis selects 'likes' as a primary measure of influence. Two primary factors substantiate this decision. First, the Twitter algorithm attributes substantial significance to 'likes' compared to other metrics such as replies and retweets, thereby influencing the visibility and propagation of tweets more. Second, the available dataset furnishes an accurate count of likes for each tweet, while the exact number of mentions is not available, hence selecting likes offers a robust measure of influence.
 
-An influence score is calculated for each user as follows:
+Moreover, although 'likes' as a measure of influence can be susceptible to manipulation by bots or coordinated campaigns, this potential distortion does not undermine the analysis within this specific context. On the contrary, should propagandists employ such strategies to augment their influence, a metric based on 'likes' would capture this behavior. Consequently, this approach is anticipated to provide a more accurate representation of the actual influence wielded by propagandists within the Women.Life.Freedom movement.
 
-\begin{equation}
-Influence Score = \alpha \cdot \log(likeRatio) + \beta \cdot \log(followerCount) + \gamma \cdot \log(retweetRatio)
-\end{equation}
-
-% In this equation, $\alpha = 0.3$, $\beta = 0.6$, and $\gamma = 0.1$. Users falling within the top 2\% of influence scores are selected as the most influential users.
-
-The calculation of the influence score incorporates three weighted factors: the ratio of likes received, the follower count, and the ratio of retweets per user. The weights attributed to these components ($\alpha$, $\beta$, and $\gamma$ respectively) are determined through an empirical investigation of the corresponding data distributions. This ensures a balanced representation of user influence that accurately reflects the underlying dynamics of user interactions on Twitter.
-
-Following the computation of influence scores, a subset of users falling within the upper $\theta$\% of the distribution are classified as 'influential'. The selection of $\theta$ is again data-driven, chosen by closely examining the distribution of influence scores and identifying points of significant change or divergence.
-
-
-
+Further, this study takes into account the total likes count of users after Mahsa (post-September 14th, 2022), to analyze influential accounts in the movement. The distribution of likes is then visualized to select the top $\theta$ percent of accounts based on their cumulative likes count, thus identifying the most influential users within this specified timeframe.
+ 
 \subsubsection{Topic Modeling and Timeline Analysis}
 
 The next step centers around topic modeling and timeline analysis. After the influential users are identified and grouped by their ideological affiliations, the content of their tweets is processed for topic modeling. This involves an examination of n-grams analysis weekly. Topic modeling allows for identifying the main themes and issues that each group focuses on over time.
@@ -136,7 +129,9 @@ The timeline analysis aims to understand how the narratives and main points of f
 
 
 
-\subsection{Augmenting the Propaganda Technique Corpus (PTC) with GPT3.5 Explanations}
+\subsection{Explainable Propaganda Technique Classification}
+
+\subsubsection{Augmenting the Propaganda Technique Corpus (PTC) with GPT3.5 Explanations}
 
 The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
 

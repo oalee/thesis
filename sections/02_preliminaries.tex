@@ -1,16 +1,17 @@
 
-\section{Background Information and Related Work}
+\section{Background Information}
+
+\subsection{Computational Propaganda, and Social Network Analysis}
  
-\subsection{Grassroots Social Movements and Social Media}
+\subsubsection{Social Media and the Women.Life.Freedom movement}
 
 Grassroots social movements are forms of collective action that emerge organically within communities, driven by shared concerns or common goals. These movements leverage the power of collective voice to advocate for change, often operating outside traditional political systems or institutional frameworks \cite{diani1992concept}.
 The advent of social media has revolutionized the way grassroots movements organize and operate. Through social media platforms, activists can efficiently communicate, mobilize, and coordinate efforts on a global scale \cite{bennett2012logic}. These digital tools allow movements to transcend geographical boundaries and reach a wider audience than traditional media channels, providing new opportunities for engagement and advocacy.
 
 Social media platforms also provide activists with unique means of circumventing traditional power structures, particularly in contexts where freedom of speech is limited or suppressed \cite{tufekci2017twitter}. In such scenarios, grassroots movements can use social media to make their voices heard, challenge dominant narratives, and push for change.
 
-\subsubsection{Women.Life.Freedom social movement on Iranian Tweetersphere}
 
-As an exemplar of grassroots online activism, the Women.Life.Freedom movement, also known as the \#MahsaAmini movement, illustrates the interaction of sociocultural, political, and technological elements in Iran's complex media environment \cite{kermani2023mahsaamini}. This movement, born out of a tragic event, has utilized the global platform such as Twitter to raise awareness, coordinate actions, and critique sociopolitical structures \cite{kermani2023mahsaamini}.
+As an exemplar of grassroots online activism, the Women.Life.Freedom movement, also known as the \#MahsaAmini movement, illustrates the interaction of sociocultural, political, and technological elements in Iran's complex censored media environment \cite{kermani2023mahsaamini}. This movement, born out of a tragic event, has utilized the global platform such as Twitter to raise awareness, coordinate actions, and critique sociopolitical structures \cite{kermani2023mahsaamini}.
 
 The movement, sparked by the death of Mahsa Amini, has extended its mission beyond the original focus on gender-based violence to a comprehensive critique of sociopolitical norms and structures \cite{daneshpour2022women}. Through the strategic use of the Twitter hashtag \#MahsaAmini, activists have been able to consolidate and spread their messages, demonstrating the far-reaching impact of digital activism \cite{kermani2023mahsaamini}.
 
@@ -18,7 +19,7 @@ From a sociological perspective, the movement signifies the convergence of cultu
 
 The crucial role of social media in this movement highlights the emergence of a 'networked public sphere'. Conversations that were once confined to private spaces are now taking place in public digital arenas, increasing visibility and attracting international attention \cite{castells2015networks}. This shift provides a valuable lens for understanding power dynamics in online activism, contributing to broader insights into digital resistance strategies under authoritarian regimes \cite{tufekci2017twitter}.
 
-\subsection{Computational Propaganda}
+\subsubsection{Computational Propaganda}
 
 Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
 
@@ -31,7 +32,39 @@ Computational propaganda is being used in a variety of contexts around the world
 The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
 
 
-\subsection{Neural Language Processing}
+\subsubsection{Social Network Analysis}
+
+Social network analysis (SNA) is an interdisciplinary analytical approach utilized for examining social structures via networks and graph theory \cite{scott2017social}. Social networks consist of nodes (actors or entities) connected by edges (relationships or interactions). SNA provides both a visual and mathematical analysis of human relationships and has become a vital tool in fields such as sociology, economics, psychology, and computer science.
+
+SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network 
+
+\subsubsubsection{Community Detection}
+
+One key aspect of social network analysis is the detection of communities or clusters within a network. These communities represent groups of nodes that are more densely connected with each other than with the rest of the network. Identifying these communities can reveal significant structures and hidden patterns in social networks, leading to a better understanding of complex network dynamics .
+
+
+The Louvain method is a popular heuristic for community detection that relies on the optimization of modularity, a measure quantifying the density of links inside communities compared to links between communities. The algorithm works iteratively, first assigning each node to its community and then moving nodes between communities to optimize modularity. Despite its efficiency and effectiveness on large networks, the Louvain method is sensitive to small changes and has a resolution limit, which can impede the detection of smaller communities .
+
+
+In response to some limitations of the Louvain method, the Leiden algorithm was developed. It improves upon the Louvain method by incorporating a refinement phase, which allows for the movement of individual nodes to enhance the quality of partitions. This inclusion leads to higher modularity and more stable community detection. Furthermore, the Leiden algorithm has been shown to be robust against the resolution limit problem that hampers the Louvain method. These improvements make the Leiden algorithm an attractive choice for community detection in social network analysis.
+
+\subsubsubsection{Influence Score on Twitter}
+
+Influence scores are quantitative measures used to assess the impact or reach of users on Twitter. Determining these scores and identifying influential users have become crucial tasks in numerous fields, such as marketing, politics, and crisis management. However, calculating an influence score is not a trivial task due to Twitter's dynamic nature and the high volume of data that needs to be processed \cite{cha2010}.
+
+
+There are several approaches currently employed to calculate influence scores on Twitter. A simple and common methodology involves counting the number of followers a user has, with the assumption that a higher follower count indicates greater influence. However, this approach can be misleading due to follower inflation, where the number of followers does not equate to actual influence \cite{cha2010}.
+
+A more reliable approach considers the engagement of users, measuring metrics like retweets and mentions. These measures reflect the ability of users to stimulate action among others, thus offering a more accurate representation of influence \cite{bakshy2011}. Like counts are also considered, albeit they represent a less active form of engagement than retweets or mentions.
+
+Advanced methodologies involve using machine learning techniques to analyze tweet content (e.g., sentiment analysis, topic modeling) and network analysis to map the relationships among users. This allows for a deeper understanding of a user's influence, especially within specific topics or domains \cite{tang2014}.
+
+
+While these methods offer valuable insights, they also come with their own set of limitations. Follower counts can be inflated, engagement metrics can be skewed by bots or organized campaigns, and the performance of machine learning techniques largely depends on the quality and breadth of the data used for training. Furthermore, influence is multifaceted and context-dependent, and the measures that work well in one context might not work as well in another \cite{kwak2010}.
+
+\subsection{Propaganda Technique Classification}
+
+\subsubsection{Neural Language Processing}
 
 Neural Language Processing (NLP) is a subfield of artificial intelligence (AI) that concentrates on the interaction between computers and human languages. Its primary goal is to design algorithms and computational models that allow computers to understand, interpret, generate, and respond in human language, thus enabling more natural and effective human-computer interaction.
 
@@ -64,7 +97,7 @@ The LLaMA models also only use publicly available data, thus supporting the prin
 
 
 
-\section{Explainable AI}
+\subsubsection{Explainable AI}
 
 Explainable AI (XAI) is a concept in artificial intelligence research that emphasizes the importance of understanding the decision-making process of AI models. This burgeoning field concerns itself with the transparency and interpretability of machine learning models, such that humans can comprehend and trust the outcomes produced by these models.
 
@@ -74,51 +107,36 @@ The necessity for XAI arises from a variety of real-world considerations. Legal 
 
 Approaches to XAI typically involve a mix of techniques. One is to develop inherently interpretable models that are simpler or have clear decision-making processes, such as decision trees or linear regression. Another approach is to design methods that can extract explanatory information from complex models, such as feature importance, saliency maps, or surrogate models.
 
-\subsection{Educational Software and Educational AI}
-Educational software refers to a collection of programs and applications that are intended for use in an educational context. These applications can range from basic tools such as word processors and spreadsheets, used for tasks like essay writing or data analysis, to more specialized programs designed to support specific educational objectives, such as language learning apps, virtual laboratories, or mathematics tutoring software.
-
-In recent years, the incorporation of AI into educational software, leading to the field of educational AI, has shown promise in creating personalized learning experiences. AI can adapt to an individual student's learning pace, style, and interests, offering customized instruction and feedback to enhance learning outcomes.
-
-One common application of AI in education is intelligent tutoring systems (ITSs). These systems leverage AI techniques to provide personalized instruction and feedback to students, often in a one-on-one setting. ITSs can track a student's progress, identify areas of struggle, and adjust instructional strategies accordingly.
-
-Adaptive learning platforms are another important application of AI in education. These platforms use AI algorithms to adjust instruction content, sequence, and pace based on a student's performance and learning trajectories. This personalization can lead to more efficient and effective learning experiences.
-
-However, the use of AI in educational software also raises important considerations. Explainability, as previously mentioned, is particularly pertinent in the educational context. The decisions made by AI systems can significantly impact students' learning experiences and outcomes, making it critical for educators, students, and other stakeholders to understand and trust these decisions. Therefore, the principles of XAI are crucial to the ethical and effective application of AI in education.
 
 
+% \subsubsection{Educational Software and Educational AI}
+% Educational software refers to a collection of programs and applications that are intended for use in an educational context. These applications can range from basic tools such as word processors and spreadsheets, used for tasks like essay writing or data analysis, to more specialized programs designed to support specific educational objectives, such as language learning apps, virtual laboratories, or mathematics tutoring software.
+
+% In recent years, the incorporation of AI into educational software, leading to the field of educational AI, has shown promise in creating personalized learning experiences. AI can adapt to an individual student's learning pace, style, and interests, offering customized instruction and feedback to enhance learning outcomes.
+
+% One common application of AI in education is intelligent tutoring systems (ITSs). These systems leverage AI techniques to provide personalized instruction and feedback to students, often in a one-on-one setting. ITSs can track a student's progress, identify areas of struggle, and adjust instructional strategies accordingly.
+
+% Adaptive learning platforms are another important application of AI in education. These platforms use AI algorithms to adjust instruction content, sequence, and pace based on a student's performance and learning trajectories. This personalization can lead to more efficient and effective learning experiences.
+
+% However, the use of AI in educational software also raises important considerations. Explainability, as previously mentioned, is particularly pertinent in the educational context. The decisions made by AI systems can significantly impact students' learning experiences and outcomes, making it critical for educators, students, and other stakeholders to understand and trust these decisions. Therefore, the principles of XAI are crucial to the ethical and effective application of AI in education.
+
+
+
+
+\section{Related Work}
+\ainote{this goes into Preliminaries -- that you could call Background and Related Work}
 
 \subsection{Social Network Analysis}
 
-Social network analysis (SNA) is an interdisciplinary analytical approach utilized for examining social structures via networks and graph theory \cite{scott2017social}. Social networks consist of nodes (actors or entities) connected by edges (relationships or interactions). SNA provides both a visual and mathematical analysis of human relationships and has become a vital tool in fields such as sociology, economics, psychology, and computer science.
-
-SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network 
-
-\textbf{Community Detection in SNA}
-
-One key aspect of social network analysis is the detection of communities or clusters within a network. These communities represent groups of nodes that are more densely connected with each other than with the rest of the network. Identifying these communities can reveal significant structures and hidden patterns in social networks, leading to a better understanding of complex network dynamics \cite{fortunato2010community}.
-
-\subsubsection{Louvain Method}
-
-The Louvain method is a popular heuristic for community detection that relies on the optimization of modularity, a measure quantifying the density of links inside communities compared to links between communities \cite{blondel2008fast}. The algorithm works iteratively, first assigning each node to its community and then moving nodes between communities to optimize modularity. Despite its efficiency and effectiveness on large networks, the Louvain method is sensitive to small changes and has a resolution limit, which can impede the detection of smaller communities \cite{fortunato2007resolution}.
-
-\subsubsection{Leiden Algorithm}
-
-In response to some limitations of the Louvain method, the Leiden algorithm was developed \cite{traag2019louvain}. It improves upon the Louvain method by incorporating a refinement phase, which allows for the movement of individual nodes to enhance the quality of partitions. This inclusion leads to higher modularity and more stable community detection. Furthermore, the Leiden algorithm has been shown to be robust against the resolution limit problem that hampers the Louvain method. These improvements make the Leiden algorithm an attractive choice for community detection in social network analysis.
+\subsection{Propaganda Technique Classification and Explainable AI}
 
 
-
-\subsection{Related Work}
-\ainote{this goes into Preliminaries -- that you could call Background and Related Work}
+% \subsubsection{Related Work}
 
 \subsubsection{A Survey on Computational Propaganda Detection}
 \cite{martino2020survey}
 
-\subsubsection{Neural Network Models}
+% \subsubsection{Neural Network Models}
 
 \subsubsection{Fine-Grained Analysis of Propaganda in News Article}
 \cite{EMNLP19DaSanMartino}
-
-
-
-
-\subsection{Network Analysis Models}
