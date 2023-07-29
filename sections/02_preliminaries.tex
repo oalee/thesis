@@ -1,7 +1,8 @@
 
-\section{Background Information}
 
-\subsection{Computational Propaganda, and Social Network Analysis}
+\subsection{Background Information and Related Work}
+
+% \subsection{Computational Propaganda, and Social Network Analysis}
  
 \subsubsection{Social Media and the Women.Life.Freedom movement}
 
@@ -19,18 +20,6 @@ From a sociological perspective, the movement signifies the convergence of cultu
 
 The crucial role of social media in this movement highlights the emergence of a 'networked public sphere'. Conversations that were once confined to private spaces are now taking place in public digital arenas, increasing visibility and attracting international attention \cite{castells2015networks}. This shift provides a valuable lens for understanding power dynamics in online activism, contributing to broader insights into digital resistance strategies under authoritarian regimes \cite{tufekci2017twitter}.
 
-\subsubsection{Computational Propaganda}
-
-Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
-
-The rise of computational propaganda can be attributed to technological advances, particularly in social automation, machine learning, and artificial intelligence. These technologies make it possible to create and distribute persuasive messages on an unprecedented scale, thereby increasing the potential for manipulation and disruption in the political arena  \cite{woolley2017computational}.
-
-Social media platforms like Twitter and Facebook are prime environments for computational propaganda due to their broad reach and algorithmically driven content distribution. These platforms’ design often leads to echo chambers, where users are exposed mainly to opinions that align with their own, thus making them susceptible to misinformation and propaganda  \cite{woolley2017computational}.
-
-Computational propaganda is being used in a variety of contexts around the world. Examples include its use in influencing elections, manipulating public opinion during times of crisis, and spreading disinformation. The methods employed in computational propaganda are diverse and continually evolving, making it a challenging phenomenon to track and counteract \cite{woolley2017computational}.
-
-The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
-
 
 \subsubsection{Social Network Analysis}
 
@@ -38,7 +27,7 @@ Social network analysis (SNA) is an interdisciplinary analytical approach utiliz
 
 SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network 
 
-\subsubsubsection{Community Detection}
+\subsubsection*{Community Detection}
 
 One key aspect of social network analysis is the detection of communities or clusters within a network. These communities represent groups of nodes that are more densely connected with each other than with the rest of the network. Identifying these communities can reveal significant structures and hidden patterns in social networks, leading to a better understanding of complex network dynamics .
 
@@ -48,7 +37,7 @@ The Louvain method is a popular heuristic for community detection that relies on
 
 In response to some limitations of the Louvain method, the Leiden algorithm was developed. It improves upon the Louvain method by incorporating a refinement phase, which allows for the movement of individual nodes to enhance the quality of partitions. This inclusion leads to higher modularity and more stable community detection. Furthermore, the Leiden algorithm has been shown to be robust against the resolution limit problem that hampers the Louvain method. These improvements make the Leiden algorithm an attractive choice for community detection in social network analysis.
 
-\subsubsubsection{Influence Score on Twitter}
+\subsubsection*{Influence Score on Twitter}
 
 Influence scores are quantitative measures used to assess the impact or reach of users on Twitter. Determining these scores and identifying influential users have become crucial tasks in numerous fields, such as marketing, politics, and crisis management. However, calculating an influence score is not a trivial task due to Twitter's dynamic nature and the high volume of data that needs to be processed \cite{cha2010}.
 
@@ -62,50 +51,6 @@ Advanced methodologies involve using machine learning techniques to analyze twee
 
 While these methods offer valuable insights, they also come with their own set of limitations. Follower counts can be inflated, engagement metrics can be skewed by bots or organized campaigns, and the performance of machine learning techniques largely depends on the quality and breadth of the data used for training. Furthermore, influence is multifaceted and context-dependent, and the measures that work well in one context might not work as well in another \cite{kwak2010}.
 
-\subsection{Propaganda Technique Classification}
-
-\subsubsection{Neural Language Processing}
-
-Neural Language Processing (NLP) is a subfield of artificial intelligence (AI) that concentrates on the interaction between computers and human languages. Its primary goal is to design algorithms and computational models that allow computers to understand, interpret, generate, and respond in human language, thus enabling more natural and effective human-computer interaction.
-
-NLP incorporates a wide range of techniques from various fields such as linguistics, computer science, and machine learning, and is fundamental to several applications, including search engines, machine translation, sentiment analysis, chatbots, and personal assistants.
-
-The recent advancements in deep learning and the availability of large amounts of text data have significantly boosted the capabilities of NLP systems. Modern NLP heavily relies on neural network models, particularly transformer-based architectures like BERT (Bidirectional Encoder Representations from Transformers), GPT-3 (Generative Pretrained Transformer 3), and newer models like LLaMA.
-
-\subsubsection{Large Language Models}
-Large Language Models (LLMs) are AI models trained on extensive text data, enabling them to generate human-like text based on the inputs they receive. These models are based on machine learning architecture known as transformer architecture, which allows them to consider the context of a given text when generating new text.
-
-One of the key features of LLMs is their ability to perform few-shot learning. This means they can learn to perform a new task based on only a few examples, a feature that has been demonstrated in various applications, such as translation, question answering, and summarization.
-
-The development of LLMs has been driven by increasing computational power and the availability of vast amounts of text data. The size of these models is often measured in parameters, which are the aspects of the model that are learned from the training data. LLMs can range from hundreds of millions to hundreds of billions of parameters.
-
-LLMs, such as GPT-3 \cite{brown2020language} and GPT-4 \cite{openai2023gpt4}, have shown impressive performance in various natural language understanding and generation tasks. However, they also present challenges, including the risk of generating inappropriate or biased content, their black-box nature that makes their decision-making process opaque, and the large computational resources required to train and run them.
-
-Despite these challenges, LLMs represent a significant advancement in AI research and have a broad range of potential applications, from customer service chatbots to personal assistants, content creation, and beyond.
-
-\subsubsection{LLaMA: Open and Efficient Foundation Language Models}
-
-LLaMA\cite{touvron2023llama}, an acronym for Large Language Models, is an innovative collection of AI language models developed by Meta AI. The models range from 7 billion (7B) to 65 billion (65B) parameters, showcasing the current trend towards larger models in AI research.
-
-LLaMA models are trained on trillions of tokens, demonstrating the feasibility of training state-of-the-art models using only publicly available datasets, thereby avoiding the need for proprietary and inaccessible datasets. The research shows that LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. Meta AI has released all these models to the research community, emphasizing their commitment to open science and collaboration.
-
-The scaling of LLaMA models is inspired by the work of Hoffmann et al \cite{hoffmann2022training}, which indicates that smaller models trained on more data often perform better than larger models given the same compute budget. This is particularly important when considering the inference budget, which becomes crucial when deploying a language model at scale.
-
-The LLaMA series of models are trained to achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. This approach demonstrates the potential for improving performance and efficiency in large language models. For instance, LLaMA-13B, despite being significantly smaller, outperforms GPT-3 on most benchmarks, and can be run on a single GPU, which facilitates access and study of LLMs.
-
-The LLaMA models also only use publicly available data, thus supporting the principles of open-source and transparency. Despite using only such data, these models are competitive with top-tier language models such as Chinchilla, PaLM-62B, or GPT-3, that often rely on non-public or undocumented data sources.
-
-
-
-\subsubsection{Explainable AI}
-
-Explainable AI (XAI) is a concept in artificial intelligence research that emphasizes the importance of understanding the decision-making process of AI models. This burgeoning field concerns itself with the transparency and interpretability of machine learning models, such that humans can comprehend and trust the outcomes produced by these models.
-
-At its core, XAI aims to demystify the "black box" nature of advanced machine learning models such as neural networks, in which inputs are processed through multiple hidden layers to produce an output. However, the journey these models take to their conclusions remains largely unexplainable, creating an opacity that challenges human trust and understanding.
-
-The necessity for XAI arises from a variety of real-world considerations. Legal and ethical reasons can necessitate explanation, especially in high-stakes domains like healthcare, finance, or autonomous vehicles, where understanding AI decision-making is crucial to ensuring safety, compliance with regulations, and ethical considerations.
-
-Approaches to XAI typically involve a mix of techniques. One is to develop inherently interpretable models that are simpler or have clear decision-making processes, such as decision trees or linear regression. Another approach is to design methods that can extract explanatory information from complex models, such as feature importance, saliency maps, or surrogate models.
 
 
 
@@ -123,20 +68,7 @@ Approaches to XAI typically involve a mix of techniques. One is to develop inher
 
 
 
-\section{Related Work}
-\ainote{this goes into Preliminaries -- that you could call Background and Related Work}
+% \section{Related Work}
+% \ainote{this goes into Preliminaries -- that you could call Background and Related Work}
 
-\subsection{Social Network Analysis}
-
-\subsection{Propaganda Technique Classification and Explainable AI}
-
-
-% \subsubsection{Related Work}
-
-\subsubsection{A Survey on Computational Propaganda Detection}
-\cite{martino2020survey}
-
-% \subsubsection{Neural Network Models}
-
-\subsubsection{Fine-Grained Analysis of Propaganda in News Article}
-\cite{EMNLP19DaSanMartino}
+% \subsection{Social Network Analysis}

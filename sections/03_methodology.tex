@@ -1,8 +1,8 @@
-\section{Methodology}
+\subsection{Methodology}
 \label{sec:methodology}
 
 
-\subsection{Social Network Analysis}
+% \subsection{Social Network Analysis}
 
 \subsubsection{Research Design}
 
@@ -126,42 +126,5 @@ The timeline analysis aims to understand how the narratives and main points of f
 \item Perform topic modeling on the collected tweets, extracting n-grams to identify prevalent themes and topics.
 \item Analyze the evolution of these topics over time, identifying shifts and trends in the focus of different ideological groups.
 \end{enumerate}
-
-
-
-\subsection{Explainable Propaganda Technique Classification}
-
-\subsubsection{Augmenting the Propaganda Technique Corpus (PTC) with GPT3.5 Explanations}
-
-The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
-
-\begin{enumerate}
-\item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The process begins by priming GPT3.5 with a Chain of Thought prompt that outlines the task and clarifies the nature of the PTC data. The AI model is directed to generate explanations that justify why each label applies to the corresponding text.
-
-\item \textbf{Generating Explanations for Each Entry}: We feed each entry from the PTC - both the text and its assigned label - to GPT3.5. The model then generates a descriptive explanation for how the label relates to the provided text.
-
-\item \textbf{Compiling the Augmented Data}: The new explanations, together with the original PTC data (texts and labels), are compiled into an enriched version of the PTC. This enhanced dataset not only contains texts and labels, but also includes the generated explanations, thereby providing additional context and insights.
-
-\end{enumerate}
-
-By augmenting the PTC, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions. 
-
-
-
-\subsubsection{Training the Model}
-
-The LLaMA 7B language model was utilized during the training phase. The models are designed to predict the probability of subsequent tokens given the prior ones in a sequence. We harnessed these pre-trained capabilities, along with the architecture of instruction-based models, to formulate the training data as follows:
-
-\begin{enumerate}
-
-\item \textbf{Structuring the Training Data}: Each instance in the training data was assembled to include an instruction, the input text, and the corresponding labels and explanations as the anticipated output. This setup essentially guided the model in executing the propaganda technique labeling task. A unique aspect of this training structure is that it prepared the model to predict a JSON output with two specific keys: 'labels', an array of strings, and 'explanation', a string. Moreover, as an augmentation to this training, the model was also trained to predict only the 'labels' in a JSON format, without the 'explanation'.
-
-
-\item \textbf{Fine-Tuning the Model}: The LLaMA 7B models were fine-tuned using this structured dataset, including Explanation Augmented PTC. The fine-tuning was conducted within the framework of casual language modeling, with the model's objective remaining the prediction of the subsequent tokens in the sequence. 
-
-\item  \textbf{Evaluation}: To ensure the validity of our findings, our predictions were submitted to the organizers of the Propaganda Techniques Challenge (PTC). They evaluated the results independently, which allowed us to compare our findings with other submissions. 
-\end{enumerate}
-
-By employing the Explanation Augmented PTC dataset in the training phase, we guided the model to predict a JSON object containing two keys: 'labels' and 'explanation'. This holistic approach enabled the model to assign labels and provide accompanying explanations, making the classification process more comprehensive and explainable.
 
 

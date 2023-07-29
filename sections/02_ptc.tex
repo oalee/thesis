@@ -1,0 +1,199 @@
+\section{Propaganda Technique Classification}
+
+
+\subsection{Background Information and Related Work}
+
+
+
+
+\subsubsection{Neural Language Processing}
+
+Neural Language Processing (NLP) is a subfield of artificial intelligence (AI) that concentrates on the interaction between computers and human languages. Its primary goal is to design algorithms and computational models that allow computers to understand, interpret, generate, and respond in human language, thus enabling more natural and effective human-computer interaction.
+
+NLP incorporates a wide range of techniques from various fields such as linguistics, computer science, and machine learning, and is fundamental to several applications, including search engines, machine translation, sentiment analysis, chatbots, and personal assistants.
+
+The recent advancements in deep learning and the availability of large amounts of text data have significantly boosted the capabilities of NLP systems. Modern NLP heavily relies on neural network models, particularly transformer-based architectures like BERT (Bidirectional Encoder Representations from Transformers), GPT-3 (Generative Pretrained Transformer 3), and newer models like LLaMA.
+
+\subsubsection{Large Language Models}
+Large Language Models (LLMs) are AI models trained on extensive text data, enabling them to generate human-like text based on the inputs they receive. These models are based on machine learning architecture known as transformer architecture, which allows them to consider the context of a given text when generating new text.
+
+One of the key features of LLMs is their ability to perform few-shot learning. This means they can learn to perform a new task based on only a few examples, a feature that has been demonstrated in various applications, such as translation, question answering, and summarization.
+
+The development of LLMs has been driven by increasing computational power and the availability of vast amounts of text data. The size of these models is often measured in parameters, which are the aspects of the model that are learned from the training data. LLMs can range from hundreds of millions to hundreds of billions of parameters.
+
+LLMs, such as GPT-3 \cite{brown2020language} and GPT-4 \cite{openai2023gpt4}, have shown impressive performance in various natural language understanding and generation tasks. However, they also present challenges, including the risk of generating inappropriate or biased content, their black-box nature that makes their decision-making process opaque, and the large computational resources required to train and run them.
+
+Despite these challenges, LLMs represent a significant advancement in AI research and have a broad range of potential applications, from customer service chatbots to personal assistants, content creation, and beyond.
+
+\subsubsection{LLaMA: Open and Efficient Foundation Language Models}
+
+LLaMA\cite{touvron2023llama}, an acronym for Large Language Models, is an innovative collection of AI language models developed by Meta AI. The models range from 7 billion (7B) to 65 billion (65B) parameters, showcasing the current trend towards larger models in AI research.
+
+LLaMA models are trained on trillions of tokens, demonstrating the feasibility of training state-of-the-art models using only publicly available datasets, thereby avoiding the need for proprietary and inaccessible datasets. The research shows that LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. Meta AI has released all these models to the research community, emphasizing their commitment to open science and collaboration.
+
+The scaling of LLaMA models is inspired by the work of Hoffmann et al \cite{hoffmann2022training}, which indicates that smaller models trained on more data often perform better than larger models given the same compute budget. This is particularly important when considering the inference budget, which becomes crucial when deploying a language model at scale.
+
+The LLaMA series of models are trained to achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. This approach demonstrates the potential for improving performance and efficiency in large language models. For instance, LLaMA-13B, despite being significantly smaller, outperforms GPT-3 on most benchmarks, and can be run on a single GPU, which facilitates access and study of LLMs.
+
+The LLaMA models also only use publicly available data, thus supporting the principles of open-source and transparency. Despite using only such data, these models are competitive with top-tier language models such as Chinchilla, PaLM-62B, or GPT-3, that often rely on non-public or undocumented data sources.
+
+
+
+\subsubsection{Explainable AI}
+
+Explainable AI (XAI) is a concept in artificial intelligence research that emphasizes the importance of understanding the decision-making process of AI models. This burgeoning field concerns itself with the transparency and interpretability of machine learning models, such that humans can comprehend and trust the outcomes produced by these models.
+
+At its core, XAI aims to demystify the "black box" nature of advanced machine learning models such as neural networks, in which inputs are processed through multiple hidden layers to produce an output. However, the journey these models take to their conclusions remains largely unexplainable, creating an opacity that challenges human trust and understanding.
+
+The necessity for XAI arises from a variety of real-world considerations. Legal and ethical reasons can necessitate explanation, especially in high-stakes domains like healthcare, finance, or autonomous vehicles, where understanding AI decision-making is crucial to ensuring safety, compliance with regulations, and ethical considerations.
+
+% Approaches to XAI typically involve a mix of techniques. One is to develop inherently interpretable models that are simpler or have clear decision-making processes, such as decision trees or linear regression. Another approach is to design methods that can extract explanatory information from complex models, such as feature importance, saliency maps, or surrogate models.
+
+
+Several methodologies have been developed and adopted in the field of XAI, which can generally be grouped into two categories: Intrinsic interpretability and Post-hoc interpretability.
+
+\begin{enumerate}
+
+\item {Intrinsic Interpretability}
+Intrinsic interpretability involves the use of models that are inherently interpretable due to their simplicity or transparency. These models have a clear and understandable decision-making process, allowing for a straightforward interpretation of the results. Examples of intrinsically interpretable models include linear regression and decision trees.
+
+\begin{itemize}
+\item \textbf{Linear regression:} In a linear regression model, each feature is assigned a weight or coefficient. The higher the absolute value of the coefficient, the more important the feature is for the prediction. This gives a clear understanding of how each feature impacts the model's output.
+
+\item \textbf{Decision trees:} Decision trees split the data based on the value of certain features. The structure of the tree, with its splits and branches, gives a clear and intuitive understanding of how the model makes its predictions.
+\end{itemize}
+
+\item{Post-hoc Interpretability}
+Post-hoc interpretability, on the other hand, involves the application of techniques that explain the decisions of already trained models. This is particularly useful for complex models such as neural networks, where the decision-making process is opaque and difficult to interpret. Some of the popular techniques used for post-hoc interpretability include:
+
+\begin{itemize}
+\item \textbf{Feature Importance:} This technique assigns an importance score to each feature based on how much it contributes to the model's prediction. This can help to understand which features are most influential in the model's decisions.
+
+\item \textbf{Saliency Maps:} These are used primarily for image classification tasks. A saliency map highlights the areas in the input image that were most relevant for the model's prediction, giving a visual representation of what the model "sees".
+
+\item \textbf{Surrogate Models:} These are simpler, interpretable models (such as linear regression or decision trees) that are trained to mimic the predictions of the complex model. While they do not provide a perfect explanation, they offer an approximation of the model's decision-making process.
+
+\item \textbf{Counterfactual Explanations:} This method provides explanations by showing what changes in the input data would have led to a different prediction. This helps to understand the boundaries and decision rules of the model.
+
+\item \textbf{LIME (Local Interpretable Model-Agnostic Explanations):} LIME is a technique that explains the predictions of any classifier by learning an interpretable model locally around the prediction.
+
+\item \textbf{SHAP (SHapley Additive exPlanations):} SHAP is a unified measure of feature importance that assigns each feature an importance value for a particular prediction. It is based on game theory and involves calculating the contribution of each feature to the prediction for a specific instance.
+\end{itemize}
+
+\end{enumerate}
+
+\textbf{Evaluation of Interpretability:}
+Evaluation of these explainability methods is also an important aspect. A common approach is human-grounded evaluations, where human evaluators judge the usefulness of explanations. This can be done through user studies or expert reviews.
+
+Another approach is functionally-grounded evaluations, which do not require human judgement. Here, the quality of an explanation is assessed by its ability to help achieve some functional requirement, like improving model performance when a particular feature indicated by the explanation is altered.
+ 
+\subsubsection{Explainable AI and Natural Language Explanations}
+
+Explainable AI has seen tremendous growth recently due to the increasing need for transparency and accountability in AI systems. Although several methods have been proposed for enhancing the interpretability of machine learning models, there is an emergent trend towards generating natural language explanations of model decisions.
+
+In this vein, Camburu et al. \cite{camburu2018snli} have attempted to explain neural network predictions by providing textual explanations alongside predictions. This methodology presents an interpretable model that offers explanations in human-readable text for every prediction it makes. Another noteworthy contribution is the work by Hendricks et al. \cite{hendricks2016generating}, where they proposed a model that generates natural language explanations for its predictions in the context of image classification.
+
+Ribeiro et al. \cite{ribeiro2016should} introduced LIME (Local Interpretable Model-agnostic Explanations), a method that explains the predictions of any classifier by learning an interpretable model locally around the prediction. Although not strictly natural language, it provides a comprehensible insight into the model's decisions.
+
+Similarly, Lei et al. \cite{lei2016rationalizing} proposed a method to rationalize model decisions by selecting portions of input text that are critical to the prediction, along with a natural language justification. This allows users to understand how the model is processing the information.
+
+
+Reiter \cite{reiter2019nlg} explores the challenges in natural language generation for Explainable AI. He highlights several complexities, including ensuring coherence in the logical structure of explanations, achieving precision without sacrificing conciseness, maintaining awareness of the user's background and the explanation's complexity, verifying that the explanation accurately reflects the model's behavior, and carefully navigating ethical considerations such as biases in the generated explanations. These challenges underscore the intricacy of developing Natural Language Generation methods that can truly make AI models transparent and understandable to end-users. Reiter's insights guide ongoing research in this domain and emphasize the need for robust methodologies that consider both technical and human-centered aspects.
+
+
+Lastly, the work of Miller et al. \cite{miller2019explanation} emphasizes the importance of both automated and human-generated explanations in building trust in AI systems, providing a framework that may be used in conjunction with natural language explanations.
+
+These techniques highlight the potential for using AI models to produce understandable and intuitive explanations of their predictions. They represent a step towards making AI models more transparent and accountable, aligning them with human cognition and ethical considerations.
+
+
+\subsubsection{Computational Propaganda}
+
+Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
+
+The rise of computational propaganda can be attributed to technological advances, particularly in social automation, machine learning, and artificial intelligence. These technologies make it possible to create and distribute persuasive messages on an unprecedented scale, thereby increasing the potential for manipulation and disruption in the political arena  \cite{woolley2017computational}.
+
+Social media platforms like Twitter and Facebook are prime environments for computational propaganda due to their broad reach and algorithmically driven content distribution. These platforms’ design often leads to echo chambers, where users are exposed mainly to opinions that align with their own, thus making them susceptible to misinformation and propaganda  \cite{woolley2017computational}.
+
+Computational propaganda is being used in a variety of contexts around the world. Examples include its use in influencing elections, manipulating public opinion during times of crisis, and spreading disinformation. The methods employed in computational propaganda are diverse and continually evolving, making it a challenging phenomenon to track and counteract \cite{woolley2017computational}.
+
+The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
+
+\paragraph{Problems of Computational Propaganda:}
+
+Computational propaganda introduces several critical
+problems and concerns:
+\begin{itemize}
+\item \textbf{Influence on Democratic Processes:} Computational propaganda's potential to manipulate public opinion and disseminate misinformation may affect the integrity of political discourse and democratic decision-making \cite{tucker2018social}.
+\item \textbf{Integrity of Information:} Automation in disseminating information can blur the distinction between genuine news and fabricated content, possibly eroding trust in media sources \cite{allcott2017social}.
+\item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2017republic}.
+\item \textbf{Privacy Concerns:} Some computational techniques may entail unethical data collection and targeting practices, leading to privacy concerns \cite{zuboff2019age}.
+\end{itemize}
+
+\paragraph{Challenges in Addressing Computational Propaganda}
+
+\begin{itemize}
+\item \textbf{Determining Intent:} Identifying the intent behind computational propaganda often requires complex analysis and human judgment, as these methods may hide the source and purpose of the content \cite{tucker2018social}.
+\item \textbf{Labeling and Bias in Annotation:} Labeling examples of propaganda is subjective and can introduce biases. What might be labeled as propaganda by one observer could be seen as genuine political discourse by another. The evolving nature of techniques further complicates this process, hindering the creation of static definitions and consistent categorization \cite{ferrara2016rise}.
+\item \textbf{Ethical Considerations:} Striking a balance between countering propaganda and preserving free expression, without suppressing legitimate speech or unfairly affecting specific groups, represents a delicate challenge \cite{gabielkov2016social}.
+\item \textbf{Technical Complexity:} Addressing computational propaganda requires a comprehensive and integrated approach that combines political science, social science, natural language processing, machine learning, social network analysis, and human expertise. This complexity demands significant interdisciplinary technical resources and expertise \cite{zhou2018fake}.
+\item \textbf{Adaptation by Propagandists:} The continuous adaptation of tactics by those engaged in computational propaganda creates a constantly moving target, necessitating continuous research and innovation to maintain effectiveness \cite{marwick2017media}.
+\end{itemize}
+
+\subsubsection{Related Work in Propaganda Technique Classification}
+
+The computational detection and classification of propaganda has been an active research area in the past few years. This section reviews some of the relevant works in this field:
+
+\begin{enumerate}
+
+\item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Da San Martino et al.\cite{EMNLP19DaSanMartino} presented a study of propaganda techniques in news articles. They created a novel dataset that consists of news articles annotated with 18 propaganda techniques. They also proposed a multi-task learning approach for this task, demonstrating the complexity of propaganda detection when many techniques can coexist in the same text span.
+
+\item \textbf{A Survey on Computational Propaganda Detection} - A survey by Martino et al.\cite{martino2020survey} provides a comprehensive overview of the methodologies, datasets, and findings of various computational propaganda detection studies. This work can be particularly informative for understanding the broader landscape of computational approaches to propaganda detection.
+
+\item \textbf{The Tanbih Mega-campaign News Dataset} - Barrón-Cedeño et al.\cite{barron2020tanbih} developed a large-scale dataset for fake news and propaganda detection. The dataset is valuable for propaganda technique classification because it contains a large number of news articles marked as propaganda or non-propaganda.
+
+\item \textbf{Adversarial Training for Satire Detection} - Yang et al.\cite{yang2019fine} proposed a novel adversarial training approach to distinguish satirical news from legitimate news. Their approach can be valuable in understanding how propaganda can be disguised as satire.
+
+\item \textbf{Propaganda Detection in News Articles using Linguistic Features} - Rashkin et al.\cite{rashkin2017truth} introduced a system that used linguistic features to detect propaganda in news articles. Their study demonstrated that certain linguistic cues can be effective in identifying propaganda.
+
+\end{enumerate}
+
+\subsection{Methodology}
+
+
+\subsubsection{Augmenting the Propaganda Technique Corpus (PTC) with GPT3.5 Explanations}
+
+The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
+
+\begin{enumerate}
+\item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The process begins by priming GPT3.5 with a Chain of Thought prompt that outlines the task and clarifies the nature of the PTC data. The AI model is directed to generate explanations that justify why each label applies to the corresponding text.
+
+\item \textbf{Generating Explanations for Each Entry}: We feed each entry from the PTC - both the text and its assigned label - to GPT3.5. The model then generates a descriptive explanation for how the label relates to the provided text.
+
+\item \textbf{Compiling the Augmented Data}: The new explanations, together with the original PTC data (texts and labels), are compiled into an enriched version of the PTC. This enhanced dataset not only contains texts and labels, but also includes the generated explanations, thereby providing additional context and insights.
+
+\end{enumerate}
+
+By augmenting the PTC, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions. 
+
+\subsection{Dataset}
+
+
+\subsection{Results}
+
+% \subsubsection{Training the Model}
+
+% The LLaMA 7B language model was utilized during the training phase. The models are designed to predict the probability of subsequent tokens given the prior ones in a sequence. We harnessed these pre-trained capabilities, along with the architecture of instruction-based models, to formulate the training data as follows:
+
+% \begin{enumerate}
+
+% \item \textbf{Structuring the Training Data}: Each instance in the training data was assembled to include an instruction, the input text, and the corresponding labels and explanations as the anticipated output. This setup essentially guided the model in executing the propaganda technique labeling task. A unique aspect of this training structure is that it prepared the model to predict a JSON output with two specific keys: 'labels', an array of strings, and 'explanation', a string. Moreover, as an augmentation to this training, the model was also trained to predict only the 'labels' in a JSON format, without the 'explanation'.
+
+
+% \item \textbf{Fine-Tuning the Model}: The LLaMA 7B models were fine-tuned using this structured dataset, including Explanation Augmented PTC. The fine-tuning was conducted within the framework of casual language modeling, with the model's objective remaining the prediction of the subsequent tokens in the sequence. 
+
+% \item  \textbf{Evaluation}: To ensure the validity of our findings, our predictions were submitted to the organizers of the Propaganda Techniques Challenge (PTC). They evaluated the results independently, which allowed us to compare our findings with other submissions. 
+% \end{enumerate}
+
+% By employing the Explanation Augmented PTC dataset in the training phase, we guided the model to predict a JSON object containing two keys: 'labels' and 'explanation'. This holistic approach enabled the model to assign labels and provide accompanying explanations, making the classification process more comprehensive and explainable.
+
+
