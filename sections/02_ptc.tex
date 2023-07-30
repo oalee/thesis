@@ -131,31 +131,130 @@ problems and concerns:
 
 \paragraph{Challenges in Addressing Computational Propaganda}
 
+% \begin{itemize}
+% \item \textbf{Determining Intent:} Identifying the intent behind computational propaganda often requires complex analysis and human judgment, as these methods may hide the source and purpose of the content \cite{tucker2018social}.
+% \item \textbf{Labeling and Bias in Annotation:} Labeling examples of propaganda is subjective and can introduce biases. What might be labeled as propaganda by one observer could be seen as genuine political discourse by another. The evolving nature of techniques further complicates this process, hindering the creation of static definitions and consistent categorization \cite{ferrara2016rise}.
+% \item \textbf{Ethical Considerations:} Striking a balance between countering propaganda and preserving free expression, without suppressing legitimate speech or unfairly affecting specific groups, represents a delicate challenge \cite{gabielkov2016social}.
+% \item \textbf{Technical Complexity:} Addressing computational propaganda requires a comprehensive and integrated approach that combines political science, social science, natural language processing, machine learning, social network analysis, and human expertise. This complexity demands significant interdisciplinary technical resources and expertise \cite{zhou2018fake}.
+% \item \textbf{Adaptation by Propagandists:} The continuous adaptation of tactics by those engaged in computational propaganda creates a constantly moving target, necessitating continuous research and innovation to maintain effectiveness \cite{marwick2017media}.
+% \end{itemize}
+
+
 \begin{itemize}
-\item \textbf{Determining Intent:} Identifying the intent behind computational propaganda often requires complex analysis and human judgment, as these methods may hide the source and purpose of the content \cite{tucker2018social}.
-\item \textbf{Labeling and Bias in Annotation:} Labeling examples of propaganda is subjective and can introduce biases. What might be labeled as propaganda by one observer could be seen as genuine political discourse by another. The evolving nature of techniques further complicates this process, hindering the creation of static definitions and consistent categorization \cite{ferrara2016rise}.
-\item \textbf{Ethical Considerations:} Striking a balance between countering propaganda and preserving free expression, without suppressing legitimate speech or unfairly affecting specific groups, represents a delicate challenge \cite{gabielkov2016social}.
-\item \textbf{Technical Complexity:} Addressing computational propaganda requires a comprehensive and integrated approach that combines political science, social science, natural language processing, machine learning, social network analysis, and human expertise. This complexity demands significant interdisciplinary technical resources and expertise \cite{zhou2018fake}.
-\item \textbf{Adaptation by Propagandists:} The continuous adaptation of tactics by those engaged in computational propaganda creates a constantly moving target, necessitating continuous research and innovation to maintain effectiveness \cite{marwick2017media}.
+
+\item \textbf{Multimodal Analysis}:
+Propaganda is not limited to textual information. Images, videos, and speech often carry more potent messages. The challenge lies in how to integrate these modalities effectively for analysis. Cross-modal information understanding has seen some research, but applying this understanding to detect propaganda remains underexplored. Developing algorithms capable of synthesizing and interpreting such diverse data sources is a critical and unresolved challenge \cite{martino2020survey}.
+
+
+\item \textbf{Explainability}: The explainability of a system, especially in controversial decisions like banning accounts or post removal, is crucial for its societal acceptance. Many current approaches leverage deep learning, known for its lack of transparency. Creating models that provide explainable and justifiable decisions without sacrificing effectiveness is a pressing need \cite{martino2020survey}.
+
+
+\item \textbf{Automated Propaganda Generation and Neural Language Models}:
+Modern language models can manipulate text output and even transfer styles between domains. These capabilities mean that automatically-generated propaganda, indistinguishable from human-created content, may soon become prevalent. The challenge is to develop detection methods that can keep pace with these evolving synthetic techniques \cite{zellers2019template, yang2018transfer}.
+
+\item \textbf{Understanding Strategy and Goals of Propaganda Campaigns}:
+While there has been significant progress in detecting and classifying propaganda campaigns, much less has been done to comprehend the underlying strategies and goals of propaganda campaigns. Understanding these aspects is not only essential for a more profound insight into how propaganda functions but also for developing targeted interventions and countermeasures. Without grasping the overarching objectives, merely detecting individual instances may fall short of addressing the problem comprehensively. This challenge calls for a broader, interdisciplinary approach that synergizes efforts in both detection and strategic understanding of propaganda. The current research landscape in this area is fragmented, and cohesive methodologies for analyzing strategies are largely unsolved \cite{atanasov2019propaganda, martino2020survey}.
+
+\item \textbf{Generalization and Dataset Limitations}: Many detectors are evaluated on specific datasets, limiting their broader applicability. Future work must focus on curating large, diverse datasets to test generalizability \cite{martino2020survey}.
+
+\item \textbf{Ethical Considerations in User Data}: Privacy and ethical concerns can limit data availability, posing challenges in implementing robust privacy-preserving mechanisms \cite{martino2020survey}.
+
+
+\item \textbf{Labeling and Bias in Annotation}: The hidden nature of sources and purposes complicates the task of identifying intent in propaganda, demanding intricate analysis and judgment \cite{tucker2018social}. Subjectivity in labeling can introduce biases, and evolving propaganda techniques impede static definitions and consistent categorization \cite{ferrara2016rise}.
+
+
+\item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{marwick2017media}.
 \end{itemize}
 
 \subsubsection{Related Work in Propaganda Technique Classification}
 
 The computational detection and classification of propaganda has been an active research area in the past few years. This section reviews some of the relevant works in this field:
 
-\begin{enumerate}
+\begin{itemize}
 
-\item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Da San Martino et al.\cite{EMNLP19DaSanMartino} presented a study of propaganda techniques in news articles. They created a novel dataset that consists of news articles annotated with 18 propaganda techniques. They also proposed a multi-task learning approach for this task, demonstrating the complexity of propaganda detection when many techniques can coexist in the same text span.
+% \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} -  Martino et al.\cite{EMNLP19DaSanMartino} presented a study of propaganda techniques in news articles. They created a novel dataset that consists of news articles annotated with 18 propaganda techniques. They also proposed a multi-task learning approach for this task, demonstrating the complexity of propaganda detection when many techniques can coexist in the same text span.
+%  The authors tackled the challenge of performing fine-grained analysis on texts, aiming to detect and categorize specific fragments that contain various propaganda techniques. To achieve this, they introduced a novel Multi-Granularity Network (MGN), a neural network architecture designed to handle tasks at different levels of granularity. The MGN effectively integrates information from different granularity levels, allowing for refined classification at both the sentence and fragment levels. The authors utilized BERT as the underlying model and proposed several BERT-based baselines to further evaluate the tasks. 
+ 
 
-\item \textbf{A Survey on Computational Propaganda Detection} - A survey by Martino et al.\cite{martino2020survey} provides a comprehensive overview of the methodologies, datasets, and findings of various computational propaganda detection studies. This work can be particularly informative for understanding the broader landscape of computational approaches to propaganda detection.
+% \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The task focused on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
+%   \begin{itemize}
+%     \item \textbf{SLC Task:} Ensemble attention neural networks using BERT, fine-tuned BERT models \cite{Hua2019, HouChen2019}, and a combination of XGboost, BiLSTM, and BERT \cite{Al-Omari2019}.
+%     \item \textbf{FLC Task:} A 20-way token-level classification approach using BERT \cite{YoosufYang2019}.
+%     \item \textbf{Winning System in SLC Task:} An attention transformer based on the BERT language model with a linear softmax layer, using ensemble attention neural networks \cite{Mapes2019}.
+%   \end{itemize}
 
-\item \textbf{The Tanbih Mega-campaign News Dataset} - Barrón-Cedeño et al.\cite{barron2020tanbih} developed a large-scale dataset for fake news and propaganda detection. The dataset is valuable for propaganda technique classification because it contains a large number of news articles marked as propaganda or non-propaganda.
+\item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The MGN is a neural network architecture designed to tackle the challenge of detecting and classifying propaganda at various levels of granularity, such as word, fragment, sentence, and document levels.
 
-\item \textbf{Adversarial Training for Satire Detection} - Yang et al.\cite{yang2019fine} proposed a novel adversarial training approach to distinguish satirical news from legitimate news. Their approach can be valuable in understanding how propaganda can be disguised as satire.
+  \begin{itemize}
+    \item \textbf{Word Level:} At this granularity, individual words are analyzed to understand their specific contribution to the overall meaning. Pre-trained word embeddings like BERT might be used at this level to represent word semantics.
+    
+    \item \textbf{Fragment Level:} The fragment level involves the analysis of small portions of text, like phrases or clauses. Here, the network considers the relationships and interplay between adjacent words, and how they combine to convey nuanced meanings.
+    
+    \item \textbf{Sentence Level:} At the sentence level, the MGN considers the sentence structure and the relationships between various parts of a sentence. This includes understanding how the fragments interact with each other to form a cohesive statement.
+    
+    \item \textbf{Document Level:} The highest level of granularity, the document level, takes into account the entire text, understanding the relationships between sentences, paragraphs, and sections to grasp the overall context and theme.
+  \end{itemize}
+  
 
-\item \textbf{Propaganda Detection in News Articles using Linguistic Features} - Rashkin et al.\cite{rashkin2017truth} introduced a system that used linguistic features to detect propaganda in news articles. Their study demonstrated that certain linguistic cues can be effective in identifying propaganda.
+  The task at EMNLP-IJCNLP 2019 presented challenges on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
+  
+  \begin{itemize}
+    \item \textbf{SLC Task:} Ensemble attention neural networks using BERT, fine-tuned BERT models \cite{Hua2019, HouChen2019}, and a combination of XGboost, BiLSTM, and BERT \cite{Al-Omari2019}.
+    \item \textbf{FLC Task:} A 20-way token-level classification approach using BERT \cite{YoosufYang2019}.
+    \item \textbf{Winning System in SLC Task:} An attention transformer based on the BERT language model with a linear softmax layer, using ensemble attention neural networks \cite{Mapes2019}.
+  \end{itemize}
+  
+\item \textbf{SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles} 
 
-\end{enumerate}
+In the SemEval-2020 Task 11, researchers and teams were challenged to detect propaganda techniques in news articles through two rigorous subtasks. The paper "SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles" \cite{semeval2020task11} extensively outlines the methodologies and techniques employed in this competition, showcasing the broad spectrum of machine learning approaches that were implemented.
+
+Subtask SI (Span Identification) required participants to identify specific text fragments containing propaganda within a plain-text document, while Subtask TC (Technique Classification) called for the classification of specific text fragments by one of 14 possible propaganda techniques.
+
+The competition attracted 250 teams, with 44 of them submitting on the test set, employing various methods, from using RoBERTa to concatenate representations \cite{singh2020} to adding complex features like named entities and rhetorical questions \cite{blaschke2020}.  
+
+Among the submissions, the best-performing systems stood out for their use of pre-trained Transformers and ensembles:
+
+
+
+The examination of varied methodologies led to several noteworthy observations:
+
+\begin{itemize}
+  \item \textbf{Utilization of Pre-Trained Models:} Using pre-trained models like BERT and RoBERTa provided better results by leveraging pre-existing linguistic structures \cite{singh2020}.
+
+  \item \textbf{Integration of Complex Linguistic Features:} The addition of named entities and rhetorical questions enriched model comprehension of the subtleties of propaganda \cite{blaschke2020}.
+
+  \item \textbf{Employment of Silver Data:} Silver data, comprised of machine-annotated instances, was used to broaden the training set and enhance model accuracy \cite{applicaai2020}.
+
+  \item \textbf{Ensemble Techniques:} Ensemble learning combined diverse model strengths, thereby enhancing overall predictive accuracy \cite{hitachi2020, aschern2020}.
+
+  \item \textbf{Transfer Learning Approaches:} The use of transfer learning aided in improving model performance by applying existing knowledge to new tasks \cite{aschern2020}.
+
+  \item \textbf{Re-Weighting and Balancing Strategies:} Tailored re-weighting strategies were employed to target specific or underrepresented examples, thus fostering balanced model performance \cite{applicaai2020}.
+\end{itemize}
+
+Among the competing methodologies, the best-performing systems were characterized by their innovative application of ensemble techniques, pre-trained Transformers, and integration of complex features:
+
+\begin{itemize}
+  \item \textbf{Subtask SI - Span Identification:} Notable methods included Hitachi's use of ensemble and feed-forward neural networks, and ApplicaAI's approach involving silver data and re-weighting \cite{hitachi2020, applicaai2020}.
+
+  \item \textbf{Subtask TC - Technique Classification:} Successful strategies included the aschern team's employment of a RoBERTa ensemble with contextual features and transfer learning, and Hitachi's use of a multi-model ensemble \cite{aschern2020, hitachi2020}.
+\end{itemize}
+
+
+
+% \item \textbf{A Survey on Computational Propaganda Detection} - A survey by Martino et al.\cite{martino2020survey} provides a comprehensive overview of the methodologies, datasets, and findings of various computational propaganda detection studies. This work can be particularly informative for understanding the broader landscape of computational approaches to propaganda detection. The survey covered:
+%   \begin{itemize}
+%     \item \textbf{Supervised Learning Models}: Including traditional classifiers like Support Vector Machines, Decision Trees, and ensemble methods.
+%     \item \textbf{Deep Learning Models}: Such as Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), and Transformer-based models, which have shown success in capturing complex patterns in propaganda.
+%     \item \textbf{Unsupervised and Semi-Supervised Models}: Exploring clustering and dimensionality reduction techniques to find underlying propaganda structures.
+%     \item \textbf{Natural Language Processing (NLP) Approaches}: Employing linguistic and semantic analysis to understand the construction of propaganda.
+%     \item \textbf{Multimodal Analysis}: Combining textual, visual, and audio information for more comprehensive propaganda detection.
+%     \item \textbf{Social Network Analysis}: Studying propagation patterns and user interactions to detect coordinated campaigns.
+%   \end{itemize}
+
+
+
+\end{itemize}
 
 \subsection{Methodology}
 
