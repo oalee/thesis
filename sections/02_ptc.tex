@@ -172,28 +172,10 @@ The computational detection and classification of propaganda has been an active 
 
 \begin{itemize}
 
-% \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} -  Martino et al.\cite{EMNLP19DaSanMartino} presented a study of propaganda techniques in news articles. They created a novel dataset that consists of news articles annotated with 18 propaganda techniques. They also proposed a multi-task learning approach for this task, demonstrating the complexity of propaganda detection when many techniques can coexist in the same text span.
-%  The authors tackled the challenge of performing fine-grained analysis on texts, aiming to detect and categorize specific fragments that contain various propaganda techniques. To achieve this, they introduced a novel Multi-Granularity Network (MGN), a neural network architecture designed to handle tasks at different levels of granularity. The MGN effectively integrates information from different granularity levels, allowing for refined classification at both the sentence and fragment levels. The authors utilized BERT as the underlying model and proposed several BERT-based baselines to further evaluate the tasks. 
- 
 
-% \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The task focused on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
-%   \begin{itemize}
-%     \item \textbf{SLC Task:} Ensemble attention neural networks using BERT, fine-tuned BERT models \cite{Hua2019, HouChen2019}, and a combination of XGboost, BiLSTM, and BERT \cite{Al-Omari2019}.
-%     \item \textbf{FLC Task:} A 20-way token-level classification approach using BERT \cite{YoosufYang2019}.
-%     \item \textbf{Winning System in SLC Task:} An attention transformer based on the BERT language model with a linear softmax layer, using ensemble attention neural networks \cite{Mapes2019}.
-%   \end{itemize}
 
 \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The MGN is a neural network architecture designed to tackle the challenge of detecting and classifying propaganda at various levels of granularity, such as word, fragment, sentence, and document levels.
 
-  % \begin{itemize}
-  %   \item \textbf{Word Level:} At this granularity, individual words are analyzed to understand their specific contribution to the overall meaning. Pre-trained word embeddings like BERT might be used at this level to represent word semantics.
-    
-  %   \item \textbf{Fragment Level:} The fragment level involves the analysis of small portions of text, like phrases or clauses. Here, the network considers the relationships and interplay between adjacent words, and how they combine to convey nuanced meanings.
-    
-  %   \item \textbf{Sentence Level:} At the sentence level, the MGN considers the sentence structure and the relationships between various parts of a sentence. This includes understanding how the fragments interact with each other to form a cohesive statement.
-    
-  %   \item \textbf{Document Level:} The highest level of granularity, the document level, takes into account the entire text, understanding the relationships between sentences, paragraphs, and sections to grasp the overall context and theme.
-  % \end{itemize}
   
 
   The task at EMNLP-IJCNLP 2019 presented challenges on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
@@ -243,15 +225,6 @@ Among the competing methodologies, the best-performing systems were characterize
 \end{itemize}
 
 
-% \item \textbf{A Survey on Computational Propaganda Detection} - A survey by Martino et al.\cite{martino2020survey} provides a comprehensive overview of the methodologies, datasets, and findings of various computational propaganda detection studies. This work can be particularly informative for understanding the broader landscape of computational approaches to propaganda detection. The survey covered:
-%   \begin{itemize}
-%     \item \textbf{Supervised Learning Models}: Including traditional classifiers like Support Vector Machines, Decision Trees, and ensemble methods.
-%     \item \textbf{Deep Learning Models}: Such as Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), and Transformer-based models, which have shown success in capturing complex patterns in propaganda.
-%     \item \textbf{Unsupervised and Semi-Supervised Models}: Exploring clustering and dimensionality reduction techniques to find underlying propaganda structures.
-%     \item \textbf{Natural Language Processing (NLP) Approaches}: Employing linguistic and semantic analysis to understand the construction of propaganda.
-%     \item \textbf{Multimodal Analysis}: Combining textual, visual, and audio information for more comprehensive propaganda detection.
-%     \item \textbf{Social Network Analysis}: Studying propagation patterns and user interactions to detect coordinated campaigns.
-%   \end{itemize}
 
 \subsection{Objective}
 
@@ -316,13 +289,6 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
         \end{itemize}
         
 \end{itemize}
-
-% The research utilizes the SemEval 2023 Task 3 dataset, "Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup".
-% n the context of this dataset, three subtasks are provided, all pertaining to news articles in six languages. These subtasks are News Genre Categorisation, Framing Detection, and Persuasion Techniques Detection. For this research, the primary focus is on the third subtask, Persuasion Techniques Detection. While participants could choose to focus on any number of subtask-language pairs, this research focuses exclusively on the detection of persuasion techniques.
-
-% The Persuasion Techniques Detection subtask is defined as the identification of persuasion techniques in each paragraph of a news article. It is a multi-label task conducted at the paragraph level and considers 23 persuasion techniques categorized under Justification, Simplification, Distraction, Call, Manipulative wording, and Attack on reputation. The actual number of techniques may vary slightly per language.
-
-% The input for the task comprised news and web articles in plain text format, revolving around a fixed range of widely discussed topics. The articles were collected in six languages (English, French, German, Italian, Polish, and Russian) from 2020 to mid-2022. They were sourced from both mainstream media and alternative news and web portals, some of which were identified by fact-checkers and media credibility experts as potentially spreading misinformation.
 
 
 \subsection{Methodology}
