@@ -185,15 +185,15 @@ The computational detection and classification of propaganda has been an active 
 
 \item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The MGN is a neural network architecture designed to tackle the challenge of detecting and classifying propaganda at various levels of granularity, such as word, fragment, sentence, and document levels.
 
-  \begin{itemize}
-    \item \textbf{Word Level:} At this granularity, individual words are analyzed to understand their specific contribution to the overall meaning. Pre-trained word embeddings like BERT might be used at this level to represent word semantics.
+  % \begin{itemize}
+  %   \item \textbf{Word Level:} At this granularity, individual words are analyzed to understand their specific contribution to the overall meaning. Pre-trained word embeddings like BERT might be used at this level to represent word semantics.
     
-    \item \textbf{Fragment Level:} The fragment level involves the analysis of small portions of text, like phrases or clauses. Here, the network considers the relationships and interplay between adjacent words, and how they combine to convey nuanced meanings.
+  %   \item \textbf{Fragment Level:} The fragment level involves the analysis of small portions of text, like phrases or clauses. Here, the network considers the relationships and interplay between adjacent words, and how they combine to convey nuanced meanings.
     
-    \item \textbf{Sentence Level:} At the sentence level, the MGN considers the sentence structure and the relationships between various parts of a sentence. This includes understanding how the fragments interact with each other to form a cohesive statement.
+  %   \item \textbf{Sentence Level:} At the sentence level, the MGN considers the sentence structure and the relationships between various parts of a sentence. This includes understanding how the fragments interact with each other to form a cohesive statement.
     
-    \item \textbf{Document Level:} The highest level of granularity, the document level, takes into account the entire text, understanding the relationships between sentences, paragraphs, and sections to grasp the overall context and theme.
-  \end{itemize}
+  %   \item \textbf{Document Level:} The highest level of granularity, the document level, takes into account the entire text, understanding the relationships between sentences, paragraphs, and sections to grasp the overall context and theme.
+  % \end{itemize}
   
 
   The task at EMNLP-IJCNLP 2019 presented challenges on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
@@ -240,6 +240,7 @@ Among the competing methodologies, the best-performing systems were characterize
   \item \textbf{Subtask TC - Technique Classification:} Successful strategies included the aschern team's employment of a RoBERTa ensemble with contextual features and transfer learning, and Hitachi's use of a multi-model ensemble \cite{aschern2020, hitachi2020}.
 \end{itemize}
 
+\end{itemize}
 
 
 % \item \textbf{A Survey on Computational Propaganda Detection} - A survey by Martino et al.\cite{martino2020survey} provides a comprehensive overview of the methodologies, datasets, and findings of various computational propaganda detection studies. This work can be particularly informative for understanding the broader landscape of computational approaches to propaganda detection. The survey covered:
@@ -252,9 +253,77 @@ Among the competing methodologies, the best-performing systems were characterize
 %     \item \textbf{Social Network Analysis}: Studying propagation patterns and user interactions to detect coordinated campaigns.
 %   \end{itemize}
 
+\subsection{Objective}
+
+The main objective of this section is to bridge the research gap in explainable Propaganda Technique classification. This involves the development of a classifier that not only categorizes various propaganda techniques but also provides reasoning behind these classifications in natural language. The goal is to produce a methodology which can be used to make the process of propaganda identification and understanding accessible to the general public.
+
+\subsection{Dataset}
+
+The research utilizes the SemEval 2023 Task 3 dataset, titled ``Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup.'' Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
+
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories:
+
+\begin{itemize}
+    \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
+
+            \begin{itemize}
+            \item Name Calling or Labelling: Insulting or demeaning labels directed at a target.
+            \item Guilt by Association: Associating the target with negative concepts.
+            \item Casting Doubt: Questioning the credibility or quality of the target.
+            \item Appeal to Hypocrisy: Attacking the target's reputation by charging them with hypocrisy.
+            \item Questioning the Reputation: Undermining the character and moral stature of the target.
+        \end{itemize}
+
+    \item \textbf{Justification}: Comprises a statement and an explanation or appeal, where the latter justifies or supports the statement.
+        \begin{itemize}
+            \item Flag Waiving: Justifying an idea by invoking group pride or benefits.
+            \item Appeal to Authority: Weighting an argument by citing an authority.
+            \item Appeal to Popularity: Justifying an idea based on popular opinion.
+            \item Appeal to Values: Linking an idea to positive values.
+            \item Appeal to Fear, Prejudice: Promoting or rejecting an idea through fear or repulsion.
+        \end{itemize}
+        
+    \item \textbf{Simplification}: Excessively simplifies a problem, usually regarding the cause, consequence, or existence of choices.
+    
+        \begin{itemize}
+            \item Causal Oversimplification: Assuming a single cause when multiple causes exist.
+            \item False Dilemma or No Choice: Presenting only two options when more exist.
+            \item Consequential Oversimplification: Assuming improbable domino-like chain events.
+        \end{itemize}
 
 
+    \item \textbf{Distraction}: Diverts focus away from the main topic or argument to distract the reader.
+
+        \begin{itemize}
+            \item Strawman: Replacing the real subject of an argument with a false one.
+            \item Red Herring: Diverting attention from the main topic.
+            \item Whataboutism: Discrediting an opponent's position by charging them with hypocrisy.
+        \end{itemize}
+
+    \item \textbf{Call}: Not an argument, but encouragement to act or think in a particular way.
+        \begin{itemize}
+            \item Slogans: Brief, striking phrases, often emotional appeals.
+            \item Conversation Killer: Discouraging critical thought and discussion.
+            \item Appeal to Time: Arguing that the time has come for specific action.
+        \end{itemize}
+    \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
+
+            \begin{itemize}
+            \item Loaded Language: Using words with strong emotional implications.
+            \item Obfuscation, Intentional Vagueness, Confusion: Deliberately unclear or vague language.
+            \item Exaggeration or Minimisation: Representing something excessively or diminishing its importance.
+            \item Repetition: Repeatedly using the same phrase to persuade.
+        \end{itemize}
+        
 \end{itemize}
+
+% The research utilizes the SemEval 2023 Task 3 dataset, "Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup".
+% n the context of this dataset, three subtasks are provided, all pertaining to news articles in six languages. These subtasks are News Genre Categorisation, Framing Detection, and Persuasion Techniques Detection. For this research, the primary focus is on the third subtask, Persuasion Techniques Detection. While participants could choose to focus on any number of subtask-language pairs, this research focuses exclusively on the detection of persuasion techniques.
+
+% The Persuasion Techniques Detection subtask is defined as the identification of persuasion techniques in each paragraph of a news article. It is a multi-label task conducted at the paragraph level and considers 23 persuasion techniques categorized under Justification, Simplification, Distraction, Call, Manipulative wording, and Attack on reputation. The actual number of techniques may vary slightly per language.
+
+% The input for the task comprised news and web articles in plain text format, revolving around a fixed range of widely discussed topics. The articles were collected in six languages (English, French, German, Italian, Polish, and Russian) from 2020 to mid-2022. They were sourced from both mainstream media and alternative news and web portals, some of which were identified by fact-checkers and media credibility experts as potentially spreading misinformation.
+
 
 \subsection{Methodology}
 
@@ -274,7 +343,6 @@ The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its valu
 
 By augmenting the PTC, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions. 
 
-\subsection{Dataset}
 
 
 \subsection{Results}
