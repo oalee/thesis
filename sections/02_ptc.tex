@@ -166,73 +166,48 @@ While there has been significant progress in detecting and classifying propagand
 \item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{marwick2017media}.
 \end{itemize}
 
-\subsubsection{Related Work in Propaganda Technique Classification}
+\subsubsection{Related Work}
 
-The computational detection and classification of propaganda has been an active research area in the past few years. This section reviews some of the relevant works in this field:
 
+\paragraph{Early Efforts}
+The computational detection and classification of propaganda have roots in document-level analysis. Rashkin et al.\ (2017) categorized text into four classes (trusted, satire, hoax, and propaganda) using distant supervision. Barrón-Cedeno et al.\ (2019) further explored writing style and readability level to discriminate propaganda from non-propaganda, suggesting that rich representations in conjunction with distant supervision could predict the source of the article.
+
+\paragraph{Fine-Grained Propaganda Analysis}
+A more fine-grained approach was taken by Da San Martino et al.\ (2019), who developed a dataset of news articles annotated with 18 propaganda techniques, considering separate tasks of technique spans detection and classification. They introduced a multi-granular gated deep neural network, followed by the release of the Prta system (Da San Martino et al., 2020c), improvements in addressing the limitations of transformers (Chernyavskiy et al., 2021), and research into interpretable propaganda detection (Yu et al., 2021). In the context of EMNLP-IJCNLP 2019, a shared task on Fine-Grained Propaganda Detection was organized, where the focus was on Sentence Level Classification (SLC) and Fragment Level Classification (FLC) using various approaches like ensemble attention neural networks using BERT, fine-tuned BERT models, and combinations of XGboost, BiLSTM, and BERT.
+
+\paragraph{SemEval Competitions}
+The field further advanced through shared tasks such as SemEval-2020 Task 11 on Detection of Propaganda Techniques in News Articles, SemEval-2021 task 6 on Detection of Persuasion Techniques in Texts and Images, and WANLP’2022 task on Arabic tweets. These competitions fostered innovative strategies involving pre-trained models like BERT and RoBERTa, ensemble techniques, transfer learning, re-weighting and balancing strategies, integration of complex features, and the utilization of silver data. Notable in SemEval-2020 were the use of ensemble techniques, pre-trained Transformers, complex linguistic features, silver data, and re-weighting strategies to create balanced and nuanced models \cite{semeval2020task11, singh2020, blaschke2020, applicaai2020, hitachi2020, aschern2020}. SemEval-2023 Task 3, described in \cite{piskorski-etal-2023-semeval}, extended the task to a multilingual setup involving detection of category, framing, and persuasion techniques across different languages and article genres.
+
+\paragraph{Explainable Propaganda Detection}
+Explainable propaganda detection represents an emerging direction in the field, focusing on identifying the presence of propaganda and elucidating the underlying techniques and mechanisms. Recent work has started combining traditional classification models with interpretability methods to reveal insights into what specific propaganda techniques are employed within a text. 
+
+\paragraph{Linguistic and Game-Theoretic Approach to Propaganda Detection}
+The chosen method in the study for propaganda detection leveraged Shapley values, a concept from cooperative game theory, to interpret the decisions made by the LightGBM gradient boosting decision tree algorithm. The interpretation was framed around the idea of a cooperative game where each linguistic feature was treated as a player collaborating in the game.
+
+The Shapley value assigned a value to each feature (or player) based on its contribution to the prediction. Specifically, it calculated how much a particular feature, when added to different subsets of features, changes the prediction score. This gave a quantifiable measure of the importance of each feature in the overall prediction.
+
+The interpretability arises from the ability to break down the prediction into the sum of contributions from individual features. By isolating the impact of each feature, the Shapley value helped elucidate how different linguistic aspects of an article contribute to its classification as propaganda. This granular understanding provides insights into what specific characteristics of the text are most indicative of propaganda, translating the complex decision-making process of the model into terms that can be understood and analyzed.
+
+
+\paragraph{Interpretable Propaganda Detection Using Semantic and Syntactic Features}
+The second paper focuses on a method for detecting and explaining propaganda techniques at the sentence level, with interpretability being central to its approach. Based on the hypothesis that readers often engage with less than 50\% of online articles, the research considers this aspect in the engineering of features, aiming to reflect the actual reading behavior of users.
+
+The method employs three main categories of features:
 \begin{itemize}
-
-
-
-\item \textbf{Fine-Grained Analysis of Propaganda in News Articles} - Martino et al. \cite{EMNLP19DaSanMartino} provided a shared task on Fine-Grained Propaganda Detection at EMNLP-IJCNLP 2019. They created a novel dataset and proposed a Multi-Granularity Network (MGN) for fine-grained analysis. The MGN is a neural network architecture designed to tackle the challenge of detecting and classifying propaganda at various levels of granularity, such as word, fragment, sentence, and document levels.
-
-  
-
-  The task at EMNLP-IJCNLP 2019 presented challenges on Sentence Level Classification (SLC) and Fragment Level Classification (FLC), with notable contributions including:
-  
-  \begin{itemize}
-    \item \textbf{SLC Task:} Ensemble attention neural networks using BERT, fine-tuned BERT models \cite{Hua2019, HouChen2019}, and a combination of XGboost, BiLSTM, and BERT \cite{Al-Omari2019}.
-    \item \textbf{FLC Task:} A 20-way token-level classification approach using BERT \cite{YoosufYang2019}.
-    \item \textbf{Winning System in SLC Task:} An attention transformer based on the BERT language model with a linear softmax layer, using ensemble attention neural networks \cite{Mapes2019}.
-  \end{itemize}
-  
-\item \textbf{SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles} 
-
-In the SemEval-2020 Task 11, researchers and teams were challenged to detect propaganda techniques in news articles through two rigorous subtasks. The paper "SemEval-2020 Task 11: Detection of Propaganda Techniques in News Articles" \cite{semeval2020task11} extensively outlines the methodologies and techniques employed in this competition, showcasing the broad spectrum of machine learning approaches that were implemented.
-
-Subtask SI (Span Identification) required participants to identify specific text fragments containing propaganda within a plain-text document, while Subtask TC (Technique Classification) called for the classification of specific text fragments by one of 14 possible propaganda techniques.
-
-The competition attracted 250 teams, with 44 of them submitting on the test set, employing various methods, from using RoBERTa to concatenate representations \cite{singh2020} to adding complex features like named entities and rhetorical questions \cite{blaschke2020}.  
-
-Among the submissions, the best-performing systems stood out for their use of pre-trained Transformers and ensembles:
-
-
-
-The examination of varied methodologies led to several noteworthy observations:
-
-\begin{itemize}
-  \item \textbf{Utilization of Pre-Trained Models:} Using pre-trained models like BERT and RoBERTa provided better results by leveraging pre-existing linguistic structures \cite{singh2020}.
-
-  \item \textbf{Integration of Complex Linguistic Features:} The addition of named entities and rhetorical questions enriched model comprehension of the subtleties of propaganda \cite{blaschke2020}.
-
-  \item \textbf{Employment of Silver Data:} Silver data, comprised of machine-annotated instances, was used to broaden the training set and enhance model accuracy \cite{applicaai2020}.
-
-  \item \textbf{Ensemble Techniques:} Ensemble learning combined diverse model strengths, thereby enhancing overall predictive accuracy \cite{hitachi2020, aschern2020}.
-
-  \item \textbf{Transfer Learning Approaches:} The use of transfer learning aided in improving model performance by applying existing knowledge to new tasks \cite{aschern2020}.
-
-  \item \textbf{Re-Weighting and Balancing Strategies:} Tailored re-weighting strategies were employed to target specific or underrepresented examples, thus fostering balanced model performance \cite{applicaai2020}.
+\item \textbf{Relative Position of the Sentence ($f_{\text{rp}}$):} This captures the location of the sentence within the article, reflecting the importance of the sentence's position.
+\item \textbf{Topic Similarity and Stance with respect to the Title ($f_{\text{sim}}$ and $f_{\text{stn}}$):} These features analyze the alignment and correlation of the sentence with the title's subject matter and attitude.
+\item \textbf{Syntactic and Semantic Information ($f_{\text{dp}}$, $f_{\text{sent}}$, and $f_{\text{doc}}$):} This includes structural attributes like sentence complexity, along with sentiment analysis and document-level features to capture broader textual characteristics.
 \end{itemize}
 
-Among the competing methodologies, the best-performing systems were characterized by their innovative application of ensemble techniques, pre-trained Transformers, and integration of complex features:
-
-\begin{itemize}
-  \item \textbf{Subtask SI - Span Identification:} Notable methods included Hitachi's use of ensemble and feed-forward neural networks, and ApplicaAI's approach involving silver data and re-weighting \cite{hitachi2020, applicaai2020}.
-
-  \item \textbf{Subtask TC - Technique Classification:} Successful strategies included the aschern team's employment of a RoBERTa ensemble with contextual features and transfer learning, and Hitachi's use of a multi-model ensemble \cite{aschern2020, hitachi2020}.
-\end{itemize}
-
-\end{itemize}
-
-
+The method's interpretability arises from these transparent, quantifiable features that align closely with human language understanding. By employing such features, the model can associate specific propaganda techniques like Name Calling, Doubt, and Loaded Language with particular aspects of a text, making its decisions explainable.
 
 \subsection{Objective}
 
-The main objective of this section is to bridge the research gap in explainable Propaganda Technique classification. This involves the development of a classifier that not only categorizes various propaganda techniques but also provides reasoning behind these classifications in natural language. The goal is to produce a methodology which can be used to make the process of propaganda identification and understanding accessible to the general public.
+The main objective of this section is to address the research gap in propaganda technique classification by developing a method that the general public can easily understand and is not language dependent. Unlike traditional approaches that rely on specific linguistic feature engineering, the goal is to devise a language-agnostic methodology.
 
 \subsection{Dataset}
 
-The research utilizes the SemEval 2023 Task 3 dataset, titled ``Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup.'' Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
+The research utilizes the SemEval 2023 Task 3 dataset, from ``Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup.'' hereafter referred to as PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
 The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories:
 
@@ -294,39 +269,63 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
 \subsection{Methodology}
 
 
-\subsubsection{Augmenting the Propaganda Technique Corpus (PTC) with GPT3.5 Explanations}
 
-The Propaganda Technique Corpus (PTC) comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
+\subsubsection{Augmenting PTD with GPT3.5 Explanations}
 
-\begin{enumerate}
-\item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The process begins by priming GPT3.5 with a Chain of Thought prompt that outlines the task and clarifies the nature of the PTC data. The AI model is directed to generate explanations that justify why each label applies to the corresponding text.
+The PTD dataset primarily evaluates propaganda on paragraphs from various articles. Since our initial focus was to use transfer learning to analyze propaganda on Persian Twitter, each paragraph was considered as an independent input, necessitating special handling of specific labels of "Repetition."  Paragraphs containing the label "Repetition" were included only if the repetition occurred within the paragraph itself, or if a nearby paragraph (up to 2 surrounding paragraphs) contained the repetition. In cases where adjacent paragraphs exhibited repetition, they were concatenated as a singular paragraph. Otherwise, the paragraph was ignored. 
 
-\item \textbf{Generating Explanations for Each Entry}: We feed each entry from the PTC - both the text and its assigned label - to GPT3.5. The model then generates a descriptive explanation for how the label relates to the provided text.
+The PTD comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
 
-\item \textbf{Compiling the Augmented Data}: The new explanations, together with the original PTC data (texts and labels), are compiled into an enriched version of the PTC. This enhanced dataset not only contains texts and labels, but also includes the generated explanations, thereby providing additional context and insights.
 
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The GPT3.5 model was primed with a carefully crafted prompt that outlined the task and clarified the nature of the PTD data. It was directed to generate explanations that justified why each label applied to the corresponding text. The specific instructions sent to GPT3.5 were as follows:
 
-By augmenting the PTC, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions. 
+\begin{lstlisting}
+Instructions:
+    Read the provided JSON example containing the following fields: "id", "text", and "labels".
+    Check if there are any propaganda labels present in the "labels" field.
+    If there are propaganda labels:
+    a. Generate an explanation for each propaganda technique present in the text.
+    b. Formulate a comprehensive explanation of how each propaganda technique is employed in the text.
+    c. Include the explanation for each propaganda label in the output JSON.
+    If there are no propaganda labels:
+    a. Analyze the content of the text to provide an in-depth explanation of the elements within the text that support the absence of propaganda.
+    Return the output JSON object as the result.
+\end{lstlisting}
 
+    \item \textbf{Multiple Explanations}: To ensure diversity and richness in the generated explanations, multiple explanations for the same paragraph were obtained using GPT3.5. This facilitated a multi-faceted understanding of the text and ensured that different interpretations were captured.
+
+
+\end{itemize}
+
+By augmenting the PTD, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions.
+
+\subsubsection{Curation of Training Data}
+
+For training, two types of prompts were used to guide the model in recognizing propaganda techniques and generating explanations. The prompts are:
+
+\begin{lstlisting}
+instruction_only_labels = """
+Role: Propaganda Classifier
+Task:
+    Analyze text for propaganda techniques.
+    Return a JSON object with "labels".
+"""
+
+instruction_explanation = """
+Role: Propaganda Analyzer
+Task:
+    Analyze text for propaganda techniques.
+    If found, create a comprehensive and in-depth explanation of the technique(s).
+    If not, create a comprehensive and in-depth explanation of why the text is not propaganda.
+    Return a JSON object with "labels" and "explanation".
+"""
+\end{lstlisting}
+
+In the JSON structure, the 'labels' key had priority, reflecting its primary role in the classification task. 
 
 
 \subsection{Results}
 
-% \subsubsection{Training the Model}
-
-% The LLaMA 7B language model was utilized during the training phase. The models are designed to predict the probability of subsequent tokens given the prior ones in a sequence. We harnessed these pre-trained capabilities, along with the architecture of instruction-based models, to formulate the training data as follows:
-
-% \begin{enumerate}
-
-% \item \textbf{Structuring the Training Data}: Each instance in the training data was assembled to include an instruction, the input text, and the corresponding labels and explanations as the anticipated output. This setup essentially guided the model in executing the propaganda technique labeling task. A unique aspect of this training structure is that it prepared the model to predict a JSON output with two specific keys: 'labels', an array of strings, and 'explanation', a string. Moreover, as an augmentation to this training, the model was also trained to predict only the 'labels' in a JSON format, without the 'explanation'.
-
-
-% \item \textbf{Fine-Tuning the Model}: The LLaMA 7B models were fine-tuned using this structured dataset, including Explanation Augmented PTC. The fine-tuning was conducted within the framework of casual language modeling, with the model's objective remaining the prediction of the subsequent tokens in the sequence. 
-
-% \item  \textbf{Evaluation}: To ensure the validity of our findings, our predictions were submitted to the organizers of the Propaganda Techniques Challenge (PTC). They evaluated the results independently, which allowed us to compare our findings with other submissions. 
-% \end{enumerate}
-
-% By employing the Explanation Augmented PTC dataset in the training phase, we guided the model to predict a JSON object containing two keys: 'labels' and 'explanation'. This holistic approach enabled the model to assign labels and provide accompanying explanations, making the classification process more comprehensive and explainable.
-
+\subsubsection{Ex-AUG PTD}
 
