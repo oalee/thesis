@@ -22,6 +22,9 @@ This initial clustering and analysis revealed ideological overlaps and anomalies
 \include{sections/06_images_0}
 
 \subsubsection{Affiliation Identification}
+
+The algorithm is applied iteratively with varying thresholds from 1 to 20 to establish a minimum threshold that does not exhibit ideological inconsistencies in ideological groups. This is achieved by examining the top 200 hashtags used within each ideological group for several iterations of this algorithm with different thresholds. 
+
 Through iterative testing and examination of the top 200 hashtags within each ideological group, it was determined that a threshold value of 5 (denoted as $\beta = 5$) provided the minimal value that yields the most consistent and accurate ideological affiliations. This threshold minimized ideological inconsistencies among users and was therefore adopted as the optimal value for our analysis.
 
 Figure \ref{fig:overall-affiliation-distributions} presents the overall affiliation distribution, excluding unaffiliated individuals, providing a broad context for more detailed investigations.

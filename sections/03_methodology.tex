@@ -1,12 +1,14 @@
 \subsection{Methodology}
 \label{sec:methodology}
 
-
+In studying the impact of propaganda within the context of the Women.Life.Freedom movement on Twitter, this research applies a methodology particularly suited for unlabeled Twitter datasets. This approach combines a spectrum of computational and analytical techniques, each designed to delve into different aspects of the phenomenon while requiring minimal supervision. This section provides an overview of the methodology, discussing its stages, including unsupervised clustering, hashtag labeling, ideological affiliation assignment, and topic modeling and trend analysis.
 % \subsection{Social Network Analysis}
 
 \subsubsection{Research Design}
 
-This study employs a mixed-methods research design to investigate the dynamics of propaganda influence on Women.Life.Freedom grassroots movement on Twitter. By integrating qualitative and quantitative data, the mixed-methods approach allows for a more comprehensive understanding of the issue under study. Specifically, this research investigates propaganda techniques using different analytical approaches, including social network analysis, hashtag analysis, keyword and bag-of-words analysis, and timeline analysis.
+
+
+This research is grounded in a quantitative design that leverages computational techniques to analyze propaganda influence on the Women.Life.Freedom movement within Twitter. This methodology is marked by its utilization of network analysis, hashtag analysis, keyword, topic modeling, and trend analysis. These tools collectively provide an insightful understanding of the intricate dynamics at play within this digital space.
 
 
 \subsubsection{Data Collection}
@@ -28,10 +30,16 @@ The rationale behind selecting these specific queries for gathering a user pool 
 
 
 \subsubsection{Social Network Analysis}
-The Social Network Analysis (SNA) phase begins with an initial clustering phase, followed by labeling, algorithmic analysis, identification of influential figures, and topic modeling. 
 
-\subsubsection{Cluster and Hashtag Identification}
+% The objective here is to analyze the effect of propaganda on Twitter around the Women.Life.Freedom movement. The Social Network Analysis (SNA) phase begins with a clustering phase, followed by labeling, algorithmic analysis,  and topic modeling and trend analysis. 
 
+Social Network Analysis (SNA) forms the foundation of this research approach. It aims to scrutinize the effects of propaganda within Twitter conversations centered around the Women.Life.Freedom movement. The SNA process unfolds through several distinct yet interconnected phases.
+
+The initial phase involves unsupervised clustering, designed to segment and identify propaganda networks with minimal labeling. The following phase, hashtag labeling, focuses on classifying different ideologies based on associated hashtags within the dataset. Next, an algorithmic assignment of ideological affiliation to each user is performed, linking the network's actors to specific ideological groupings. Lastly, the SNA process concludes with topic modeling and trend analysis, which unravel the evolution of discussion themes over time and pinpoint the influence of the identified propaganda networks.
+
+\subsubsection{Unsupervised Clustering}
+
+Here the objective is to cluster propaganda networks.
 This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
 
 \vspace{0.1em}
@@ -40,7 +48,7 @@ This step involves clustering the data and identifying hashtags from clusters to
 \begin{enumerate}
 \item Construct a bipartite graph with users and the top $n$ hashtags as nodes. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period.
 \item Apply the Leiden community detection algorithm to the bipartite graph to cluster the users and hashtags.
-\item Analyze the top 200 hashtags within each cluster for ideological overlaps to find the optimal number of hashtags ($n$) to include.
+\item Analyze the top hashtags within each cluster for ideological overlaps to find the optimal number of hashtags ($n$) to include. If the experimentation exhibits minimal overlap, the algorithm is done, otherwise, go to step 1.
 
 \end{enumerate}
 
@@ -48,7 +56,9 @@ This step involves clustering the data and identifying hashtags from clusters to
 
 \subsubsection{Hashtag Labeling}
 
-Following the clustering process, the same users' cluster use of hashtags in the period from 2022-01-01 to 2023-04-16 is then analyzed, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
+The common approach to assigning ideological affiliation often involves labeling data and training a model on the labeled data. However, when done by a single individual, this process can be methodologically flawed due to potential bias and a limited perspective. Moreover, the absence of an appropriate pre-labeled dataset for training further exacerbates the challenge. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
+
+Here, the objective is to label hashtags associated with ideologies in the dataset. Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
 
 \textit{Procedure:}
 \begin{enumerate}
@@ -64,7 +74,9 @@ Following the clustering process, the same users' cluster use of hashtags in the
 
 \subsubsection{Assigning Ideological Affiliation}
 
-Following unsupervised clustering and hashtag labeling, the study assigns an ideological affiliation to each user in the data set algorithmically. The methodology employs a filtering algorithm that considers various factors, such as the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, and a predefined threshold count for considering a user's affiliation. While this methodology does not capture the ideological affiliation of all users—given that not everyone uses hashtags to express ideology—it is sufficient for identifying propaganda networks. This is due to the frequent use of hashtags as slogans by propagandists.
+
+
+Here, the objective is to assign user's affiliation algorithmically. Following unsupervised clustering and hashtag labeling, the study assigns an ideological affiliation to each user in the data set. The methodology employs a filtering algorithm that considers various factors, such as the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, and a predefined threshold count for considering a user's affiliation. While this methodology does not capture the ideological affiliation of all users—given that not everyone uses hashtags to express ideology—it is sufficient for identifying propaganda networks.
 
 \textit{Procedure:}
 
@@ -74,57 +86,42 @@ Following unsupervised clustering and hashtag labeling, the study assigns an ide
 
 \item \textbf{Aggregate counts and filter:} These counts are then aggregated for each user and affiliation. If a user has used an affiliated hashtag less than a set threshold $\beta$, that affiliation is dropped for the user.
 
-\item \textbf{Assign affiliation:} For each user, the algorithm identifies the most frequently used affiliated ideological group. This affiliation is assigned to the user with certain conditions as follows:
+\item \textbf{Assign affiliation:} For each user, the algorithm identifies the most frequently used affiliated ideological group. The user is assigned to this group unless this affiliation is shared among multiple ideologies. If this is the case, the algorithm proceeds as follows:
 
 \begin{enumerate}
-    \item If the most frequent affiliation is 'Left' but any exclusive MEK hashtag is used, then 'MEK' is assigned.
-    \item If the most frequent affiliation is 'Left' but any exclusive Kurdish Independence hashtag is used, then 'KurdishIndependence' is assigned.
-    \item If the majority of the hashtags the user uses are 'Shia' and all are exclusive to Shia, then 'Shia' is assigned. If not, and there are any exclusive Islamic Republic hashtags used, then 'Islamic Republic' is assigned. If not, and there are any exclusive MEK hashtags used, then 'MEK' is assigned. If not, and there are any exclusive Monarchy hashtags used, then 'Monarchy' is assigned. If none of these conditions are met, 'Islamic Republic' is assigned as the user uses hashtags affiliated with both 'Islamic Republic' and 'Shia'.
-    \item For all other cases, the most frequently used affiliated ideological group is assigned as the user's affiliation.
+\item Search for any exclusive hashtags used by the user associated with the ideologies sharing the most frequent affiliation.
+\item If the user has used an exclusive hashtag for a particular ideology among these, the user is assigned to that ideology.
+\item If the user has not used exclusive hashtags, the user remains assigned to the most frequently used affiliation.
 \end{enumerate}
 
-\item \textbf{Unaffiliated users:} For users that did not use any affiliated hashtags after applying the threshold, 'Unaffiliated People' is assigned as their affiliation.
+\item \textbf{Unaffiliated users:} For users who did not use any affiliated hashtags after applying the threshold, 'Unaffiliated People' is assigned as their affiliation.
 
 \end{enumerate}
 
-The algorithm is applied iteratively with varying thresholds from 1 to 20 to establish a minimum threshold that does not exhibit ideological inconsistencies in ideological groups. This is achieved by examining the top 200 hashtags used within each ideological group for several iterations of this algorithm with different thresholds. 
 
-\subsubsection{Famous Socio-Political Character Assassination, Vulgar Insult, and Derogatory Mention Analysis}
+\subsubsection{Topic Modeling and Trend Analysis}
+The goal of this analysis is to explore the evolution of the topics of discussion over time and the influence of propaganda networks. The analysis is performed using n-grams of tweets, computed daily, and then aggregated based on the number of users who used a particular n-gram on a given day per affiliation group.
 
-The next step in the analysis is to investigate the most influential socio-political actors within the context of the Women.Life.Freedom movement, focusing on their treatment in Twitter discussions. The actors selected for this analysis are major players, particularly the six initial members of the Alliance for Democracy and Freedom for Iran (ADFI)\footnote{\href{https://adfiran.com/en/}{https://adfiran.com/en/}}. Alongside these individuals, Khamenei, the supreme leader of the Islamic Republic, and Ali Ebrahimzade, the initiator of the \#NormalLife Campaign on Twitter and the Normal Life Council (NLCouncil)\footnote{\href{https://www.nlcouncil.org/about/}{https://www.nlcouncil.org/about/}} are included.
+\paragraph{Pipeline Overview}
+The data processing pipeline is as follows:
 
-\textit{Procedure:}
 \begin{enumerate}
-\item Compile a list of identifiers for each individual, focusing on how they are commonly referred to in Persian.
-\item Find a list of specific vulgar insults, character assassination attempts aimed at these individuals, and a general list of swear words. These lists will form the basis of the terms searched for in the tweets.
-\item Perform a search process within the tweet data, looking for instances where these identifiers and terms from the prepared lists appear together. This will highlight instances of targeted vulgar insult and character assassination against influential socio-political actors. 
-\item Quantitatively analyze the frequency of these instances for each actor to determine the extent of derogatory mentions.
-\item Group these instances by the ideological affiliations identified in the previous clustering step and analyze the frequency.
-
+  \item \textbf{Cleaning:} The tweet text is cleaned by removing mentions, the top 5 most frequently used hashtags (e.g., \#MahsaAmini), Persian punctuation, and URLs.
+  \item \textbf{Normalization and Stop Words Removal:} The tweets are normalized and stop words, in both Persian and English, are removed using the StopWordsCleaner from the sparknlp library.
+  \item \textbf{Tokenization and Lemmatization:} The cleaned tweets are tokenized into individual words (tokens) and these tokens are lemmatized, reducing words to their base or root form.
+  \item \textbf{N-Grams Generation:} N-grams, ranging from unigrams (single words) to 4-grams (four-word sequences), are generated from the lemmatized tokens.
+  \item \textbf{Feature Extraction and Transformation:} A CountVectorizer is used to convert the text documents to vectors of term counts, followed by computing IDF (Inverse Document Frequency) to reflect the importance of a word to a document in the collection.
+  \item \textbf{Aggregation and Filtering:} The resulting n-grams are aggregated by the number of users using a particular n-gram per day and per affiliation group. 
+  % Specific filtering criteria are applied, such as ignoring n-grams used by less than five users, excluding unigrams, and only considering the top 100,000 n-grams in terms of user count.
+  \item \textbf{Output:} The final result of this pipeline is a dataframe that contains, for each date, n-gram, and assigned affiliation, the count of that n-gram, the count of unique users who used that n-gram, and the rank of the n-gram in terms of user count and n-gram size.
 \end{enumerate}
 
-\subsubsection{Influential Users Analysis}
+\paragraph{Visualization and Analysis}
 
-\subsubsection{Identifying Influential Users}
+After processing the data, drastic changes in the flow of topics over time are visualized. This visualization is used to identify significant shifts in the topics of discussion. The topics leading to these shifts are then analyzed in depth to analyze the cause and effect of these changes.
 
-Here the objective is to identify influential users and propagandists within the Women.Life.Freedom movement. 
-This analysis selects 'likes' as a primary measure of influence. Two primary factors substantiate this decision. First, the Twitter algorithm attributes substantial significance to 'likes' compared to other metrics such as replies and retweets, thereby influencing the visibility and propagation of tweets more. Second, the available dataset furnishes an accurate count of likes for each tweet, while the exact number of mentions is not available, hence selecting likes offers a robust measure of influence.
+\paragraph{Choosing N-grams Over Other Topic Modeling}
+Although NLP topic modeling methods like BERT topic modeling can provide a robust approach for topic modeling, their implementation was not feasible given the large magnitude of the dataset. These methods require the entirety of the data to be loaded into memory at once, making them computationally intensive and impractical for this analysis. Moreover, BERT and N-Gram topic modeling often yield better results when combined with sentiment analysis or when applied to labeled datasets to interpret or as a feature for Neural networks or specific categories of text such as hate speech.
 
-Moreover, although 'likes' as a measure of influence can be susceptible to manipulation by bots or coordinated campaigns, this potential distortion does not undermine the analysis within this specific context. On the contrary, should propagandists employ such strategies to augment their influence, a metric based on 'likes' would capture this behavior. Consequently, this approach is anticipated to provide a more accurate representation of the actual influence wielded by propagandists within the Women.Life.Freedom movement.
-
-Further, this study takes into account the total likes count of users after Mahsa (post-September 14th, 2022), to analyze influential accounts in the movement. The distribution of likes is then visualized to select the top $\theta$ percent of accounts based on their cumulative likes count, thus identifying the most influential users within this specified timeframe.
- 
-\subsubsection{Topic Modeling and Timeline Analysis}
-
-The next step centers around topic modeling and timeline analysis. After the influential users are identified and grouped by their ideological affiliations, the content of their tweets is processed for topic modeling. This involves an examination of n-grams analysis weekly. Topic modeling allows for identifying the main themes and issues that each group focuses on over time.
-
-The timeline analysis aims to understand how the narratives and main points of focus for each group have evolved with the progression of the Women.Life.Freedom movement. This can provide insights into how different ideologies respond to major events and shifts within the movement.
-
-\textit{Procedure:}
-\begin{enumerate}
-\item Select tweets from identified influential users weekly.
-\item Perform topic modeling on the collected tweets, extracting n-grams to identify prevalent themes and topics.
-\item Analyze the evolution of these topics over time, identifying shifts and trends in the focus of different ideological groups.
-\end{enumerate}
-
+Given these challenges and the lack of pre-trained models and labeled datasets in Persian, an n-gram-based approach was chosen as a more viable alternative. N-grams, sequences of n-words used together, provide a practical and efficient way of analyzing large datasets. They can effectively capture the main topics of text by identifying recurring sequences of words that carry significant meaning. Moreover, the generation and use of n-grams are not dependent on the availability of pre-trained models or labeled datasets, thereby circumventing the limitations faced in Persian language processing. This makes n-grams a particularly useful tool for topic modeling and trend analysis in large-scale and resource-limited settings like this analysis.
 
