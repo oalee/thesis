@@ -15,13 +15,11 @@ This research is grounded in a quantitative design that leverages computational 
 
 
 
-This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape, a Python library that scrapes Twitter data without the need for API access (see \url{https://github.com/JustAnotherArchivist/snscrape}). 
-In addition to Twitter data, this study integrates the Propaganda Technique Corpus (PTC), a secondary source encompassing a multilingual dataset with annotations of propaganda techniques.
+This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape, a Python library that scrapes Twitter data without the need for API access (see \url{https://github.com/JustAnotherArchivist/snscrape}). This approach was chosen because Twitter recently discontinued its Academic API, which previously allowed researchers to access historical and real-time Twitter data. 
 
 
-
-For data collection, tweets containing specific Persian-language search queries were scraped to identify a relevant subset of Twitter users engaged in or affected by the movement. The search queries include \textpersian{“زن زندگی آزادی”} (translated as “Women Life Freedom”) and \textpersian{“مرد میهن آبادی”} (translated as “Men Homeland Prosperity”). These queries were employed as they are emblematic of the lexicon recurrently used in discussions and propaganda pertinent to the movement. These queries were used to scrape tweets on the 5th of April, 2023, leading to the identification of a pool of 465579 users. Subsequently, the complete timelines of these users were collected between the 5th of April to the 17th of April, 2023.  
-Consequently, the dataset contains posts from September 25, 2006, to April 17, 2023.
+For data collection, tweets containing specific Persian-language search queries were scraped to identify a relevant subset of Twitter users engaged in or affected by the movement. The search queries include \textpersian{“زن زندگی آزادی”} (translated as “Women Life Freedom”), \textpersian{“مرد میهن آبادی”} (translated as “Men Homeland Prosperity”), and \textpersian{“مهسا امینی”} (“Mahsa Amini”). These queries were employed as they are emblematic of the lexicon recurrently used in discussions and propaganda pertinent to the movement. These queries were used to scrape tweets on the 5th of April, 2023, leading to the identification of a pool of 465,579 users. The complete timelines of these users were collected between the 5th of April to the 17th of April, 2023.  
+Subsequently, the dataset contains posts from September 25, 2006, to April 17, 2023. Unfortunately, the dataset could not be updated beyond this point as the snscrape tool also ceased functioning. Furthermore, due to the limitations of snscrape and the unavailability of Twitter's Academic API, the follower, retweet, and like networks could not be collected. This represents a significant limitation in the data collection process, affecting the ability to fully understand the dissemination of information and the structure of interactions among the Twitter users involved in the movement.
 
 
 The rationale behind selecting these specific queries for gathering a user pool is based on the understanding that these terms are integral to the discourse surrounding the Women.Life.Freedom movement and are employed by a diverse array of Twitter users. Notably, while activists and supporters of the movement use these terms, they are also employed by other entities, such as state-associated propagandists and various political factions. These groups often use these terms to interact with, influence, or respond to the movement. By using these terms as queries, the data collection process can capture a representative pool of Twitter users actively engaging with the movement or its themes, either in support or otherwise. This enables the study to include a wide spectrum of perspectives and dynamics that reflect the complex environment in which the Women.Life.Freedom movement operates.
@@ -40,25 +38,30 @@ The initial phase involves unsupervised clustering, designed to segment and iden
 \subsubsection{Unsupervised Clustering}
 
 Here the objective is to cluster propaganda networks.
-This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
+This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the Leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period, with the edge weight equal to the number of times the user has used the hashtag. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
+
+This process is conducted over two distinct periods, termed "Before Mahsa" (January 2022 to September 14, 2022) and "After Mahsa" (September 14, 2022 to April 1, 2023). The period "Before Mahsa" is selected to identify pre-existing networks. These results are then evaluated by comparing the consistency between these two periods.
 
 \vspace{0.1em}
 
 \textit{Procedure:}
 \begin{enumerate}
-\item Construct a bipartite graph with users and the top $n$ hashtags as nodes. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period.
+\item Choose a study period: "Before Mahsa" or "After Mahsa" and select an initial number of top hashtags ($n$).
+\item Construct a bipartite graph with users and the top $n$ hashtags as nodes for the selected period. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period. The weight of an edge between a user and a hashtag node is set to the number of times the user has used the hashtag.
 \item Apply the Leiden community detection algorithm to the bipartite graph to cluster the users and hashtags.
-\item Analyze the top hashtags within each cluster for ideological overlaps to find the optimal number of hashtags ($n$) to include. If the experimentation exhibits minimal overlap, the algorithm is done, otherwise, go to step 1.
-
+\item Analyze the top hashtags within each cluster from both periods for ideological overlaps. If the optimal number of hashtags has been found and minimal overlap is observed, the algorithm is done. If not, adjust the number of top hashtags ($n$) and repeat steps 1-4. 
 \end{enumerate}
 
 
 
 \subsubsection{Hashtag Labeling}
 
-The common approach to assigning ideological affiliation often involves labeling data and training a model on the labeled data. However, when done by a single individual, this process can be methodologically flawed due to potential bias and a limited perspective. Moreover, the absence of an appropriate pre-labeled dataset for training further exacerbates the challenge. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
 
-Here, the objective is to label hashtags associated with ideologies in the dataset. Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
+Here, the objective is to label hashtags associated with ideologies in the dataset for a deterministic clustering of the propaganda networks.
+The common approach to assigning ideological affiliation involves labeling data and training a model on the labeled data. However, when done by a single individual, this process is methodologically flawed due to potential bias and a limited perspective. Moreover, the absence of an appropriate pre-labeled dataset for training further exacerbates the challenge. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
+
+ Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed in both the Before and After Mahsa periods, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. 
+% The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
 
 \textit{Procedure:}
 \begin{enumerate}
@@ -100,7 +103,7 @@ Here, the objective is to assign user's affiliation algorithmically. Following u
 
 
 \subsubsection{Topic Modeling and Trend Analysis}
-The goal of this analysis is to explore the evolution of the topics of discussion over time and the influence of propaganda networks. The analysis is performed using n-grams of tweets, computed daily, and then aggregated based on the number of users who used a particular n-gram on a given day per affiliation group.
+The goal of this analysis is to explore the evolution of the topics of discussion over time and the influence of propaganda networks on redirecting discussions. The analysis is performed using n-grams of tweets, computed daily, and then aggregated based on the number of users who used a particular n-gram on a given day per affiliation group.
 
 \paragraph{Pipeline Overview}
 The data processing pipeline is as follows:
@@ -110,10 +113,10 @@ The data processing pipeline is as follows:
   \item \textbf{Normalization and Stop Words Removal:} The tweets are normalized and stop words, in both Persian and English, are removed using the StopWordsCleaner from the sparknlp library.
   \item \textbf{Tokenization and Lemmatization:} The cleaned tweets are tokenized into individual words (tokens) and these tokens are lemmatized, reducing words to their base or root form.
   \item \textbf{N-Grams Generation:} N-grams, ranging from unigrams (single words) to 4-grams (four-word sequences), are generated from the lemmatized tokens.
-  \item \textbf{Feature Extraction and Transformation:} A CountVectorizer is used to convert the text documents to vectors of term counts, followed by computing IDF (Inverse Document Frequency) to reflect the importance of a word to a document in the collection.
-  \item \textbf{Aggregation and Filtering:} The resulting n-grams are aggregated by the number of users using a particular n-gram per day and per affiliation group. 
+  \item \textbf{TF-IDF:} A CountVectorizer is used to convert the text documents to vectors of term counts, followed by computing IDF (Inverse Document Frequency) to reflect the importance of a word to a document in the collection.
+  \item \textbf{Aggregation:} The resulting n-grams are aggregated by the number of users using a particular n-gram per day and per affiliation group. 
   % Specific filtering criteria are applied, such as ignoring n-grams used by less than five users, excluding unigrams, and only considering the top 100,000 n-grams in terms of user count.
-  \item \textbf{Output:} The final result of this pipeline is a dataframe that contains, for each date, n-gram, and assigned affiliation, the count of that n-gram, the count of unique users who used that n-gram, and the rank of the n-gram in terms of user count and n-gram size.
+  \item \textbf{Output:} The final result of this pipeline is a dataframe that contains, for each date, n-gram, and assigned affiliation usage count of that n-gram, the count of unique users who used that n-gram, and the rank of the n-gram in terms of user count and n-gram size.
 \end{enumerate}
 
 \paragraph{Visualization and Analysis}

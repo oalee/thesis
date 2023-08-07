@@ -264,12 +264,31 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
         
 \end{itemize}
 
+\begin{figure}[htbp]
+    \centering
+    
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/original_labels_distribution.png}
+        \caption{Original label distribution of PTD dataset.}
+        \label{fig:orig_label_dist}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/downsampled_labels_orig_distribution.png}
+        \caption{Downsampled original label distribution.}
+        \label{fig:downsampled_orig_label_dist}
+    \end{subfigure}
+    
+    \caption{Original label distributions of the PTD dataset.}
+    \label{fig:original_labels}
+\end{figure}
 
 \subsection{Methodology}
 
-The main objective of this section is to address the research gap in propaganda technique classification by developing a method that the general public can easily understand and is not language dependent. Unlike traditional approaches that rely on specific linguistic feature engineering, the goal is to devise a language-agnostic methodology.
 
 \subsubsection{Augmenting PTD with GPT3.5 Explanations}
+
+The main objective of this section is to address the research gap in propaganda technique classification by developing a method that the general public can easily understand and is not language dependent. Unlike traditional approaches that rely on specific linguistic feature engineering, the goal is to devise a language-agnostic methodology.
 
 The PTD dataset primarily evaluates propaganda on paragraphs from various articles. Since our initial focus was to use transfer learning to analyze propaganda on Persian Twitter, each paragraph was considered as an independent input, necessitating special handling of specific labels of "Repetition."  Paragraphs containing the label "Repetition" were included only if the repetition occurred within the paragraph itself, or if a nearby paragraph (up to 2 surrounding paragraphs) contained the repetition. In cases where adjacent paragraphs exhibited repetition, they were concatenated as a singular paragraph. Otherwise, the paragraph was ignored. 
 
@@ -292,16 +311,17 @@ Instructions:
     Return the output JSON object as the result.
 \end{lstlisting}
 
-    \item \textbf{Multiple Explanations}: To ensure diversity and richness in the generated explanations, multiple explanations for the same paragraph were obtained using GPT3.5. This facilitated a multi-faceted understanding of the text and ensured that different interpretations were captured.
+    \item \textbf{Multiple Explanations}: To ensure diversity and richness in the generated explanations, multiple explanations for the same paragraph were obtained using GPT3.5. Paragraphs from the PTD dataset were randomly selected for explanation generation. 
 
 
 \end{itemize}
 
 By augmenting the PTD, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions.
 
+
 \subsubsection{Curation of Training Data}
 
-For training, two types of prompts were used to guide the model in recognizing propaganda techniques and generating explanations. The prompts are:
+For training, two types of prompts were used to optimize the model. The prompts are:
 
 \begin{lstlisting}
 instruction_only_labels = """
@@ -323,8 +343,112 @@ Task:
 
 In the JSON structure, the 'labels' key had priority, reflecting its primary role in the classification task. 
 
+\paragraph{Iterative Downsampling of Datasets}
+Given the inherent imbalances in the dataset distribution, the iterative downsampling approach was adopted. This method ensures that instances are chosen such that no specific label surpasses a pre-defined target count. 
 
 \subsection{Results}
 
-\subsubsection{Ex-AUG PTD}
 
+% Second figure with explanation augmented distributions
+
+
+
+\subsubsection{Explanation Augmented PTD (exAug-PTD)}
+
+The explanation augmented label distributions provide a visualization of the number of instances for each propaganda technique in the augmented PTD dataset, as depicted in Figure \ref{fig:ex_labels}.
+
+\begin{figure}[htbp]
+    \centering
+    
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/labels_ex_distribution.png}
+        \caption{Explanation augmented label distribution of PTD dataset.}
+        \label{fig:ex_label_dist}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/downsampled_labels_distribution.png}
+        \caption{Downsampled explanation augmented label distribution.}
+        \label{fig:downsampled_ex_label_dist}
+    \end{subfigure}
+    
+    \caption{Explanation augmented label distributions of the exAug-PTD dataset.}
+    \label{fig:ex_labels}
+\end{figure}
+
+
+Below are randomly selected English samples of generated explanations from the augmented dataset. Each sample's explanation is sampled twice.
+
+\begin{itemize}
+
+\item
+\textbf{Input:}
+"Once again the media are blaming the messenger instead of dealing with Islamic violence."
+
+\textbf{Labels:} Whataboutism
+
+\textbf{Generated Explanation 1:}
+The text exhibits the propaganda technique of Whataboutism. Whataboutism is employed when the speaker deflects criticism or blames another party instead of addressing the main issue at hand. In this case, the author of the text accuses the media of blaming the messenger instead of addressing Islamic violence. By using Whataboutism, the author attempts to divert attention away from the topic of Islamic violence and shift the blame onto the media. This technique aims to manipulate the audience's perception and avoid addressing the actual issue.
+
+\textbf{Generated Explanation 2:}
+The text contains the propaganda technique of 'Whataboutism.' This technique is employed by diverting attention from the main issue, which is the media's blame on the messenger, and shifting the focus to another issue, namely Islamic violence. By doing so, the text aims to undermine the legitimacy of the media's criticism and deflect attention away from the original topic.
+
+\item
+\textbf{Input:}
+"Share their articles on your own social media accounts. If they can’t get their work out there, we can help."
+
+\textbf{Labels:} False Dilemma No Choice
+
+\textbf{Generated Explanation 1:}
+The text contains the propaganda technique of False Dilemma, specifically the subtype of No Choice. The False Dilemma technique is employed by presenting a limited set of options and falsely suggesting that these are the only choices available, thereby excluding other alternatives. In this case, the text urges the reader to share the articles on their social media accounts as a means of support. By emphasizing this specific action, it creates the impression that not sharing the articles is equivalent to not helping. The objective of this propaganda technique is to manipulate the reader into feeling obligated to share the articles, without considering alternative ways of supporting the cause or evaluating the content's credibility. The target audience is encouraged to feel a sense of urgency and responsibility, potentially leading to uncritical sharing without fully assessing the information's accuracy or validity.
+
+\textbf{Generated Explanation 2:}
+The text contains the propaganda technique known as False Dilemma-No Choice. This technique is employed through the statement 'Share their articles on your own social media accounts.' The technique presents a limited set of options, suggesting that the only choices available are to either share the articles or not. By framing the situation as a dichotomy, it manipulates the reader into believing that there are no alternative courses of action. This technique aims to restrict critical thinking and coerce individuals into taking a specific action by eliminating the consideration of other possibilities or choices.
+
+\item
+\textbf{Input:}
+"Then suddenly, those illegal aliens claimed they were being denied an opportunity to file for asylum or were not receiving due process. They filed a case in the Federal courts and were assigned to a Kritarch, Patti Saris, who apparently thinks she runs immigration policy, even after aliens have had their day in court. Saris thinks she can usurp the Constitution of the United States based on her whims regarding immigration policy."
+
+\textbf{Labels:} Causal Oversimplification, Repetition
+
+\textbf{Generated Explanation 1:}
+The text contains the propaganda techniques of Causal Oversimplification and Repetition.
+
+Causal Oversimplification: This propaganda technique is employed when the text unfairly simplifies a complex issue by attributing the entire problem to a single cause. In this case, the text implies that the illegal aliens claimed they were being denied an opportunity to file for asylum or were not receiving due process, and then jumps to the conclusion that Judge Patti Saris thinks she runs immigration policy. This oversimplification ignores the multiple factors and legal complexities involved in immigration proceedings.
+
+Repetition: The technique of repetition is used in the text to reinforce a particular message or idea. The phrase 'illegal aliens' is repeated multiple times, creating a negative association and potentially influencing the reader's perception. The repetition aims to evoke emotional responses and shape public opinion by continuously emphasizing the term 'illegal aliens' in a derogatory manner.
+
+\textbf{Generated Explanation 2:}
+The text contains multiple propaganda techniques.
+
+1. Causal Oversimplification: This technique is employed in the text through the statement 'who apparently thinks she runs immigration policy.' By portraying Judge Patti Saris as an individual who single-handedly controls immigration policy, the text oversimplifies the complex nature of the immigration system and attributes all decision-making power to her.
+
+2. Repetition: The propaganda technique of repetition is used in the text with the repeated use of the phrase 'illegal aliens.' This repetition aims to reinforce a negative perception of immigrants by emphasizing their illegal status and potentially invoking fear or distrust.
+
+Overall, the text employs these propaganda techniques to distort the reality of immigration policy and present a biased view that portrays immigrants in a negative light, simplifies complex issues, and reinforces stereotypes and prejudices.
+
+\item
+\textbf{Input:}
+"Madagascar Outbreak: It Is ‘Inevitable’ The Plague Becomes Resistant To Drugs"
+
+\textbf{Labels:} Appeal to Authority
+
+\textbf{Generated Explanation 1:}
+The text contains the propaganda technique of Appeal to Authority. This technique is employed through the use of the phrase 'It Is ‘Inevitable’ The Plague Becomes Resistant To Drugs.' By invoking the authority of an unnamed source or expert who claims that the outcome of the plague becoming resistant to drugs is 'inevitable,' the text aims to persuade the audience to accept this claim without questioning it. The technique relies on the assumption that the audience will trust and defer to the authority figure mentioned, without providing concrete evidence or reasoning to support the claim. This appeal to authority can be manipulative by influencing the audience's beliefs and opinions based solely on the reputation or status of the authority figure.
+
+\textbf{Generated Explanation 2:}
+The text contains the propaganda technique of Appeal to Authority. This technique involves using the opinion or endorsement of an authority figure to lend credibility and persuade the audience. In this case, the text implies that it is inevitable for the plague to become resistant to drugs based on an authoritative source or expert opinion. The target of this propaganda could be the general public or individuals concerned about the outbreak. The objective is to instill a sense of urgency and create a belief that immediate action or attention is necessary to address the issue of drug resistance in the context of the Madagascar outbreak.
+
+\item
+\textbf{Input:}
+"Human beings are naturally ordered towards the truth, and we have to work at assuming a lie. This is why confidence tricksters can be successful, why lying works for getting what you want; people don’t see it coming. The first natural assumption is trust, at least at the basic level of expecting truth most of the time. We therefore instinctively see lying as a betrayal of trust."
+
+\textbf{Labels:} None
+
+\textbf{Generated Explanation 1:}
+The provided text does not contain any propaganda labels. It appears to be a statement about human nature and the instinctive trust we place in others. The content focuses on the idea that human beings are naturally inclined towards truth and see lying as a betrayal of trust. It discusses how confidence tricksters and liars can be successful because people often don't anticipate deception. The language used in the text is descriptive and aims to explain the phenomenon of trust and lying. Overall, the text does not employ manipulative techniques or attempt to influence opinions or beliefs, but rather provides an analysis of human behavior.
+
+\textbf{Generated Explanation 2:}
+No propaganda techniques were identified in the text. The text primarily discusses human nature and the instinctive expectation of truth. It explores how lying can be successful due to people's natural assumption of trust and the subsequent betrayal of that trust when lies are detected. The absence of propaganda labels in the text indicates that it focuses more on general observations and insights rather than employing specific propaganda techniques.
+
+\end{itemize}
