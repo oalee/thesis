@@ -1,7 +1,6 @@
-
 \documentclass{article}
-\usepackage{fontspec}
 \usepackage{polyglossia}
+\usepackage{fontspec}
 \usepackage{graphicx}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
@@ -18,14 +17,19 @@
 
 \usepackage{listings}
 
+\usepackage{longtable}
+
+
+\usepackage{listings}
+
 \lstset{
     basicstyle=\ttfamily,
     breaklines=true,
 }
 
 \usepackage{titlesec}
-
-
+% \newfontfamily\englishfont{Times New Roman}
+% \setmainfont{Times New Roman}
 
 \usetikzlibrary{shapes.geometric, arrows}
 \setmainlanguage{english}
@@ -34,7 +38,7 @@
 \newfontfamily\persianfont[Script=Arabic]{Amiri} % Amiri is a font that supports Persian and is available on Overleaf
 \newfontfamily\hebrewfont[Script=Hebrew]{Ezra SIL} % Substitute "Ezra SIL" with the font you want to use
 
-\geometry{margin=3cm}
+\geometry{margin=2.5cm}
 \graphicspath{{./images}}
 
 
@@ -61,6 +65,10 @@ Netherlands}
 
 
 \begin{document}
+
+
+
+
 \maketitle
 \thispagestyle{empty}
 \newpage
@@ -84,11 +92,15 @@ This work is dedicated to the memory of Mahsa Amini, Nika Shahkarami, and Sarina
 \tableofcontents
 \clearpage
 
+
 \input{sections/01_intro}
 
 \input{sections/02_ptc}
 
 \input{sections/03_twitter}
+
+
+
 % \input{sections/02_preliminaries} \label{sec:preliminaries}
 
 % \input{sections/03_methodology}
@@ -107,8 +119,7 @@ This work is dedicated to the memory of Mahsa Amini, Nika Shahkarami, and Sarina
 \section{Discussions and Conclusions}
 
 
-
-
+ 
 
 
 

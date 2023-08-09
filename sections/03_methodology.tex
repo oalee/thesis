@@ -60,47 +60,40 @@ This process is conducted over two distinct periods, termed "Before Mahsa" (Janu
 Here, the objective is to label hashtags associated with ideologies in the dataset for a deterministic clustering of the propaganda networks.
 The common approach to assigning ideological affiliation involves labeling data and training a model on the labeled data. However, when done by a single individual, this process is methodologically flawed due to potential bias and a limited perspective. Moreover, the absence of an appropriate pre-labeled dataset for training further exacerbates the challenge. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
 
- Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed in both the Before and After Mahsa periods, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. 
-% The labeled hashtags are those ideological hashtags presented in Tables \ref{table:hashtagsIslamicRepublic} to \ref{table:hashtagscontinuedShia}.
+Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed in both the Before and After Mahsa periods, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. Notably, this labeling also includes hashtags that are negatively oriented towards ideologies but do not belong to specific ideologies. These are categorized as "negative towards."
+
+\vspace{0.1em}
 
 \textit{Procedure:}
 \begin{enumerate}
 \item Find the most frequently and exclusively used hashtags in each community to identify potential ideological affiliation hashtags.
-\item Apply the hashtag labeling process, starting by identifying any positive direct ideological affiliations. If no direct positive affiliation can be identified, a multi-step process is initiated: 
-  \begin{enumerate}
-  \item Identify which ideologies are targeted negatively by the hashtag.
-  \item Determine the cluster(s) where the hashtag is most frequently used.
-  \item Identify which clusters also predominantly use other hashtags that negatively target the same ideologies.
-  \item Assign the hashtag to the dominant ideology of these identified clusters.
-  \end{enumerate}
+\item Apply the hashtag labeling process, starting by identifying any positive direct ideological affiliations. If no direct positive affiliation can be identified, a multi-step process is initiated:
+\begin{enumerate}
+\item Identify which ideologies are targeted negatively by the hashtag.
+\item Determine the cluster(s) where the hashtag is most frequently used.
+\item Identify which clusters also predominantly use other hashtags that negatively target the same ideologies.
+\item Assign the hashtag to the dominant ideology of these identified clusters. If no specific ideology is dominant, label the hashtag as "negative towards" the targeted ideologies.
+\end{enumerate}
 \end{enumerate}
 
 \subsubsection{Assigning Ideological Affiliation}
 
-
-
-Here, the objective is to assign user's affiliation algorithmically. Following unsupervised clustering and hashtag labeling, the study assigns an ideological affiliation to each user in the data set. The methodology employs a filtering algorithm that considers various factors, such as the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, and a predefined threshold count for considering a user's affiliation. While this methodology does not capture the ideological affiliation of all users—given that not everyone uses hashtags to express ideology—it is sufficient for identifying propaganda networks.
+The objective in this phase is to deterministically assign an ideological affiliation to each user in the dataset, following unsupervised clustering and hashtag labeling. The methodology employs a filtering algorithm that considers various factors. These include the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, the usage of hashtags negatively against certain affiliations, and a predefined threshold count for considering a user's affiliation. While not all users employ hashtags to articulate their ideology, this approach helps identify propaganda networks and instances of negative usage behavior.
 
 \textit{Procedure:}
-
 \begin{enumerate}
 
-\item \textbf{Count user's usage of affiliated hashtags:} For each user, we count the number of times they use affiliated hashtags throughout the dataset. Affiliated hashtags are the ones that have a known association with a particular ideological group. 
+\item \textbf{Count user's usage of affiliated hashtags:} For each user, count the number of times they use affiliated hashtags throughout the dataset. Affiliated hashtags are ones known to be associated with a particular ideological group.
 
-\item \textbf{Aggregate counts and filter:} These counts are then aggregated for each user and affiliation. If a user has used an affiliated hashtag less than a set threshold $\beta$, that affiliation is dropped for the user.
+\item \textbf{Aggregate counts and filter:} Aggregate these counts for each user and affiliation. If a user has used an affiliated hashtag fewer than a set threshold $\beta$, that affiliation is disregarded for the user.
 
-\item \textbf{Assign affiliation:} For each user, the algorithm identifies the most frequently used affiliated ideological group. The user is assigned to this group unless this affiliation is shared among multiple ideologies. If this is the case, the algorithm proceeds as follows:
+\item \textbf{Assign affiliation:} For each user, the algorithm identifies the most frequently used affiliated ideological group. If a user also uses hashtags negatively towards this affiliation, the algorithm checks whether the user employs hashtags from other affiliations. If so, the user is assigned to that other affiliation. Otherwise, the user is considered to use the hashtag negatively to mock or criticize the corresponding ideology and is assigned the 'Unaffiliated People' affiliation.
 
-\begin{enumerate}
-\item Search for any exclusive hashtags used by the user associated with the ideologies sharing the most frequent affiliation.
-\item If the user has used an exclusive hashtag for a particular ideology among these, the user is assigned to that ideology.
-\item If the user has not used exclusive hashtags, the user remains assigned to the most frequently used affiliation.
-\end{enumerate}
-
-\item \textbf{Unaffiliated users:} For users who did not use any affiliated hashtags after applying the threshold, 'Unaffiliated People' is assigned as their affiliation.
+\item \textbf{Unaffiliated users:} Users who do not use any affiliated hashtags after applying the threshold are classified as 'Unaffiliated People'. 
 
 \end{enumerate}
 
+It is important to note that in this context, 'Unaffiliated People' refers to the lack of affiliation with any of the labeled ideologies, and does not imply a lack of political or ideological stance.
 
 \subsubsection{Topic Modeling and Trend Analysis}
 The goal of this analysis is to explore the evolution of the topics of discussion over time and the influence of propaganda networks on redirecting discussions. The analysis is performed using n-grams of tweets, computed daily, and then aggregated based on the number of users who used a particular n-gram on a given day per affiliation group.
@@ -113,7 +106,7 @@ The data processing pipeline is as follows:
   \item \textbf{Normalization and Stop Words Removal:} The tweets are normalized and stop words, in both Persian and English, are removed using the StopWordsCleaner from the sparknlp library.
   \item \textbf{Tokenization and Lemmatization:} The cleaned tweets are tokenized into individual words (tokens) and these tokens are lemmatized, reducing words to their base or root form.
   \item \textbf{N-Grams Generation:} N-grams, ranging from unigrams (single words) to 4-grams (four-word sequences), are generated from the lemmatized tokens.
-  \item \textbf{TF-IDF:} A CountVectorizer is used to convert the text documents to vectors of term counts, followed by computing IDF (Inverse Document Frequency) to reflect the importance of a word to a document in the collection.
+  \item \textbf{TF-IDF:} A CountVectorizer is used to convert the text documents to vectors of term frequency, followed by computing IDF (Inverse Document Frequency) to reflect the importance of a word to a document in the collection.
   \item \textbf{Aggregation:} The resulting n-grams are aggregated by the number of users using a particular n-gram per day and per affiliation group. 
   % Specific filtering criteria are applied, such as ignoring n-grams used by less than five users, excluding unigrams, and only considering the top 100,000 n-grams in terms of user count.
   \item \textbf{Output:} The final result of this pipeline is a dataframe that contains, for each date, n-gram, and assigned affiliation usage count of that n-gram, the count of unique users who used that n-gram, and the rank of the n-gram in terms of user count and n-gram size.
@@ -121,7 +114,7 @@ The data processing pipeline is as follows:
 
 \paragraph{Visualization and Analysis}
 
-After processing the data, drastic changes in the flow of topics over time are visualized. This visualization is used to identify significant shifts in the topics of discussion. The topics leading to these shifts are then analyzed in depth to analyze the cause and effect of these changes.
+After processing the data, drastic changes in the flow of topics over time with n-grams are visualized. This visualization is used to identify significant shifts in the topics of discussion. The topics leading to these shifts are then analyzed in depth to analyze the cause and effect of these changes.
 
 \paragraph{Choosing N-grams Over Other Topic Modeling}
 Although NLP topic modeling methods like BERT topic modeling can provide a robust approach for topic modeling, their implementation was not feasible given the large magnitude of the dataset. These methods require the entirety of the data to be loaded into memory at once, making them computationally intensive and impractical for this analysis. Moreover, BERT and N-Gram topic modeling often yield better results when combined with sentiment analysis or when applied to labeled datasets to interpret or as a feature for Neural networks or specific categories of text such as hate speech.

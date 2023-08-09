@@ -1,98 +1,116 @@
 
 
-\section{Notes}
+% \section{Notes}
 
 
-\texbf{Anda to do on 24 July:}
-\begin{enumerate}
-    \item read and send feedback on Section~\ref{sec:methodology}. (table of hashtags is at the end on Table~\ref{table:hashtagscontinuedIslamicRepublic} and around.
-    \item check outline
-\end{enumerate}
+% \texbf{Anda to do on 24 July:}
+% \begin{enumerate}
+%     \item read and send feedback on Section~\ref{sec:methodology}. (table of hashtags is at the end on Table~\ref{table:hashtagscontinuedIslamicRepublic} and around.
+%     \item check outline
+% \end{enumerate}
 
-\textbf{What Ali is doing for the next 3 weeks:} 
-\begin{enumerate}
-    \item fix pics
-    \item select influencers based on some score. Check literature please on what scores are typically used/validated.
-    \item topic modeling to show every week what are the discussions topics per group. Label ngrams as propaganda when you see them. 
-    \item analysis of insults per group
-    \item related work (toxic language? toxic political language on Twitter? polarization?)
-\end{enumerate}
+% \textbf{What Ali is doing for the next 3 weeks:} 
+% \begin{enumerate}
+%     \item fix pics
+%     \item select influencers based on some score. Check literature please on what scores are typically used/validated.
+%     \item topic modeling to show every week what are the discussions topics per group. Label ngrams as propaganda when you see them. 
+%     \item analysis of insults per group
+%     \item related work (toxic language? toxic political language on Twitter? polarization?)
+% \end{enumerate}
 
-\textbf{Discussions on the 19/07/2023}:
-\ainote{can you give me a clean draft with solid presentation of quantitative analysis of the datastet we have so far by end of Monday, 24. Also, draft some questions for Kermani for us to discuss. }
-\begin{itemize}
+% \textbf{Discussions on the 19/07/2023}:
+% \ainote{can you give me a clean draft with solid presentation of quantitative analysis of the datastet we have so far by end of Monday, 24. Also, draft some questions for Kermani for us to discuss. }
+% \begin{itemize}
 
-    \item Clean up the outline and create a cleaned up draft
-    \item Plots:
-    \begin{enumerate}
-        \item Number of posts distribution -- might not match the number of followers
-        \item number of followers -- the distribution will be used to decide the cut-off of what you consider an influencer. 
-        \item distribution of mentions of some targets per user account  -- based on this, choose some accounts to zoom in. 
-        \item distribution of derogatory use of terms per target per account
-        \item connect the poisonous accounts in a network where connections are overlap in target or derogatory terms or something else?
-    \end{enumerate}
+%     \item Clean up the outline and create a cleaned up draft
+%     \item Plots:
+%     \begin{enumerate}
+%         \item Number of posts distribution -- might not match the number of followers
+%         \item number of followers -- the distribution will be used to decide the cut-off of what you consider an influencer. 
+%         \item distribution of mentions of some targets per user account  -- based on this, choose some accounts to zoom in. 
+%         \item distribution of derogatory use of terms per target per account
+%         \item connect the poisonous accounts in a network where connections are overlap in target or derogatory terms or something else?
+%     \end{enumerate}
     
-\end{itemize}
+% \end{itemize}
 
-\textbf{Story line proposal} as of 05/07/2023: use of Twitter for propaganda around ideological conflicts in Iran society; data analysis, a network-centric approach on the use of hashtags; with the advanceent of LLM tools there is more concern that propaganda will have cheap extra boost; we show that we can use the very same LLM-based tools to identify propaganda techniques and even educate/raise awareness for the public about them.  
+% \textbf{Story line proposal} as of 05/07/2023: use of Twitter for propaganda around ideological conflicts in Iran society; data analysis, a network-centric approach on the use of hashtags; with the advanceent of LLM tools there is more concern that propaganda will have cheap extra boost; we show that we can use the very same LLM-based tools to identify propaganda techniques and even educate/raise awareness for the public about them.  
 
-Objectives: 
-\begin{itemize}
-    \item Main: identify propaganda techniques (strategies?) in Twitter discussions around the "Woman. Life. Freedom" movement in Iran 2022--2023. 
-    \item Or: identify propaganda techniques in multilingual text
-\end{itemize}
+% Objectives: 
+% \begin{itemize}
+%     \item Main: identify propaganda techniques (strategies?) in Twitter discussions around the "Woman. Life. Freedom" movement in Iran 2022--2023. 
+%     \item Or: identify propaganda techniques in multilingual text
+% \end{itemize}
 
-Methodology: train on labeled PTC propaganda dataset. Compare with other techniques/models from the PTC submissions. Maybe also compare with chatGPT's performance. \ainote{Do we need human annotations/verification?}
+% Methodology: train on labeled PTC propaganda dataset. Compare with other techniques/models from the PTC submissions. Maybe also compare with chatGPT's performance. \ainote{Do we need human annotations/verification?}
 
 
-Research questions?:
-\begin{enumerate}
-    \item Can large language models generalize data labeling across languages in the context of propaganda texts?
-    \item Can we use LLMs for propaganda classification tasks by predicting tokens, and do they have better accuracy compared to previous models
+% Research questions?:
+% \begin{enumerate}
+%     \item Can large language models generalize data labeling across languages in the context of propaganda texts?
+%     \item Can we use LLMs for propaganda classification tasks by predicting tokens, and do they have better accuracy compared to previous models
     
     
-\end{enumerate}
+% \end{enumerate}
 
-\textbf{Discussions on the 12/07/2023}:
-\begin{enumerate}
-\item table with keywords mapped onto political ideology
-\item we will eventually need an overview of the political context in Iran with the main characters as they appear in the corpus explained. This can wait until we understand what are the main discussion points. We need to be objective here.
-\item we discovered that we split the data by time (before and after Mahsa Amini) and by political ideology. We seem to ask questions in support of the hypothesis that hashtags are hijacked to drive polarization. \emph{How do we show this with data?} Apparently accounts that in the past supported one ideology seem to 
-\item \url{https://link.springer.com/article/10.1007/s10588-020-09322-9/tables/1}
-\end{enumerate}
-
-
-\textbf{Discussions on the 5/07/2023}:
-\begin{enumerate}
-\item re-extract propaganda-exclusive hashtags by a combination of quantitative and manual technique. Remove hashtags that are commonly used (e.g., Iran, Ukraine?). The objective is to identify the clear hashtags that correspond to each political leaning. Document your process very carefully. 
-\item once we have these hashtags, we use them to group users into ideological groups.
-\item report growth of ideological groups over time (imagine timeseries) or maybe hashtag usage over time
-\item \ainote{Read Ali's text on hashtags mapping onto ideological groups (documentation of process + data analysis based on selected keywords). }
-\item \textbf{TO THINK: how do we connect the pieces together?} Maybe we can apply PTC to the English or German (or other non-Persian language) tweets to understand how much propaganda is in non-Persian tweets.
-\end{enumerate}
+% \textbf{Discussions on the 12/07/2023}:
+% \begin{enumerate}
+% \item table with keywords mapped onto political ideology
+% \item we will eventually need an overview of the political context in Iran with the main characters as they appear in the corpus explained. This can wait until we understand what are the main discussion points. We need to be objective here.
+% \item we discovered that we split the data by time (before and after Mahsa Amini) and by political ideology. We seem to ask questions in support of the hypothesis that hashtags are hijacked to drive polarization. \emph{How do we show this with data?} Apparently accounts that in the past supported one ideology seem to 
+% \item \url{https://link.springer.com/article/10.1007/s10588-020-09322-9/tables/1}
+% \end{enumerate}
 
 
+% \textbf{Discussions on the 5/07/2023}:
+% \begin{enumerate}
+% \item re-extract propaganda-exclusive hashtags by a combination of quantitative and manual technique. Remove hashtags that are commonly used (e.g., Iran, Ukraine?). The objective is to identify the clear hashtags that correspond to each political leaning. Document your process very carefully. 
+% \item once we have these hashtags, we use them to group users into ideological groups.
+% \item report growth of ideological groups over time (imagine timeseries) or maybe hashtag usage over time
+% \item \ainote{Read Ali's text on hashtags mapping onto ideological groups (documentation of process + data analysis based on selected keywords). }
+% \item \textbf{TO THINK: how do we connect the pieces together?} Maybe we can apply PTC to the English or German (or other non-Persian language) tweets to understand how much propaganda is in non-Persian tweets.
+% \end{enumerate}
 
-\textbf{To do for 29/06}:
-\begin{enumerate}
-    \item topic processing, data analysis of trends, hashtag keywords (we abandoned the labeling effort for now)
-    \item (basic data analysis + NLP mainstream) 
-    \item write text with results and interpretations on the data analysis part; (perhaps in section~\ref{sec:methodology})
-    \item training the LLAMMA on the PTC dataset to show how it works; generating explanations and the reasoning for decisions on labels;  -- is this a "dead end" or is it something to extract from this experience/these results? \ainote{is this something that can lead to a paper in MISDOOM?}
-\end{enumerate}
 
 
-\textbf{To do for 21/06}:
-\begin{enumerate}
-\item by the 21/06 we know if we continue with labeling or we change tactics. Danger is to be stuck due to lack of resources. 
-    \item continue labeling. Change the methodology of labeling by labeling multiple tweets from the same type of propaganda. That would reduce the manual amount of work -- success metric number of labels per unit of time. 
-    \item write about dataset, labeling process, tweet selection for labeling. 
-    \item if in 2 weeks from now (end of June), LLM-based learning does not work well enough, than we use a mixed approach for labeling data (keywords + LLMs). 
-\end{enumerate}
+% \textbf{To do for 29/06}:
+% \begin{enumerate}
+%     \item topic processing, data analysis of trends, hashtag keywords (we abandoned the labeling effort for now)
+%     \item (basic data analysis + NLP mainstream) 
+%     \item write text with results and interpretations on the data analysis part; (perhaps in section~\ref{sec:methodology})
+%     \item training the LLAMMA on the PTC dataset to show how it works; generating explanations and the reasoning for decisions on labels;  -- is this a "dead end" or is it something to extract from this experience/these results? \ainote{is this something that can lead to a paper in MISDOOM?}
+% \end{enumerate}
+
+
+% \textbf{To do for 21/06}:
+% \begin{enumerate}
+% \item by the 21/06 we know if we continue with labeling or we change tactics. Danger is to be stuck due to lack of resources. 
+%     \item continue labeling. Change the methodology of labeling by labeling multiple tweets from the same type of propaganda. That would reduce the manual amount of work -- success metric number of labels per unit of time. 
+%     \item write about dataset, labeling process, tweet selection for labeling. 
+%     \item if in 2 weeks from now (end of June), LLM-based learning does not work well enough, than we use a mixed approach for labeling data (keywords + LLMs). 
+% \end{enumerate}
+
+\begin{abstract}
+    This thesis explores the role of propaganda in shaping public discourse within Iranian society, using Twitter as its main data source. By adopting a network-centric approach centered on hashtag analysis and topic modeling, we identify how propaganda has successfully shifted the narrative of key movements. The rise of Large Language Models (LLMs) introduces concerns about their potential to be exploited, providing propaganda a cheap extra boost. However, this research shows that these very LLMs can also be used in identifying propaganda techniques and offer a promising avenue for public education and awareness of propaganda techniques.
+\end{abstract}
 
 \section{Introduction}
 
 In the modern age of digital interconnectivity, social media platforms have become key players in global communication, activism, and information sharing \cite{castells2015networks}. They have the power to bring together diverse communities, highlight marginalized voices, and facilitate large-scale movements for social and political change. However, alongside these benefits, spreading misinformation and propaganda on these platforms has emerged as a significant challenge, creating a potential for misrepresentation of facts and influencing public opinion on a broad scale \cite{woolley2017computational}.
+
+% Towards understanding these mechanisms and contributing to the evolving knowledge in this area, this thesis is structured into two main sections:
+
+To address these challenges, this thesis embarks on a two-fold exploration. Initially, it delves into the capabilities of Large Language Models (LLMs). While LLMs harbor the potential to be exploited by propagandists, they also present a unique avenue to combat misinformation. The focus will be on developing models that not only accurately identify propaganda but do so in an explainable way. Subsequently, attention turns to the Iranian Twitter landscape, which serves as a primary vessel for discourse, especially in light of movements such as Women.Life.Freedom. The objective is to dissect the platform's susceptibility to propagandistic influences, decode intricate patterns, and spotlight key actors, thereby illuminating potential shifts in the movement's narrative and propaganda influence.
+
+% \paragraph{Explainable Propaganda Technique Classification with Large Language Models}
+
+% In this section, the potential of LLMs in identifying and classifying propaganda techniques is explored. While LLMs can be a tool for those wishing to spread propaganda, they also hold promise as a means to combat it. The focus will be on developing models that not only accurately identify propaganda but do so in an explainable way.
+
+% \paragraph{Social Network Analysis of Propaganda in the Iranian Twittersphere}
+
+% Given the importance of Twitter as a primary medium for discourse in Iran, especially in the context of the Women.Life.Freedom movement, it's vital to understand how propaganda manifests within this platform. This section delves into a social network analysis, aiming to unravel the patterns, major players, illuminating how propaganda can influence the movement.
+
+
 
 \subsection{Problem Statement}
 The diffusion of propaganda on social media platforms, such as Twitter, has emerged as a significant concern globally, with potential repercussions for individuals, societies, and governments \cite{woolley2017computational}. The capacity of such digital manipulation to influence public opinion, and even influence the direction of political trajectories is evidenced by recent significant global events \cite{allcott2017social,shevtsov2021identification}. Despite increasing consciousness of these issues, propaganda strategies, comprehensive understanding, and effective mitigation strategies are still evolving \cite{wardle2017information}.  With the advancement of AI, especially large language models (LLMs), propagandists may gain an additional, cost-effective tool to further their causes,  There is a pressing need for research and the development of real-time tools to educate the public and raise awareness about the propaganda techniques, roles and impact of propaganda within the social media landscape.
@@ -107,5 +125,10 @@ The advancement of AI, specifically the development of LLMs and data science met
 
 \subsection{Research Questions}
 
+This research aims to answer the following research questions.
 
-
+\begin{enumerate}
+    \item To what extent can large language models be used to combat computational propaganda?
+    \item Who are the key propaganda networks in Iranian Tweetsphere and how can we identify them from an unlabeled dataset?
+    \item To what extent is the effect of the propaganda networks in affecting the Women.Life.Freedom movement?
+\end{enumerate}

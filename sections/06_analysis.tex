@@ -1,221 +1,211 @@
 
 
 
-\subsection{Results, and Analysis}
+\subsection{Results and Analysis}
 
 
-% \subsection{Experimental Setting}
 
-% The entire source code utilized in this study is available on GitHub\footnote{\url{https://github.com/oalee/twitterds}}. The research employs the Python programming language and the Mate framework\footnote{\url{https://github.com/ilex-paraguariensis/yerbamate/}} for structuring the project.
-% Mate provides a structured and modular approach to Python projects, allowing for the creation of distinct modules, such as the analysis module in this study, which can be shared and reusable across various projects. The project's dependencies are specified and injected with Mate, reducing potential setup issues and further easing the reproduction of the research. All computations performed in this study were conducted on local machines or the DSRI cluster at Maastricht University.
+\subsubsection{Unsupervised Clustering}
 
-% \subsection{Network Analysis}
+This research examines the application of unsupervised clustering to two distinct periods, "Before Mahsa" (January 2022 to September 14, 2022) and "After Mahsa" (September 14, 2022 to April 1, 2023). This method involves adjusting the parameter $n$ to determine the most suitable number of top hashtags, with the objective of improving the ideological distinction among the resultant clusters.
 
-\subsubsection{Preliminary Clustering and Analysis}
+Findings suggest that employing this methodology during the "Before Mahsa" period, in conjunction with the selection of the top 1500 hashtags, produces the most distinct results. Conversely, the application of the methodology to the "After Mahsa" period generates overlapping clusters, likely due to the overlapping usage of hashtags in this timeframe. Furthermore, the inclusion of a higher number of hashtags results in the emergence of a larger number of smaller communities.
 
-The initial analysis focused on two periods: from January 1, 2022, to September 14, 2022, labeled as "before Mahsa", and from September 14, 2023, to April 16, 2023, referred to as "after Mahsa". 
+Applying the Leiden community detection algorithm delineates ten distinct communities. These communities, classified according to their predominant hashtag usage, are: "People", "Islamic Republic", "NFT/Crypto Currency", "Monarchy", "International/English Speaking Activists", "K-pop BTS Fans", "Football Fans", "Arabic Media", "K-pop EXO Fans", "Turkish Iranians", and "Society of Students Against Poverty". The "Islamic Republic" and "Monarchy" communities emerge as two significant propaganda networks.
 
-We found that using the top 1500 most frequently used hashtags led to forming distinct clusters, albeit with some ideological inconsistencies. Upon applying the Leiden algorithm for initial clustering on the constructed bipartite graph, we identified eight discernible communities, characterized by their associated hashtags (Figures \ref{fig:pie-before} through \ref{fig:wordcloud-community-7} provide visual representations of these communities and their associated top hashtags).
+The primary hashtags used by these communities are visually represented in figures from Figure~\ref{fig:wordcloud-community-0} to Figure~\ref{fig:wordcloud-community-10}. For example, the "People" community is represented in Figure~\ref{fig:wordcloud-community-0}, the "Islamic Republic" community in Figure~\ref{fig:wordcloud-community-1}, and "Monarchy" community in Figure ~\ref{fig:wordcloud-community-3}.
 
-This initial clustering and analysis revealed ideological overlaps and anomalies among the communities, particularly evident when comparing the "before Mahsa" and "after Mahsa" periods. For example, within communities 0 and 2 (largely associated with "MEK" and Left), the slogan "At your service, O Khamenei"—a symbol of the Islamic Republic ideology—subtly emerged. Similarly, within community 1 (predominantly associated with "Monarchy"), the slogan "Death To Oppressor, whether shah or leader"—typically affiliated with "MEK" and the Left—appeared modestly.
+Figure~\ref{fig:pie-before} offers further visualization of the distribution of communities during the "Before Mahsa" period with the top 1500 hashtags.
 
 \include{sections/06_images_0}
 
-\subsubsection{Affiliation Identification}
+\subsubsection{Hashtag Labeling}
 
-The algorithm is applied iteratively with varying thresholds from 1 to 20 to establish a minimum threshold that does not exhibit ideological inconsistencies in ideological groups. This is achieved by examining the top 200 hashtags used within each ideological group for several iterations of this algorithm with different thresholds. 
+The unsupervised clustering identifies two key propaganda networks: "Islamic Republic" and "Monarchy". The associated hashtags, categorized by direct affiliations or negative orientations towards alternate ideologies, are presented in Tables~\ref{table:hashtagsIslamicRepublic}, \ref{table:hashtagscontinuedIslamicRepublic}, \ref{table:hashtagsMonarchy}, and \ref{table:hashtagscontinuedMonarchy}. Additionally, Table~\ref{table:hashtags_negative} lists labels derived from hashtags with predominantly negative orientations, not directly tied to a specific ideology.  
 
-Through iterative testing and examination of the top 200 hashtags within each ideological group, it was determined that a threshold value of 5 (denoted as $\beta = 5$) provided the minimal value that yields the most consistent and accurate ideological affiliations. This threshold minimized ideological inconsistencies among users and was therefore adopted as the optimal value for our analysis.
 
-Figure \ref{fig:overall-affiliation-distributions} presents the overall affiliation distribution, excluding unaffiliated individuals, providing a broad context for more detailed investigations.
+Hashtags, commonly found in digital communications, particularly on platforms like Twitter, have increasingly been employed as tools for propaganda. Specifically, they serve as succinct slogans that capture and convey ideological tenets, sentiments, or affiliations.
 
-Subsequent figures focus on specific affiliation groups, revealing unique hashtag usage patterns. Each figure contains a word cloud displaying the frequency and unique user count of different hashtags, both in the original language and in English. The size of a word is indicative of its usage frequency by the group members.
+\paragraph{Islamic Republic's Hashtag Analysis:}
+For the "Islamic Republic" network, the prevailing themes in their hashtags lean towards the Shia ideology with references to the savior figure, Mahdi. Notable affiliations also include support for Palestine, anti-Israel sentiments (with a hashtag in Hebrew translated to Iran's Response highlighting this opposition), disparaging remarks against the USA (evidenced by sarcastic usage like \#USAHumanRights), and pledges of loyalty to Khamenei.
 
-Figures \ref{fig:unaffiliated-affiliations}, \ref{fig:islamic-republic-affiliations}, \ref{fig:shia-affiliations}, \ref{fig:monarchy-affiliations}, \ref{fig:left-affiliations}, \ref{fig:mek-affiliations}, and \ref{fig:restart-affiliations} represent the "Unaffiliated People", "Islamic Republic", "Shia", "Monarchy", "Left", "MEK", and "ReStart" affiliations respectively.
+\paragraph{Monarchy's Hashtag Analysis:}
+Conversely, the "Monarchy" network's hashtags heavily leverage the propaganda technique of Flag Waving, invoking nationalistic sentiments. Examples of such nationalistic hashtags include \#NationalUprising, \#NationalRevolution, \#EverlastingKing (or Long Live the King), \#LongLiveIran, and \#NationalIran. Intriguingly, there are resemblances in the savior and religious ideology between the two groups, as seen in the Monarchy's hashtags like \#SaviorOfConstitutionalism and \#GodKingHomeland. Another notable propaganda technique employed is the Appeal to Time, illustrated by the nostalgic evocations found in \#IranMakingPahlaviDynasty and \#PahlaviGoldenAge. Furthermore, the hashtag \#DeathToThreeCorruptMullahsLeftistsMojahedin uses the Guilt By Association propaganda technique, negatively lumping three distinct groups together. Moreover, a clear example of the False Dilemma or No Choice propaganda technique can be discerned from the hashtag \#PahlavismTheOnlyWayToSalvation.
+In addition to that, the hashtag \#DeathToRuhollahMesiEsiAbdollah is another prominent example of the Guilt By Association propaganda technique. This radical hashtag intricately ties together Masih Alinejad, Hamed Esmailion, and Abdullah Mohtadi with Ruhollah Khomeini, the leader of the Islamic Revolution. By doing so, it attempts to equate or associate these figures with Khomeini, potentially to cast them in a negative light or to co-opt sentiments related to Khomeini. 
+
+\include{sections/hashtag_labels}
+\subsubsection{Affiliation Assignment}
+
+Figure \ref{fig:user_aff_threshold} depicts the influence of the threshold on the sizes of the identified ideological groups. Analyzing the consistency of hashtag usage during both "Before Mahsa" and "After Mahsa" periods, a threshold of 5 was determined to be a robust minimal value, ensuring consistency in ideological affiliations. The overall distribution of affiliations is portrayed in Figure \ref{fig:overall-affiliation-distributions}. Figures \ref{fig:unaffiliated-affiliations}, \ref{fig:islamic-republic-affiliations}, and \ref{fig:monarchy-affiliations} delve deeper into the unique hashtag usage patterns within 'Unaffiliated People', 'Islamic Republic', and 'Monarchy' groups, respectively, across both periods.
+
+In analyzing these figures, one significant observation is the adaptation strategy employed by the 'Monarchy' community. As can be observed in the word cloud, the group utilized the hashtags associated with Mahsa Amini and Women.Life.Freedom after the "Mahsa" period to amplify the reach of the hashtags they had employed prior to this period. This strategy demonstrates an intricate understanding of the power dynamics inherent in hashtag usage and the effectiveness of leveraging high-visibility events to further ideological propagation.
+
+Furthermore, the majority of the hashtags used by the Monarchy community fall within the "Flag Waving" and "Slogan" propaganda techniques, reflecting the community's proclivity for using nationalism and compelling catchphrases for ideological propagation. Another notable observation is the emergence of the provocative hashtag "Death to three corrupt, Mullahs, Leftists and Mojahedin (MEK)" after Mahsa. This hashtag represents the "Slogan", "Labeling", and "Guilt By Association" propaganda techniques simultaneously, underscoring a shift towards more radical rhetoric. By labeling these groups as corrupt and associating them collectively, this particular hashtag not only stigmatizes the targeted groups but also exacerbates ideological divides.
+
+
+Turning our attention to the 'Islamic Republic' community, we observe a distinct shift in their hashtag use after Mahsa Amini's incident. Notably, there is an increased use of the "At your service Khamenei" hashtag, reflecting an elevated display of loyalty towards the nation's supreme leader.
+
+This group also incorporated the Mahsa Amini and 'Women.Life.Freedom' hashtags into their discussions, but for a different purpose: to critique and counter these movements. For instance, the 'Islamic Republic' group used the hashtag "Do not execute the corrupt" sarcastically, indicating their support for the execution of those they perceive as corrupt.
+
+An intriguing strategy observed in this community, and previously reported by Kermani (2023), involves the use of similar-looking hashtags that have slightly different Unicode characters. Although they appear the same on the surface, they have different functions: they capitalize on Twitter's auto-suggestion feature to dilute the actual movement's online presence. For Persian language hashtags, the half-space character can also be used as a substitute for an underline to make the hashtags a single word, as required by Twitter. 
+
+\begin{table}[]
+\begin{center}
+\begin{adjustbox}{width=1\textwidth}
+\label{tab:hashtag_variants}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Hashtag (Translation)} & \textbf{Unique User Count} & \textbf{Total Usage Count} \\
+\hline
+\textpersian{مهسا\textunderscore امینی} (Mahsa Amini) & 6038 & 130515 \\
+\textpersian{مهسا\textunderscore ایمنی} (Mahsa Imeni) & 2088 & 10138 \\
+\textpersian{مهساامینی} (MahsaAmini (Half Space)) & 1572 & 5032 \\
+\textpersian{مهسا\textunderscore امیتی} (Mahsa Amiti) & 59 & 3095 \\
+\textpersian{دروغ\textunderscore ضرب\textunderscore و\textunderscore شتم\textunderscore مهسا} (Lie: Beating of Mahsa) & 757 & 2553 \\
+\textpersian{مهسا\textunderscore امینی\textunderscore بهانه\textunderscore است} (Mahsa Amini is an Excuse) & 387 & 2134 \\
+\textpersian{مهسا\textunderscore امینی\textunderscore رمز\textunderscore فتنه} (Mahsa Amini Symbol of Sedition) & 258 & 1828 \\
+\textpersian{مهسا} (Mahsa) & 460 & 1003 \\
+\textpersian{مهسا\textunderscore امینی} (Mahsa Amini - different Unicode) & 235 & 717 \\
+\textpersian{مهسا\textunderscore امینی‌} (Mahsa Amini - different Unicode) & 236 & 499 \\
+\textpersian{مهسای\textunderscore امینی} (Mahsa's Amini) & 239 & 487 \\
+\textpersian{مهسا\textunderscore اميني} (Mahsa Amini - different Unicode) & 125 & 379 \\
+\textpersian{مهسا\textunderscore\textunderscore امینی} (Mahsa Amini - extra underscore) & 183 & 369 \\
+\textpersian{دروغ\textunderscore مهسا\textunderscore امینی} (Lie: Mahsa Amini) & 14 & 364 \\
+\textpersian{فتنه\textunderscore مهسا} (Sedition Mahsa) & 15 & 337 \\
+\textpersian{به\textunderscore بهانه\textunderscore مهسا} (On the Excuse of Mahsa) & 81 & 335 \\
+\textpersian{مهسا\textunderscore امينی‌} (Mahsa Amini - different Unicode) & 116 & 331 \\
+\textpersian{فتنه\textunderscore مهسا\textunderscore امینی} (Sedition Mahsa Amini) & 40 & 301 \\
+\textpersian{لعنت\textunderscore به\textunderscore مهسا\textunderscore امینی} (Curse on Mahsa Amini) & 33 & 258 \\
+\textpersian{مهسا\textunderscore امینی\textunderscore پیراهن\textunderscore عثمان} (Mahsa Amini - Osman's Shirt) & 89 & 255 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Frequency and Unique User Count of Variant Hashtags of top 20 hashtags including \textpersian{مهسا} (Mahsa) in the 'Islamic Republic' Community}
+\end{center}
+\end{table}
 
 \include{sections/06_images_affiliation}
 
-\subsubsection{Analyzing Character Assassination, Insults and Derogatory Calling of Famous Socio-Political Actors}
 
-\subsubsection{Influential Users Analysis}
+\subsubsection{Topic Modeling and Trend Analysis}
+% \captionsetup{skip=5pt}
 
-\begin{table}[]
+The trend of most frequently used discussions for each groups are presented at \ref{fig:unaffiliated_n-grams}, \ref{fig:monarchy_n-grams}, \ref{fig:islamic_n-grams}). Upon a review of these groups' discourse trends, two striking surges in the 'People' community stood out:
+
+\paragraph{The Emergence of Men Homeland Prosperity on September 28, 2022}
+Upon examining the tri-grams, a surge and peak in the use of "Men Homeland Prosperity" (M.H.P) is noticed on September 28. To uncover the catalyst for this abrupt shift, the word cloud of n-grams for each community was analyzed a week before and after this date. Interestingly, the word cloud for unaffiliated individuals reveals the frequent usage of \textpersian{برای} (For/Because of). This trend proliferated during the second week of the movement as people took to Twitter to voice their reasons for protesting. The time of the sudden spike corresponds to the release of the Grammy Award-winning song 'Baraye' by Sherwin Hajipour, which contains \textpersian{برای مرد میهن آبادی} (For Men Homeland Prosperity) and is composed of lyrics crafted from tweets containing \textpersian{برای}. The first 20 tweets with this tri-gram have been detailed in Table \ref{tab:mma}, offering insights into the slogan's genesis preceding the song's launch.
+
+ 
+A comprehensive analysis of the first 20 tweets featuring ``Men Homeland Prosperity'' (M.H.P) reveals that a significant proportion originates from members of the monarchy community, as determined by previous affiliation label assignments.
+
+
+\begin{itemize}
+    \item The first mention of M.H.P came from an influencer affiliated with Monarchy. This tweet also incorporated the \textit{Mahsa Amini} hashtag and the phrase ``Women.Life.Freedom''. This specific tweet structure and content were replicated by multiple users with minor hashtag modifications.
+    
+    \item A subsequent tweet that deviates from the earlier pattern postulated: ``The only way to liberty is through a Monarchic Iran''. This assertion falls under the ``False Dilemma - No Choice'' propaganda technique, suggesting a singular solution when others might be plausible. The M.H.P slogan frequently appeared in conjunction with ``Women.Life.Freedom'' in many of these tweets.
+    
+    \item A different tweet emanating from an unaffiliated user was documented, suggesting the dissemination and adoption of the M.H.P slogan among broader audience segments.
+
+
+    \item A subsequent tweet, distinct from the prevailing patterns observed earlier, was posted by the initial disseminator of the M.H.P adaptation. This tweet drew connections between the original slogan "Women Life Freedom" and communist and feminist ideologies. Such a linkage is utilizing the "Guilt By Association" propaganda technique by associating "Women Life Freedom" with communism. By introducing the notion that the original slogan was "incomplete" without a masculine dimension, the statement indirectly suggests that the freedom and life of women might be incomplete without the recognition of men. The inclusion of "Men. Homeland. Prosperity" also introduces an element of nationalism.
+
+ 
+\end{itemize}
+
+The tri-gram "Men Homeland Prosperity" bears a striking resemblance to the hashtag \textpersian{شاه میهن آبادی} which translates to "King Homeland Prosperity." This specific hashtag is labeled in Table~\ref{table:hashtagscontinuedMonarchy} under the Monarchy affiliation. 
+
+\paragraph{Rise of the Bi-gram "Reza Pahlavi" starting January 18, 2023}
+On January 18, 2023, another notable shift in the topic of discussion became evident when the bi-gram "Reza Pahlavi" began its meteoric ascent in frequency among the 'People' group. Word clouds presenting the topics of discussion before and after this date (referenced at insert ref) offer further insights into this phenomenon.
+
+This surge in the "Reza Pahlavi" discussion is linked to a petition on Change.org titled "Prince Reza Pahlavi is my representative". The petition's description reads, "Considering the revolution that is going on in Iran and considering that Prince Reza Pahlavi asked the people of Iran to give him power of attorney to lead this movement, this petition helps the people of Iran to express their opinion."\footnote{\url{https://www.change.org/p/prince-reza-pahlavi-is-my-representative-c0fab7a1-2d92-4e8d-93c2-5f894a6e439b}}.
+
+An intriguing observation emerges when studying post-petition word clouds and trends: the 'People' group's discussions began echoing themes previously advocated by the Monarchy community, specifically surrounding terms like "Reza Pahlavi", "Separationism", and "Territorial Integrity". Notably, "Separationism", a term prevalent in the Monarchy community's top 10 most frequently used n-grams, is a classic example of the "Appeal To Fear" propaganda technique. It capitalizes on instilling fears about potential separation or fragmentation of Iran.
+
+ % \normalfont 
+
+
+\begin{figure}[h]
+\vspace{-5em} 
 \centering
-\begin{adjustbox}{width=0.9\textwidth}
-\begin{tabular}{rlllll}
-\toprule
- rank &         username &                                        display name & followers &    likes & retweets \\
-\midrule
-    1 &    F\_karamizand &                      \textpersian{فریبرز کرمی زند} &  4.77e+05 & 7.12e+07 & 2.98e+07 \\
-    2 &       mamadporii &                Amin Pouria  \textpersian{ممد پوری} &  3.71e+05 & 5.25e+07 & 1.69e+07 \\
-    3 &         OutFarsi &        Out Of Context Twiter-e-Farsi &  3.21e+05 & 4.32e+07 & 1.58e+07 \\
-    4 &    pouriazeraati &                       Pouria Zeraati &  7.89e+05 & 3.77e+07 & 1.17e+07 \\
-    5 &       1500tasvir &                           \textpersian{+۱۵۰۰تصویر} &  4.09e+05 & 3.49e+07 & 1.15e+07 \\
-    6 &        myfootkin &                             \textpersian{پامکین} &  1.44e+05 & 3.42e+07 & 1.21e+07 \\
-    7 &      IranIntlbrk &          \textpersian{ایران اینترنشنال - خبر فوری} &  1.31e+06 & 2.98e+07 & 4.81e+06 \\
-    8 &         IranIntl &                     \textpersian{ايران اينترنشنال} &  1.58e+06 & 2.71e+07 & 5.26e+06 \\
-    9 &      Sima\_Sabet &             Sima Sabet |  \textpersian{ سیما ثابت} &  6.84e+05 & 2.35e+07 & 8.61e+06 \\
-   10 &   alikarimi\_ak8 &                          ali karimi &  1.73e+06 & 1.86e+07 & 4.27e+06 \\
-   11 &    sinavaliollah &                    Sina Valiollah &  1.20e+06 & 1.82e+07 & 3.91e+06 \\
-   12 &      gh0lch0magh &                           OuriapA &  5.62e+04 & 1.74e+07 & 4.90e+06 \\
-   13 &    SamRasoulpour &                     Saman Rasoulpour &  2.40e+05 & 1.67e+07 & 5.99e+06 \\
-   14 &    HassanRonaghi &                      Hassan Ronaghi &  2.83e+05 & 1.66e+07 & 5.31e+06 \\
-   15 &    AlinejadMasih &                    Masih Alinejad  &  7.22e+05 & 1.55e+07 & 5.36e+06 \\
-   16 &   OfficialToomaj &                         \textpersian{توماج صالحی} &  6.07e+05 & 1.47e+07 & 5.40e+06 \\
-   17 &    khiyar\_shoor &                           \textpersian{زینب کلصوم} &  1.88e+05 & 1.43e+07 & 4.25e+06 \\
-   18 &  cheragh\_aseman &                           \textpersian{چراغ آسمان} &  7.81e+04 & 1.35e+07 & 5.03e+06 \\
-   19 &  ayatolahjaghian &        \textpersian{آیت الله جقیان(مقعد پور سابق)} &  5.60e+04 & 1.22e+07 & 5.20e+06 \\
-   20 &     Alighazizade &                   \textpersian{علی‌حسین قاضی‌زاده} &  5.28e+05 & 1.20e+07 & 3.23e+06 \\
-   21 &    Mojtabapacino &                                 \textpersian{موژی} &  5.51e+04 & 1.16e+07 & 3.44e+06 \\
-   22 &   justchangingun &                            Hamidreza &  1.17e+05 & 9.89e+06 & 3.08e+06 \\
-   23 &       ManotoNews &                       \textpersian{اتاق خبر منوتو} &  1.16e+06 & 9.75e+06 & 1.96e+06 \\
-   24 &       khodesepid &                            S E P I D &  5.88e+04 & 8.98e+06 & 4.11e+06 \\
-   25 &   1Herculepoirot &                                \textpersian{پوآرو} &  7.76e+04 & 8.94e+06 & 3.50e+06 \\
-   26 &      rezahajilou &                    Rezahajilou  &  2.24e+05 & 8.83e+06 & 3.06e+06 \\
-   27 &     AkkasNabashi &                             Hossein &  5.93e+04 & 8.67e+06 & 2.22e+06 \\
-   28 &            Vahid &                         Vahid Online &  4.96e+05 & 8.60e+06 & 2.65e+06 \\
-   29 &     Javanmardi75 &                       Ali Javanmardi &  1.60e+05 & 8.58e+06 & 3.30e+06 \\
-   30 &     Hashshaashin &                              \textpersian{حشاشین} &  7.03e+04 & 8.12e+06 & 2.85e+06 \\
-   31 &    Godofpersiian &                                  GOD &  9.62e+04 & 7.65e+06 & 3.04e+06 \\
-   32 &  Sibzaminizogali &             \textpersian{عالیجناب سیب زمینی ذغالی} &  6.68e+04 & 7.52e+06 & 2.26e+06 \\
-   33 &    esmailpour\_m & Morteza Esmailpour \textpersian{ مرتضی اسماعیل‌پور} &  1.11e+05 & 7.49e+06 & 2.68e+06 \\
-   34 &  seyedmohammadww &                           \textpersian{آ سِد محمد} &  7.36e+04 & 7.49e+06 & 2.59e+06 \\
-   35 &  Morteza\_Sorkh1 &                        Morteza Sorkh &  1.37e+04 & 7.48e+06 & 1.46e+06 \\
-   36 &  HichkasOfficial &                              Hichkas &  8.01e+05 & 7.33e+06 & 2.51e+06 \\
-   37 &   FardadFarahzad &       Fardad Farahzad | \textpersian{ فرداد فرحزاد} &  5.75e+05 & 7.24e+06 & 1.49e+06 \\
-   38 &      darushmemar &                         \textpersian{داریوش معمار} &  8.31e+04 & 7.22e+06 & 2.72e+06 \\
-   39 &       Shahinlooo &                           shahinlooo &  1.66e+05 & 6.80e+06 & 2.33e+06 \\
-   40 &   NazaninBoniadi &                      Nazanin Boniadi &  5.74e+05 & 6.63e+06 & 2.05e+06 \\
-   41 &         VOAfarsi &               VOA Farsi  \textpersian{صدای آمریکا} &  1.78e+06 & 6.59e+06 & 1.30e+06 \\
-   42 & Tanasoli\_Return &                             Tanasoli &  2.47e+05 & 6.52e+06 & 1.34e+06 \\
-   43 &     james\_bidin &                          \textpersian{جیمز بی‌دین} &  7.40e+04 & 6.44e+06 & 1.90e+06 \\
-   44 &       AtenaDaemi &                          Atena Daemi &  2.33e+05 & 6.30e+06 & 2.33e+06 \\
-   45 &  anonymousopiran &                     Anonymous OpIran &  1.57e+05 & 6.04e+06 & 2.08e+06 \\
-   46 &      PahlaviReza &                         Reza Pahlavi &  1.26e+06 & 5.82e+06 & 1.79e+06 \\
-   47 &        iranhrs99 &                 \textpersian{کانون حقوق بشر ایران} &  3.72e+04 & 5.78e+06 & 2.78e+06 \\
-   48 &    iranintlsport &               \textpersian{ایران اینترنشنال ورزشی} &  2.15e+05 & 5.68e+06 & 1.05e+06 \\
-   49 &       esmaeilion &                     Hamed Esmaeilion &  7.43e+05 & 5.64e+06 & 1.68e+06 \\
-   50 &   shahinnajafi80 &                        Shahin Najafi &  6.21e+05 & 5.56e+06 & 1.44e+06 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-    \caption{Top 50 Influencers}
-    \label{tab:top_influencers}
-\end{table}
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Bi-Grams.jpeg}
+  \label{fig:unaffiliated_bi-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Tri-Grams.jpeg}
+  \label{fig:unaffiliated_tri-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Four-Grams.jpeg}
+  \label{fig:unaffiliated_four-grams}
+\end{subfigure}
+\vspace{-3em}
+\caption{N-grams for Unaffiliated People. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their daily tweets. }
+\label{fig:unaffiliated_n-grams}
+\end{figure}
+
+
+\begin{figure}[h]
+\vspace{-5em} 
+\centering
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Bi-Grams.jpeg}
+  % \caption{Bi-grams for Islamic Republic}
+  \label{fig:islamic_bi-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Tri-Grams.jpeg}
+  % \caption{Tri-grams for Islamic Republic}
+  \label{fig:islamic_tri-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Four-Grams.jpeg}
+  % \caption{Four-grams for Islamic Republic}
+  \label{fig:islamic_four-grams}
+\end{subfigure}
+\vspace{-3em}
+\caption{N-grams for Islamic Republic. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their tweets on a daily basis. }
+\label{fig:islamic_n-grams}
+\end{figure}
+
+\begin{figure}[h]
+\vspace{-5em} 
+\centering
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Bi-Grams.jpeg}
+  \label{fig:monarchy_bi-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Tri-Grams.jpeg}
+  \label{fig:monarchy_tri-grams}
+\end{subfigure}\vspace{-2.8em} % Reduce space between subfigures
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Four-Grams.jpeg}
+  \label{fig:monarchy_four-grams}
+\end{subfigure}
+\vspace{-3em}
+\caption{N-grams for Monarchy. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their tweets on a daily basis. }
+\label{fig:monarchy_n-grams}
+\end{figure}
 
 
 
-
-% \subsection{Activity Analysis of Propaganda Networks}
-% \label{sec:activity_analysis}
-
-% An analysis of the activities within the propaganda networks was conducted using the labels assigned to hashtags. This analysis was designed to understand temporal patterns in the network activities, based on two different metrics: the number of users using the associated hashtags on a monthly basis, and daily. The calculation of these activities relied on the associated ideological hashtags presented in Tables \ref{table:hashtagsDemocratsLeftMEK} to \ref{table:hashtagscontinuedShia}. Notably, due to similar contextual and ideological connotations, the terms 'Right', 'Nationalism', and 'Monarchy' were grouped under 'Monarchy', and 'Shia' and 'Islamic Republic' were also aggregated under 'Islamic Republic'.
-
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.75\textwidth]{sections/images/affilation_month.jpg}
-%     \caption{Monthly Activity in Propaganda Networks: This plot showcases the number of users utilizing the associated hashtags each month. Clear temporal patterns and trends in the data can be observed, providing insights into how the use of propaganda hashtags fluctuates over time}
-%     \label{fig:monthly_activity}
-% \end{figure}
-
-% Figure \ref{fig:monthly_activity} illustrates the number of users employing the associated hashtags each month. This monthly view offers an insightful perspective on the temporal fluctuations in propaganda network activities, revealing patterns of engagement and hashtag usage over more extended periods. These patterns may be related to larger socio-political events, network expansion, or other changes in the dynamics of the communities.
-
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.75\textwidth]{sections/images/affiliation_day.jpg}
-%     \caption{Daily Activity in Propaganda Networks: This plot displays the number of users utilizing the associated hashtags each day. This finer-grained perspective allows us to identify daily trends and fluctuations in hashtag usage, which can be critical in understanding the dynamic nature of these propaganda networks.}
-%     \label{fig:daily_activity}
-% \end{figure}
-
-% \subsection{Hyphothesis}
-
-% Looking at the propaganda activity depicted in \ref{fig:daily_activity}, a peculiar pattern shows the overt propaganda activity of Islamic Republic is decreasing and Monarchy Propaganda is increasing. The working hypothesis is that the Islamic Republic's cyber army leverages infiltration strategies to disseminate propaganda more effectively among opposition groups. The premise is that people will be less susceptible to propaganda from overt, transparent networks. Infiltration enables the control of opposition narratives and ensures more effective propagation of the regime's propaganda within various ideological groups. This strategy also facilitates the regime's objective of polarizing public discourse and directing it toward conflict among its oppositions.
-
-% To test this hypothesis, the following steps will be taken:
-
-% \begin{enumerate}
-
-% \item \textbf{Transparent Propaganda Analysis}: Quantify the Islamic Republic's propaganda against notable opposition figures such as Masih Alinejad, Hamed Esmailion, and Reza Pahlavi. This will employ keyword and hashtag searches to illustrate and prove that this is the regime's propaganda from the overt clustered propaganda network.
-
-% \item \textbf{Covert Propaganda Network Analysis}: Conduct a quantitative analysis of propaganda in other groups, identifying instances where the same propaganda against key figures is utilized in the same manner as in the Islamic Republic's overt networks.
-
-% \item \textbf{Super Influencer Analysis}:
-%     \begin{enumerate}
-
-%     \item \textbf{Finding Super Influencers}: Use a simple number of followers metric to find super influencers within all clustered communities.
-          
-%            \item \textbf{Qualitative Analysis}: Utilize the BEND framework for a qualitative examination of the super influencers, to comprehend how their actions align with the Islamic Republic's propaganda and to identify key drivers of polarization. Study super influencers' behavior and networks ahead of significant events like executions.
-
-%         \item \textbf{Network Analysis}: Identify and examine the super influencers in various ideological clusters, especially those disseminating the Islamic Republic's narratives covertly and their network.
-%     \end{enumerate}
-
-% \item \textbf{Misinformation Spread Analysis}: Examine instances of misinformation spread, such as the Savali case, linking executed individuals to MEK before executions, and the Kurdistan Benghazi case.
-
-
-
-% \item \textbf{Qualitative Like Behavior Analysis}: Analyze the 'liking' behavior of selected infiltrated ideological groups that outwardly support the monarchy but like Islamic Republic's content. This analysis includes examining the activities of users who 'like' content from profiles such as Khamenei (Leader of the Islamic Republic) or the foreign ministry of the Islamic Republic. These groups exhibit a peculiar behavior where they 'like' a broad spectrum of content - from pro-monarchy to anti-monarchy to pro-Islamic Republic, and from accounts known for spreading the Islamic Republic's propaganda to Israel's foreign ministry in Persian. This may indicate a strategy the Islamic Republic employs to distract and manipulate public sentiment by offering seemingly contradictory narratives.
-
-% \end{enumerate}
-
-% \subsubsection{Analyzing Coordinated Propaganda Campaigns against Masih Alinejad, Hamed Esmailion and Reza Pahlavi}
-
-% This section dissects the orchestrated propaganda campaigns devised to undermine the credibility of prominent opposition figures Masih Alinejad and Hamed Esmailion. Figure \ref{fig:overt_m_h} and Table \ref{tab:table1} illustrate how specific derogatory terms were strategically employed in character assassination attempts against these individuals. Figure \ref{fig:overt_m_h} portrays the weekly aggregated usage of derogatory term combinations from the overt propaganda networks against Masih and Hamed. The figure is calculated based on combinations of terms as shown in Table \ref{tab:table1}, with the y-axis representing the usage frequency of these combinations by each group over time.
-
-% The visual representation underscores a coordinated effort between the overt networks of the Monarchy and the Islamic Republic. This supports the hypothesis of the potential existence of an undercover Islamic Republic propaganda network operating under the guise of the Monarchy.
-
-% Looking at the history of these campaigns, Figure \ref{fig:overt_m_h} indicates that the Monarchy's overt network primarily targeted Masih, perhaps because the accusation of her exploiting Iran's political turmoil for personal gain resonated more with the public. However, a significant shift in this pattern emerged after Mahsa, leading to an intensified focus on discrediting Hamed Esmailion. It's important to note that the type of conspiracies utilized against Masih Alinejad would not be effective against Hamed Esmailion. Given the tragic loss of his wife and daughter in flight PS752, any attempt to depict him as a blood money seeker would likely meet public skepticism and resistance. Yet, it's apparent that the regime's propaganda machine has escalated its efforts against Hamed and is now more successful in the pro-Monarchist ideological group. 
-
-
-% \begin{figure}[h]
-% \centering
-% \includegraphics[width=1\textwidth]{sections/images/overt_masih_hamed.png}
-% \caption{Weekly aggregated usage of derogatory term combinations against Masih Alinejad and Hamed Esmailion by the overt propaganda networks.}
-% \label{fig:overt_m_h}
-% \end{figure}
-
-
-% \begin{figure}[h]
-% \centering
-% \includegraphics[width=1\textwidth]{sections/images/overt_reza.png}
-% \caption{Weekly aggregated usage of derogatory term combinations against Reza Pahlavi by the overt propaganda networks.}
-% \label{fig:overt_r}
-% \end{figure}
-
-
-
-% \begin{table}[h!]
-% \centering
-% \begin{tabular}{|p{3cm}|p{6cm}|p{6cm}|}
-% \hline
-% \textbf{Target} & \textbf{Derogatory Terms in Persian} & \textbf{English Translation} \\
-% \hline
-% Masih Alinejad & \textpersian{'@AlinejadMasih', 'مسیح', ' مصی', 'معصومه قمی', 'مسیح علینژاد', 'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'معصومه علینژاد'} & '@AlinejadMasih', 'Masih', 'Masi', 'Masomeh Qomi', 'Masih Alinejad', 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Masomeh Alinejad' \\
-% \hline
-% Hamed Esmailion & \textpersian{'@esmaeilion', 'اسماعیلیون', ' اسی', ' اصی', 'اسمال'} & '@esmaeilion', 'Esmailion', ' Asi', ' Esi', 'Esmal' \\
-% \hline
-% Reza Pahlavi & \textpersian{, '@PahlaviReza'  'پهلوی', 'اسپرم همایونی'} & 'Pahlavi', 'Homayouni's sperm' \\
-% \hline
-% Derogatory terms & \textpersian{'خونشور', 'فاند', 'کاسب خون', 'دوزاری', 'وطن فروش', 'سلبریتی', 'جنده', 'هرزه', 'اپوزوسیون قلابی','کونی', 'اسپرم', 'اسپرم همایونی', 'شیاد', 'گور پهلوی', 'حرومزاده', 'حرامزاده', 'حرام زاده', 'حروم زاده'} & 'Bloodthirsty', 'Fund', 'Blood broker', 'Degenerate', 'Country seller', 'Celebrity', 'Prostitute', 'Prostitute', 'Fake Opposition', 'Ass', 'Sperm', 'Homayouni's sperm', 'Charlatan', 'Pahlavi's grave', 'Bastard', 'Bastard', 'Bastard', 'Bastard' \\
-% \hline
-% One term enough & \textpersian{'پولینژاد', 'پولی نژاد', 'قمیکلا', 'قمبلکا', 'زن کامبیز', 'اسپرم همایونی' } & 'Money-breed', 'Money breed', 'Qomicla', 'Qombolka', 'Kambiz's wife', 'Homayouni's sperm' \\
-% \hline
-% \end{tabular}
-% \caption{Derogatory term combinations used against Masih Alinejad, Hamed Esmailion, and the Pahlavi dynasty with English translations. These terms were used to compute Figure \ref{fig:overt_m_h}. Target names were used as identifiers, and if a tweet contained both, a target name and a derogatory term, it was classified as propaganda. The category "One term enough" includes terms that are in themselves sufficient to classify a tweet as propaganda.}
-% \label{tab:table1}
-% \end{table}
-
-% \subsubsection{Super Influencer Analysis}
-
-% \textbf{Mehdi Hajati}
-% \arnote{TODO fix this}
-% The 'Benghazi Kurdistan' was one of these campaigns. Accusations surfaced that Hamed Esmailion proposed to establish Kurdistan as a no-flight zone during the Halifax International Security Forum 2022. Despite the absence of such discussions in the forum's public records and Esmailion's subsequent denial of the allegations in a BBC Persian interview, both the suspected undercover Islamic Republic operation (disguised as the Monarchy) and the overt Islamic Republic network exploited these allegations to tarnish Esmailion's reputation.
-
-% State-backed propaganda outlets applauded Mehdi Hajati, the initiator of these accusations, for his "Honorable Sabotage," thereby amplifying the Islamic Republic's smear campaign against Hamed Esmailion.
-
-% Although a conclusive link between Mehdi Hajati and the Islamic Republic's covert operation remains elusive, as we cannot label this campaign as misinformation due to the restricted access to Halifax forum's private discussions, Hajati's past involvement in I.R politics as a reformist and propagating the Islamic Republic's narratives and his role in disseminating misinformation during recent uprisings raise suspicions. His questionable activities, such as spreading misinformation about Hossein Ronaghi's hospitalization, call for a more profound examination.
-
-
-\include{sections/hashtag_labels}
+\input{sections/tweets}
 
 \include{sections/05_deadend}
 
