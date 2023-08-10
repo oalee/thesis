@@ -13,18 +13,18 @@ Natural Language Processing (NLP) is a critical component of artificial intellig
 \paragraph{Historical Development of NLP}
 
 \begin{itemize}
-    \item \textbf{1950s:} The inception of NLP was marked by foundational experiments like the Georgetown-IBM project, focused on machine translation. While revolutionary for its time, this approach produced rudimentary translations that lacked linguistic nuance. \cite{Dougherty1954}
+    \item \textbf{1950s:} The inception of NLP was marked by foundational experiments like the Georgetown-IBM project, focused on machine translation. While revolutionary for its time, this approach produced rudimentary translations that lacked linguistic nuance. \cite{hutchins1986machine}
     
     \item \textbf{1960s-1970s:} The field transitioned to rule-based systems where linguists set explicit rules for language processing by computers. Although more structured, these systems struggled with the flexibility and variability inherent to human language. \cite{Woods1970}
     
     \item \textbf{Late 20th century:} With advancements in computational power and the availability of larger datasets, NLP began adopting statistical methods. These models operated by identifying and learning patterns from vast amounts of textual data, bypassing the need for rigid predefined rules. \cite{Manning1999}
     
-    \item \textbf{21st century:} The rise of deep learning and neural networks, particularly Transformers \cite{vaswani2017attention} models such as BERT \cite{Devlin2018}, GPT\cite{Radford2018}, and Large Language Models\cite{brown2020language} have set new standards in NLP; these deep learning models learn from massive amounts of data and are more adept at capturing the nuances of language  \cite{brown2020language,Radford2020,Devlin2018}.
+    \item \textbf{21st century:} The rise of deep learning and neural networks, particularly Transformers \cite{vaswani2017attention} models such as BERT \cite{Devlin2018}, GPT\cite{Radford2018}, and Large Language Models\cite{brown2020language} have set new standards in NLP; these deep learning models learn from massive amounts of data and are more adept at capturing the nuances of language  \cite{brown2020language,Devlin2018}.
 \end{itemize}
 
 
 \subsubsection{Large Language Models}
-Large Language Models (LLMs) are AI models trained on extensive text data, enabling them to generate human-like text based on the inputs they receive. These models are based on machine learning architecture known as transformer architecture \cite{vaswani2017attention}, allowing them to consider a given text's context when generating new text. \cite{brown2020language, Radford2018}
+Large Language Models are AI models trained on extensive text data, enabling them to generate human-like text based on the inputs they receive. These models are based on machine learning architecture known as transformer architecture \cite{vaswani2017attention}, allowing them to consider a given text's context when generating new text. \cite{brown2020language, Radford2018}
 
 One of the key features of LLMs is their ability to perform few-shot learning. This means they can learn to perform a new task based on only a few examples, a feature that has been demonstrated in various applications, such as translation, question answering, and summarization. \cite{brown2020language}
 
@@ -36,29 +36,24 @@ Despite these challenges, LLMs represent a significant advancement in AI researc
 
 \subsubsection{LLaMA: Open and Efficient Foundation Language Models}
 
-LLaMA\cite{touvron2023llama}, an acronym for Large Language Models, is an innovative collection of AI language models developed by Meta AI. The models range from 7 billion (7B) to 65 billion (65B) parameters, showcasing the current trend towards larger models in AI research.
-
-LLaMA models are trained on trillions of tokens, demonstrating the feasibility of training state-of-the-art models using only publicly available datasets, thereby avoiding the need for proprietary and inaccessible datasets. The research shows that LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. Meta AI has released all these models to the research community, emphasizing their commitment to open science and collaboration. \cite{touvron2023llama}
+LLaMA, an acronym for Large Language Models, is an innovative collection of AI language models developed by Meta AI. The models range from 7 billion (7B) to 65 billion (65B) parameters, showcasing the current trend towards larger models in AI research. LLaMA models are trained on trillions of tokens, demonstrating the feasibility of training state-of-the-art models using only publicly available datasets, thereby avoiding the need for proprietary and inaccessible datasets. The research shows that LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. Meta AI has released all these models to the research community, emphasizing their commitment to open science and collaboration. \cite{touvron2023llama}
 
 The scaling of LLaMA models is inspired by the work of Hoffmann et al \cite{hoffmann2022training}, which indicates that smaller models trained on more data often perform better than larger models given the same compute budget. This is particularly important when considering the inference budget, which becomes crucial when deploying a language model at scale. \cite{touvron2023llama}
 
 The LLaMA series of models are trained to achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. This approach demonstrates the potential for improving performance and efficiency in large language models. For instance, LLaMA-13B, despite being significantly smaller, outperforms GPT-3 on most benchmarks, and can be run on a single GPU, which facilitates access and study of LLMs. \cite{touvron2023llama}
 
-Following the introduction of the LLaMA series, Meta AI announced an update, termed LLaMA 2. The pretrained models in this version were trained on an expansive dataset of 2 trillion tokens, marking a significant augmentation from the previous series. Moreover, the context length for LLaMA 2 models was doubled, allowing for enhanced comprehension of lengthier language sequences. \cite{touvron2023llama2}
+\paragraph{LLaMA 2}
+Following the introduction of the LLaMA series, Meta AI announced an update version LLaMA 2. The pretrained models in this version were trained on an expansive dataset of 2 trillion tokens, marking a significant augmentation from the previous series. Moreover, the context length for LLaMA 2 models was doubled, allowing for enhanced comprehension of lengthier language sequences. \cite{touvron2023llama2}
 
-LLaMA 2 was trained using a diverse mix of publicly accessible data, with the pretraining corpus witnessing an increase of 40\% in size. An innovation in this iteration was the adoption of grouped-query attention \cite{ainslie2023gqa,touvron2023llama2}. While Meta AI has released variants of LLaMA 2 with 7B, 13B, and 70B parameters for public usage, there are references to 34B parameter models in their research publications. However, these 34B models have not been made available to the public.
-
-Furthermore, LLaMA 2-Chat, a specialized model variant of LLaMA 2, was introduced to cater to dialogue-based applications. This model underwent fine-tuning processes, leveraging over 1 million human annotations to improve its performance in dialogue scenarios. The available variants of LLaMA 2-Chat encompass models with 7B, 13B, and 70B parameters. \cite{touvron2023llama2}
-
-
+LLaMA 2 was trained using a diverse mix of publicly accessible data, with the pretraining corpus witnessing an increase of 40\% in size. An innovation in this iteration was the adoption of grouped-query attention \cite{ainslie2023gqa}. Meta AI has released variants of LLaMA 2 with 7B, 13B, and 70B parameters for public usage. Furthermore, LLaMA 2-Chat, a specialized model variant of LLaMA 2, was introduced to cater to dialogue-based applications. This model underwent fine-tuning processes over 1 million human annotations to improve its performance in dialogue scenarios. The available variants of LLaMA 2-Chat encompass models with 7B, 13B, and 70B parameters. \cite{touvron2023llama2}
 
 
 
 \subsubsection{Explainable AI}
 
-Explainable AI (XAI) emphasizes understanding the decision-making processes of AI models \cite{arrieta2020explainable}. This field aims for transparency and interpretability of machine learning models, facilitating human comprehension and trust. Advanced machine learning models, like neural networks, often operate as "black boxes", with inputs processed through multiple hidden layers to produce an output \cite{guidotti2018survey}. The intricate mechanisms within these models pose challenges for human understanding. XAI's importance is amplified by real-world implications. In sectors like healthcare, finance, and autonomous vehicles, comprehending AI decisions is essential for safety, regulatory compliance, and ethical considerations \cite{wachter2017transparent}.
+Explainable AI (XAI) emphasizes understanding the decision-making processes of AI models \cite{arrieta2020explainable}. This field aims for transparency and interpretability of machine learning models, facilitating human comprehension and trust. Advanced machine learning models, like neural networks, often operate as "black boxes", with inputs processed through multiple hidden layers to produce an output \cite{guidotti2018survey}. The intricate mechanisms within these models pose challenges for human understanding. XAI's importance is amplified by real-world implications. In sectors like healthcare, finance, and autonomous vehicles, comprehending AI decisions is essential for safety, regulatory compliance, and ethical considerations \cite{caruana2015intelligible,rudin2019stop}.
 
-XAI methodologies fall into two categories: Intrinsic and Post-hoc interpretability \cite{arrieta2020explainable}.
+XAI methodologies fall into two categories: Intrinsic and Post-hoc interpretability.
 
 
 \begin{enumerate}
@@ -132,21 +127,12 @@ problems and concerns:
 \begin{itemize}
 \item \textbf{Influence on Democratic Processes:} Computational propaganda's potential to manipulate public opinion and disseminate misinformation may affect the integrity of political discourse and democratic decision-making \cite{tucker2018social}.
 \item \textbf{Integrity of Information:} Automation in disseminating information can blur the distinction between genuine news and fabricated content, possibly eroding trust in media sources \cite{allcott2017social}.
-\item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2017republic}.
-\item \textbf{Privacy Concerns:} Some computational techniques may entail unethical data collection and targeting practices, leading to privacy concerns \cite{zuboff2019age}.
+\item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2018republic}.
 \end{itemize}
 
 \paragraph{Challenges in Addressing Computational Propaganda}
 
-% \begin{itemize}
-% \item \textbf{Determining Intent:} Identifying the intent behind computational propaganda often requires complex analysis and human judgment, as these methods may hide the source and purpose of the content \cite{tucker2018social}.
-% \item \textbf{Labeling and Bias in Annotation:} Labeling examples of propaganda is subjective and can introduce biases. What might be labeled as propaganda by one observer could be seen as genuine political discourse by another. The evolving nature of techniques further complicates this process, hindering the creation of static definitions and consistent categorization \cite{ferrara2016rise}.
-% \item \textbf{Ethical Considerations:} Striking a balance between countering propaganda and preserving free expression, without suppressing legitimate speech or unfairly affecting specific groups, represents a delicate challenge \cite{gabielkov2016social}.
-% \item \textbf{Technical Complexity:} Addressing computational propaganda requires a comprehensive and integrated approach that combines political science, social science, natural language processing, machine learning, social network analysis, and human expertise. This complexity demands significant interdisciplinary technical resources and expertise \cite{zhou2018fake}.
-% \item \textbf{Adaptation by Propagandists:} The continuous adaptation of tactics by those engaged in computational propaganda creates a constantly moving target, necessitating continuous research and innovation to maintain effectiveness \cite{marwick2017media}.
-% \end{itemize}
-
-
+ 
 \begin{itemize}
 
 \item \textbf{Multimodal Analysis}:
@@ -171,22 +157,26 @@ While there has been significant progress in detecting and classifying propagand
 
 
 \item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{martino2020survey}.
+
+\item \textbf{Platform Regulation}:
+As of 2023, major platforms like Twitter and Reddit have halted their Academic APIs, introducing significant barriers to research on social media. Such changes in data accessibility can cripple computational propaganda research, as these platforms house the dissemination of propaganda practically unregulated. Furthermore, platform regulations are often not formulated with academic and research considerations. For instance, platforms enforcing policies that mandate researchers to delete data upon user request can unintentionally abet propagandists. By merely requesting their data be removed, propagandists can shield themselves from scrutiny and hamper the transparency and reproducibility inherent in open science practices. These regulatory challenges underscore the need for a more collaborative approach between platforms and the academic community, emphasizing the significance of unimpeded research while respecting user privacy and rights.
+
 \end{itemize}
 
 \subsubsection{Related Work}
 
 
 \paragraph{Early Efforts}
-The computational detection and classification of propaganda have roots in document-level analysis. Rashkin et al. \cite{rashkin2017truth} categorized text into four classes (trusted, satire, hoax, and propaganda) using distant supervision. Barrón-Cedeno et al.\cite{barron2019proppy} further explored writing style and readability level to discriminate propaganda from non-propaganda, suggesting that rich representations in conjunction with distant supervision could predict the source of the article.
+Early computational studies, such as Rashkin et al. \cite{rashkin2017truth}, addressed propaganda detection at the document level. Their approach classified texts into four categories: trusted, satire, hoax, and propaganda using distant supervision. Expanding on this, Barrón-Cedeno et al.\cite{barron2019proppy} investigated writing styles and readability as metrics to discern propaganda from non-propaganda. Their results indicated that enhanced representations combined with distant supervision can determine the source of an article effectively.
 
-\paragraph{Fine-Grained Propaganda Analysis}
-A more fine-grained approach was taken by Da San Martino et al. \cite{EMNLP19DaSanMartino}, who developed a dataset of news articles annotated with 18 propaganda techniques dataset, considering separate tasks of technique spans detection and classification where they introduced a multi-granular gated deep neural network. The dataset enabled further research followed by the release of the Prta system \cite{da2020prta}, improvements in addressing the limitations of transformers for propaganda detection \cite{chernyavskiy2021transformers}, and research into interpretable propaganda detection \cite{yu2021interpretable}. 
+\paragraph{Detailed Propaganda Analysis}
+Da San Martino et al. \cite{EMNLP19DaSanMartino} introduced a detailed approach by developing a dataset annotated with 18 propaganda techniques. Their methodology divided the tasks into detection and classification of technique spans, with the application of a multi-granular gated deep neural network. This dataset facilitated further research, leading to the Prta system's release \cite{da2020prta}, methods to address transformer limitations in propaganda detection \cite{chernyavskiy2021transformers}, and initial investigations into interpretable propaganda detection \cite{yu2021interpretable}.
 
-\paragraph{Propaganda Detection Shared Tasks}
-In the context of EMNLP-IJCNLP 2019, a shared task on Fine-Grained Propaganda Detection was organized, where the focus was on Sentence Level Classification (SLC) and Fragment Level Classification (FLC) using various approaches like ensemble attention neural networks using BERT, fine-tuned BERT models, and combinations of XGboost, BiLSTM, and BERT \cite{da-san-martino-etal-2019-findings}. The field further advanced through shared tasks such as SemEval-2020 Task 11 on Detection of Propaganda Techniques in News Articles, SemEval-2021 task 6 on Detection of Persuasion Techniques in Texts and Images \cite{da-san-martino-etal-2020-semeval}, and WANLP’2022 task on Arabic tweets \cite{refaee-etal-2022-arabem}. These competitions fostered innovative strategies involving pre-trained models like BERT and RoBERTa, ensemble techniques, transfer learning, re-weighting and balancing strategies, integration of complex features, and the utilization of silver data. Notable in SemEval-2020 were the use of ensemble techniques, pre-trained Transformers, complex linguistic features, data augmentation, and re-weighting strategies to create balanced and nuanced models \cite{da-san-martino-etal-2020-semeval, da-san-martino-etal-2019-findings, piskorski-etal-2023-semeval}. SemEval-2023 Task 3 \cite{piskorski-etal-2023-semeval}, extended the task to a multilingual setup involving detection of category, framing, and persuasion techniques across different languages and article genres.
+\paragraph{Shared Tasks in Propaganda Detection}
+The EMNLP-IJCNLP 2019 conference organized a shared task on Fine-Grained Propaganda Detection, emphasizing Sentence Level Classification (SLC) and Fragment Level Classification (FLC). The adopted methodologies incorporated ensemble attention neural networks utilizing BERT, tailored BERT models, and hybrid approaches integrating XGboost, BiLSTM, and BERT \cite{da-san-martino-etal-2019-findings}. Subsequent shared tasks, such as SemEval-2020's Task 11 and SemEval-2021's Task 6, furthered this research, with the latter emphasizing both text and image propaganda detection \cite{da-san-martino-etal-2020-semeval}. The WANLP’2022 task concentrated on Arabic tweets \cite{refaee-etal-2022-arabem}. These tasks showcased advancements in strategies like the use of pre-trained models, ensemble techniques, transfer learning, and data augmentation. Notably, SemEval-2023's Task 3 \cite{piskorski-etal-2023-semeval} expanded the scope to multilingual detection across various article genres.
 
 \paragraph{Explainable Propaganda Detection}
-Explainable propaganda detection represents an emerging direction in the field, focusing on identifying the presence of propaganda and elucidating the underlying techniques and mechanisms. Recent work has started combining traditional classification models with interpretability methods to reveal insights into what specific propaganda techniques are employed within a text. 
+Explainable propaganda detection represents an emerging direction in the field, focusing on identifying the presence of propaganda and elucidating the underlying techniques and mechanisms. Recent work has started combining traditional classification models with interpretability methods to reveal insights into specific propaganda techniques employed within a text. 
 
 \paragraph{Linguistic and Game-Theoretic Approach to Propaganda Detection}
 \cite{barfar2022linguistic}
@@ -215,9 +205,9 @@ Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatG
 
 \subsection{Dataset}
 
-The research utilizes the SemEval 2023 Task 3 dataset, from ``Detecting the Genre, the Framing, and the Persuasion Techniques in Online News in a Multi-lingual Setup.'' hereafter referred to as PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
+The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval} hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories:
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories: \cite{piskorski-etal-2023-semeval}
 
 \begin{itemize}
     \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
@@ -355,6 +345,10 @@ In the JSON structure, the 'labels' key had priority, reflecting its primary rol
 \paragraph{Iterative Downsampling of Datasets}
 Given the inherent imbalances in the dataset distribution, the iterative downsampling approach was adopted. This method ensures that instances are chosen such that no specific label surpasses a pre-defined target count. 
 
+\subsubsection{Experimental Setting}
+The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. Parameters were set to maintain a context length of 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
+
+
 \subsection{Results}
 
 
@@ -461,3 +455,5 @@ The provided text does not contain any propaganda labels. It appears to be a sta
 No propaganda techniques were identified in the text. The text primarily discusses human nature and the instinctive expectation of truth. It explores how lying can be successful due to people's natural assumption of trust and the subsequent betrayal of that trust when lies are detected. The absence of propaganda labels in the text indicates that it focuses more on general observations and insights rather than employing specific propaganda techniques.
 
 \end{itemize}
+
+\subsection{Evaluation}
