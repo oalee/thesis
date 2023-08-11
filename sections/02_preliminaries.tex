@@ -39,7 +39,7 @@ From the early 20th century until 1979, Iran was governed by the Pahlavi dynasty
 
 \paragraph{1979 Islamic Revolution and the Establishment of the Islamic Republic}
 
-The Islamic Revolution in 1979, driven by broad-based discontent, led to the ouster of Mohammad Reza Shah and the subsequent foundation of the Islamic Republic of Iran. Central to the political philosophy of this new system is the "Velayat-e Faqih" (\textpersian{ولایت فقیه}) concept, which translates to "Guardianship of the Islamic Jurist." This principle allocates significant religious and political authority to the Supreme Leader. The foundational ideology of the Islamic Republic is deeply rooted in Shia fundamentalism, emphasizing the creation of a nation prepared for the return of the Mahdi, the prophesized Shia saviour.  \cite{mavani2013religious, abrahamian2021iran}
+The Islamic Revolution in 1979, driven by broad-based discontent, led to the ouster of Mohammad Reza Shah and the subsequent foundation of the Islamic Republic of Iran. Central to the political philosophy of this new system is the ``Velayat-e Faqih" (\textpersian{ولایت فقیه}) concept, which translates to ``Guardianship of the Islamic Jurist." This principle allocates significant religious and political authority to the Supreme Leader. The foundational ideology of the Islamic Republic is deeply rooted in Shia fundamentalism, emphasizing the creation of a nation prepared for the return of the Mahdi, the prophesized Shia saviour.  \cite{mavani2013religious, abrahamian2021iran}
 
 
 \paragraph{Mujahedin-e Khalq}
@@ -51,7 +51,7 @@ The Mujahedin-e Khalq (MEK) is an Iranian opposition group with a complex histor
 
 \paragraph{Flight PS752 Incident and Hamed Esmailion}
 
-The 2020 downing of Ukraine International Airlines Flight PS752 attracted considerable international attention. Hamed Esmailion, in representing the victims' families, has consistently called for clarity and accountability from the Iranian authorities about the event.
+The 2020 downing of Ukraine International Airlines Flight PS752 attracted considerable international attention. Hamed Esmailion, in representing the victims' families, has consistently called for justice and accountability from the Iranian authorities about the event.
 
 % \paragraph{Women's Rights Advocacy: Masih Alinejad}
 
@@ -120,7 +120,7 @@ Twitter's role in Iran presents a unique platform for political discourse, disti
 
 Iran's political system, primarily divided between reformist and conservative parties, saw both sides turn to Twitter, turning the platform into a political battleground \cite{khazraee2019mapping, kelly2008mapping, azadi2021clash}. The 2017 election marked a particular moment where conservative, reformist, and diaspora political figures actively operated accounts to dominate their ideologies \cite{azadi2021clash}.
 
-However, recent shifts after the Women.Life.Freedom movement, underscored by the "Iranians’ Attitudes toward Political Systems" survey conducted in 2022, have significantly altered the political field on Twitter in Iran. The discourse has evolved, and the focus is now on the different potential governing structures - 'secular republic', 'constitutional monarchy', and 'Islamic republic'. This shift reflects the broader societal aspirations, as 88\% of the population considers having a democratic political system to be positive, and a large portion of respondents are against a system governed by religious law or having the army rule \cite{maleki2022iranians}.
+However, recent shifts after the Women.Life.Freedom movement, underscored by the ``Iranians’ Attitudes toward Political Systems" survey \cite{maleki2022iranians} conducted in 2022, have significantly altered the political field on Twitter in Iran. The discourse has evolved, and the focus is now on the different potential governing structures - ``secular republic'', ``constitutional monarchy'', and ``Islamic republic''. This shift reflects the broader societal aspirations, as 88\% of the population considers having a democratic political system to be positive, and a large portion of respondents are against a system governed by religious law or having the army rule .
 
 The Iranian diaspora, secular democrats, reformists, conservatives, and newly vocal proponents of constitutional monarchy utilize Twitter to advocate for their preferred regime types, making Persian Twitter an even more complex and contested space \cite{azadi2021clash}.
 
@@ -187,9 +187,7 @@ The Iranian diaspora, secular democrats, reformists, conservatives, and newly vo
 % Using this pipeline, the textual data is transformed into a format that's amenable to various NLP and machine learning tasks, including topic modeling.
 
 \subsubsection{Topic Modeling}
-Topic modeling is a type of statistical model used in text mining and natural language processing (NLP) to discover abstract topics within a collection of documents. Its primary objective is to identify patterns or clusters of words that frequently co-occur, signifying underlying topics. \cite{blei2003latent, manning2008}
-
-The predominant technique for topic modeling is Latent Dirichlet Allocation (LDA) introduced by \cite{blei2003latent}. LDA posits that each document in a corpus is a mixture of topics, with each topic being a distribution over words. By analyzing word occurrences, LDA iteratively refines the word distributions for topics and the topic distributions for documents.
+Topic modeling is a type of statistical model used in text mining and NLP to discover abstract topics within a collection of documents. Its primary objective is to identify patterns or clusters of words that frequently co-occur, signifying underlying topics. \cite{blei2003latent, manning2008} The predominant technique for topic modeling is Latent Dirichlet Allocation (LDA) introduced by. LDA posits that each document in a corpus is a mixture of topics, with each topic being a distribution over words. By analyzing word occurrences, LDA iteratively refines the word distributions for topics and the topic distributions for documents.
 
 Other methods, such as Non-Negative Matrix Factorization (NMF) and Latent Semantic Analysis (LSA), have also been utilized \cite{lee1999learning, deerwester1990indexing}. LSA uses singular value decomposition on term-document matrices, whereas NMF decomposes high-dimensional vectors into a non-negative data representation. Another common approach is the use of n-grams.
 
@@ -197,9 +195,9 @@ Other methods, such as Non-Negative Matrix Factorization (NMF) and Latent Semant
 N-grams are contiguous sequences of \( n \) words or characters from a text \cite{manning2008}. They capture the local linguistic structure, representing commonly co-occurring words or phrases. For instance:
 
 \begin{itemize}
-    \item 1-gram (unigram): "apple"
-    \item 2-gram (bigram): "red apple"
-    \item 3-gram (trigram): "ripe red apple"
+    \item 1-gram (unigram): ``apple"
+    \item 2-gram (bigram): ``red apple"
+    \item 3-gram (trigram): ``ripe red apple"
 \end{itemize}
 
 N-grams have diverse NLP applications, including usage as a feature for feature engineering, predictive typing, spell-checking, text classification, and plagiarism detection. \cite{boyd2017applications}
@@ -219,13 +217,13 @@ Here, \( N \) represents the total number of documents, and \( \text{df}(t,D) \)
 Lemmatization, in NLP, reduces words to their base or dictionary form. Unlike stemming, it considers word morphology, using a vocabulary and morphological analysis to achieve this conversion \cite{manning2008}. For example, "running", "runs", and "ran" are all lemmatized to "run".
 
 \paragraph{A Typical Pipeline for Computing N-grams}
-N-grams' inclusion in topic modeling can capture thematic expressions better. A typical pipeline for text preprocessing may include the followingfollowing \cite{10.1017/s1351324922000213,manning2008}:
+N-grams' inclusion in topic modeling can capture thematic expressions better. A typical pipeline for text preprocessing may include the following: \cite{10.1017/s1351324922000213,manning2008}:
 
 \begin{enumerate}
-    \item \textbf{Stop Word Removal}: Eliminating common words that usually don't convey significant meaning.
+    \item \textbf{Stop Word Removal}: Eliminating common words that usually don't convey significant meaning such as ``be", ``is", etc.
     \item \textbf{Lemmatization}: Words are reduced to their base form.
-    \item \textbf{N-Gram}: N-grams are generated from lemmatized words
-    \item \textbf{TF-IDF Vectorization with N-grams}: Post lemmatization, TF-IDF is applied on N-grams.
+    \item \textbf{N-Gram}: N-grams are generated from lemmatized words.
+    \item \textbf{TF-IDF Vectorization with N-grams}: Post lemmatization, TF-IDF can be applied on N-grams to identify the most important n-grams in a document.
 \end{enumerate}
  
 
@@ -252,6 +250,8 @@ In the realm of computational propaganda detection, a critical aspect is the ana
 Early approaches focused on classifying individual nodes in a network as either malicious or legitimate, where clusters of malicious nodes were considered to be acting in coordination \cite{kudugunta2018deep}. This was primarily implemented through supervised machine learning, and each account under investigation was analyzed separately. Algorithms like decision trees, random forests, SVMs, and deep neural networks were widely used \cite{kudugunta2018deep}. A well-known example of this kind of detector is Botometer \cite{yang2019scalable}, which evaluates more than 1,200 features for social media accounts.
 
 Modern approaches, on the other hand, target groups of accounts rather than individuals, considering coordination as a key feature \cite{zhang2016measuring}. These methods often employ unsupervised or semi-supervised techniques, enabling more powerful AI algorithms \cite{sun2017relevance}. The shift includes using network-based techniques to detect suspicious account connectivity patterns \cite{liu2017follow, chetan2019birdnest}, and unsupervised methods to spot anomalous temporal tweeting behaviors \cite{chavoshi2016identifying}. More recently, Inverse Reinforcement Learning (IRL) has been employed to infer the intent driving malicious accounts \cite{ng2000algorithms}.
+
+Another important aspect of Network Analysis in computational propaganda is bot detection. Botometer is a tool that uses machine learning to identify bots on Twitter. It has been evolving over the years to combat the changes in bots getting smarter. In 2018, Botometer added a new feature that can identify bots that are using artificial intelligence to generate text. This feature has helped Botometer to improve its accuracy in identifying bots, even those that are very sophisticated. However, as the bot detection tools become better, the bots also become better than evading these detections. In 2020, Botometer 4 was released with a number of improvements over previous versions. These improvements include a new machine learning model that is more accurate at identifying bots, the ability to detect bots that are using AI to generate text, the ability to detect bots that are using multiple Twitter accounts to amplify their reach, and a new API that makes it easier to use Botometer for research and development. Unfortunately, due to discontinuing of Twitter academic API, Botometer API ceased to function.
 
 Some of the most common network analysis techniques used for computational propaganda detection include:
 

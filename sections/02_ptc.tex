@@ -202,63 +202,89 @@ Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatG
 
 \subsection{Dataset}
 
-The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval} hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
+The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
+ hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories: \cite{piskorski-etal-2023-semeval}
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories as defined by Piskorski et al. :  
 
 \begin{itemize}
     \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
 
-            \begin{itemize}
-            \item Name Calling or Labelling: Insulting or demeaning labels directed at a target.
-            \item Guilt by Association: Associating the target with negative concepts.
-            \item Casting Doubt: Questioning the credibility or quality of the target.
-            \item Appeal to Hypocrisy: Attacking the target's reputation by charging them with hypocrisy.
-            \item Questioning the Reputation: Undermining the character and moral stature of the target.
-        \end{itemize}
+         \begin{quote}
+        ``
+    \begin{itemize}
+        \item \textit{Name Calling or Labelling}: a form of argument in which loaded labels are directed at an individual, group, object or activity, typically in an insulting or demeaning way, but also using labels the target audience finds desirable.
+        \item \textit{Guilt by Association}: attacking the opponent or an activity by associating it with another group, activity, or concept that has sharp negative connotations for the target audience.
+        \item \textit{Casting Doubt}: questioning the character or the personal attributes of someone or something in order to question their general credibility or quality.
+        \item \textit{Appeal to Hypocrisy}: the target of the technique is attacked based on their reputation by charging them with hypocrisy/inconsistency.
+        \item \textit{Questioning the Reputation}: the target is attacked by making strong negative claims about it, focusing specially on undermining its character and moral stature rather than relying on an argument about the topic.
+    \end{itemize}
+  ''
+    \end{quote} 
 
     \item \textbf{Justification}: Comprises a statement and an explanation or appeal, where the latter justifies or supports the statement.
-        \begin{itemize}
-            \item Flag Waiving: Justifying an idea by invoking group pride or nationalistic sentiment.
-            \item Appeal to Authority: Weighting an argument by citing an authority.
-            \item Appeal to Popularity: Justifying an idea based on popular opinion.
-            \item Appeal to Values: Linking an idea to positive values.
-            \item Appeal to Fear, Prejudice: Promoting or rejecting an idea through fear or repulsion.
-        \end{itemize}
+    \begin{quote}
+   ``
+    \begin{itemize}
+        \item \textit{Flag Waiving}: justifying an idea by exhaling the pride of a group or highlighting the benefits for that specific group.
+        \item \textit{Appeal to Authority}: a weight is given to an argument, an idea or information by simply stating that a particular entity considered as an authority is the source of the information.
+        \item \textit{Appeal to Popularity}: a weight is given to an argument or idea by justifying it on the basis that allegedly “everybody” (or the large majority) agrees with it or “nobody” disagrees with it.
+        \item \textit{Appeal to Values}: a weight is given to an idea by linking it to values seen by the target audience as positive.
+        \item \textit{Appeal to Fear, Prejudice}: promotes or rejects an idea through the repulsion or fear of the audience towards this idea.
+    \end{itemize}
+  ''
+    \end{quote}
         
     \item \textbf{Simplification}: Excessively simplifies a problem, usually regarding the cause, consequence, or existence of choices.
     
-        \begin{itemize}
-            \item Causal Oversimplification: Assuming a single cause when multiple causes exist.
-            \item False Dilemma or No Choice: Presenting only two options when more exist.
-            \item Consequential Oversimplification: Assuming improbable domino-like chain events.
-        \end{itemize}
+      \begin{quote}
+   ``
+    \begin{itemize}
+        \item \textit{Causal Oversimplification}: assuming a single cause or reason when there are actually multiple causes for an issue.
+        \item \textit{False Dilemma or No Choice}: a logical fallacy that presents only two options or sides when there are many options or sides. In extreme, the author tells the audience exactly what actions to take, eliminating any other possible choices.
+        \item \textit{Consequential Oversimplification}: is an assertion one is making of some “first” event/action leading to a domino-like chain of events that have some significant negative (positive) effects and consequences that appear to be ludicrous or unwarranted or with each step in the chain more and more improbable.
+    \end{itemize}
+ ''
+    \end{quote}
 
 
     \item \textbf{Distraction}: Diverts focus away from the main topic or argument to distract the reader.
 
-        \begin{itemize}
-            \item Strawman: Replacing the real subject of an argument with a false one.
-            \item Red Herring: Diverting attention from the main topic.
-            \item Whataboutism: Discrediting an opponent's position by charging them with hypocrisy.
-        \end{itemize}
-
+    \begin{quote}
+    ``
+    \begin{itemize}
+        \item \textit{Strawman}: consists in making an impression of refuting an argument of the opponent’s proposition, whereas the real subject of the argument was not addressed or refuted, but instead was replaced with a false one.
+        \item \textit{Red Herring}: consists in diverting the attention of the audience from the main topic being discussed, by introducing another topic, which is irrelevant.
+        \item \textit{Whataboutism}: a technique that attempts to discredit an opponent’s position by charging them with hypocrisy without directly disproving their argument.
+    \end{itemize}
+  ''
+    \end{quote}
     \item \textbf{Call}: Not an argument, but encouragement to act or think in a particular way.
-        \begin{itemize}
-            \item Slogans: Brief, striking phrases, often emotional appeals.
-            \item Conversation Killer: Discouraging critical thought and discussion.
-            \item Appeal to Time: Arguing that the time has come for specific action.
-        \end{itemize}
-    \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
+       \begin{quote}
+    ``
+    \begin{itemize}
+        \item \textit{Slogans}: a brief and striking phrase, often acting like an emotional appeal, that may include labeling and stereotyping.
+        \item \textit{Conversation Killer}: words or phrases that discourage critical thought and meaningful discussion about a given topic.
+        \item \textit{Appeal to Time}: the argument is centred around the idea that time has come for a particular action.
+    \end{itemize}
+''
+    \end{quote}
 
-            \begin{itemize}
-            \item Loaded Language: Using words with strong emotional implications.
-            \item Obfuscation, Intentional Vagueness, Confusion: Deliberately unclear or vague language.
-            \item Exaggeration or Minimisation: Representing something excessively or diminishing its importance.
-            \item Repetition: Repeatedly using the same phrase to persuade.
-        \end{itemize}
+    \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
+   \begin{quote}
+ ``
+    \begin{itemize}
+        \item \textit{Loaded Language}: use of specific words and phrases with strong emotional implications (either positive or negative) to influence and convince the audience that an argument is valid.
+        \item \textit{Obfuscation, Intentional Vagueness, Confusion}: use of words that are deliberately not clear, vague, or ambiguous so that the audience may have its own interpretations.
+        \item \textit{Exaggeration or Minimisation}: consists of either representing something in an excessive manner or making something seem less important or smaller than it really is.
+        \item \textit{Repetition}: the speaker uses the same phrase repeatedly with the hope that the repetition will lead to persuade the audience.
+    \end{itemize}
+  ''
+    \end{quote}
+
         
 \end{itemize}
+
 
 \begin{figure}[htbp]
     \centering
@@ -271,7 +297,7 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
     \hfill
     \begin{subfigure}[b]{0.49\textwidth}
         \includegraphics[width=\textwidth]{sections/images/ex_dataset/original_downsampled.png}
-        \caption{Downsampled original label distribution.}
+        \caption{Downsampled PTD label distribution.}
         \label{fig:downsampled_orig_label_dist}
     \end{subfigure}
     
@@ -286,13 +312,13 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
 
 The main objective of this section is to address the research gap in propaganda technique classification by developing a method that the general public can easily understand and is not language dependent. Unlike traditional approaches that rely on specific linguistic feature engineering, the goal is to devise a language-agnostic methodology.
 
-The PTD dataset primarily evaluates propaganda on paragraphs from various articles. Since our initial focus was to use transfer learning to analyze propaganda on Persian Twitter, each paragraph was considered as an independent input, necessitating special handling of specific labels of "Repetition."  Paragraphs containing the label "Repetition" were included only if the repetition occurred within the paragraph itself, or if a nearby paragraph (up to 2 surrounding paragraphs) contained the repetition. In cases where adjacent paragraphs exhibited repetition, they were concatenated as a singular paragraph. Otherwise, the paragraph was ignored. 
+The PTD dataset primarily evaluates propaganda on paragraphs from various articles. Since our initial focus was to fine-tune a model trained on PTD to analyze propaganda on Persian Twitter, each paragraph was considered as an independent input, necessitating special handling of specific labels of ``Repetition''.  Paragraphs containing the label ``Repetition'' were included only if the repetition occurred within the paragraph itself, or if a nearby paragraph (up to 2 surrounding paragraphs) contained the repetition. In cases where adjacent paragraphs exhibited repetition, they were concatenated as a singular paragraph. Otherwise, the paragraph was ignored. 
 
 The PTD comes pre-labeled, but to enhance its value for training machine learning models, GPT3.5 were used to generate explanations for each label. This approach functions as a method of data augmentation, improving the representational diversity of the explanations and potentially increasing the performance of models trained on this data. Additionally, by this type of data augmentation, the model learns to explain its predictions. 
 
 
 \begin{itemize}
-    \item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The information is explained using two distinct prompts, one focusing on objectives and targets\footnote{The emphasis on objectives and targets stems from the methodology detailed in the \ref{sec:deadend} section, where the data not only identified propaganda techniques but also their respective objectives and targets} and the other focusing more on general explanations.
+    \item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The information is explained using two distinct prompts, one focusing on objectives and targets\footnote{The emphasis on objectives and targets stems from the idea of fine-tuning a model trained on this task on annotations from the methodology detailed in the \ref{sec:deadend} section, where the annotations identified not only propaganda techniques but also their respective objectives and targets.} and the other focusing more on general explanations.
 
     \begin{enumerate}
         \item \textit{Explanation-Centric Prompt}:
@@ -309,7 +335,7 @@ Instructions:
     Return the output JSON object as the result.
 \end{lstlisting}
 
-\item \textit{Objective-Centric Prompt}:
+\item \textit{Objective-Centric Explanation Prompt}:
 
 \begin{lstlisting}
 Instructions:
@@ -497,3 +523,5 @@ No propaganda techniques were identified in the text. The text primarily discuss
 \end{itemize}
 
 \subsection{Evaluation}
+
+\arnote{After the maintenance of DSRI ends, I'll need a few days to plug in the result, we have ~55-6\% F1 Score and SoTA is 58\%}

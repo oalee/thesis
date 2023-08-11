@@ -7,7 +7,7 @@
 % \usepackage{algorithm}
 % \usepackage{algpseudocode}
 \usepackage{caption}
-% \usepackage{hyperref}
+\usepackage{url}
 \usepackage{siunitx}
 \usepackage{subcaption}
 % \usepackage{todonotes}
@@ -27,7 +27,15 @@
     basicstyle=\ttfamily,
     breaklines=true,
 }
-
+% \newif\ifquoteopen
+% \catcode`\"=\active % lets you define `"` as a macro
+% \DeclareRobustCommand*{"}{%
+%    \ifquoteopen
+%      \quoteopenfalse ''%
+%    \else
+%      \quoteopentrue ``%
+%    \fi
+% }
 % \usetikzlibrary{shapes.geometric, arrows}
 \setmainlanguage{english}
 \setotherlanguage{persian}
