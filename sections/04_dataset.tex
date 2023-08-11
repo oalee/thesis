@@ -2,71 +2,13 @@
 \subsection{Dataset}
 
 
-% \subsection{Explaination Augmented Propaganda Techniques Corpus (ExAug-PTC)}
-
-% Dataset \cite{EMNLP19DaSanMartino}
-
-% \subsection{Propaganda Detection in Arabic shared task at WANLP}
-
-% Dataset \cite{propaganda-detection:WANLP2022-overview}
-
-
-% \subsection{Iranian Tweetersphere Dataset}
-
-The dataset for this study includes 465,579 users and over 1 billion tweets and retweets.  Several visualizations provide insights into the dataset, such as user account creation dates, tweet volumes from new users, and distributions of various user metrics.
-
-Figure \ref{fig:fav} and Figure \ref{fig:followers} show the distribution of favorites and followers for all users, respectively. Figure \ref{fig:friends} depicts the distribution of the number of friends (users followed bidirectional) for all users. Figure \ref{fig:total_likes} and Figure \ref{fig:total_retweets} present the average likes and retweets received per tweet for all users. Figure \ref{fig:tweets} shows the distribution of tweet count for all users.
-
-Figure \ref{fig:user-creation-dates} offers insight into the surge in user account creation dates, showing both yearly and monthly distributions after the movement began in September 2022.
-
-\begin{figure}[ht]
-    \centering
-        \includegraphics[width=.50\textwidth]{sections/images/distributions/all_users_log_favouritesCount.jpeg}
-        \caption{Logarithmic scale representation of the count of favorites (likes) each user has given.}
-    \label{fig:fav}
-\end{figure}
-
-\begin{figure}[ht]
-    \centering
-        \includegraphics[width=.45\textwidth]{sections/images/distributions/all_users_log_followersCount.jpeg}
-    \caption{Distribution of the count of followers each user has in logarithmic scale.}
-    \label{fig:followers}
-\end{figure}
-
  
-\begin{figure}[ht]
-    \centering
 
-        \includegraphics[width=.45\textwidth]{sections/images/distributions/all_users_log_friendsCount.jpeg}
+The dataset for this study includes \textbf{464,712} users and \textbf{1,006,786,621} tweets.  Several visualizations provide insights into the dataset, such as user account creation dates, tweet volumes from new users, and distributions of various user metrics.
 
-    \caption{Distribution of the count of friends each user has in logarithmic scale.}
-    \label{fig:friends}
-\end{figure}
 
-\begin{figure}[ht]
-    \centering
+Figure \ref{fig:user-creation-dates} displays user account creation patterns. Subfigure \ref{fig:user-year-creation} shows yearly account creations, and subfigure \ref{fig:user-month-creation} displays monthly creations post-2022. In Figure \ref{fig:users-tweet-count-mahsa}, subfigure \ref{fig:users-before-mahsa-tweet-count} represents tweet distributions before September 14, 2022, while subfigure \ref{fig:users-after-mahsa-tweet-count} captures the distributions after this date.
 
-        \includegraphics[width=.45\textwidth]{sections/images/distributions/all_users_log_total_likes.jpeg}
-
-    \caption{Distribution of total likes each user has received in logarithmic scale.}
-    \label{fig:total_likes}
-\end{figure}
-
-\begin{figure}[ht]
-    \centering
-    \includegraphics[width=.45\textwidth]{sections/images/distributions/all_users_log_total_retweets.jpeg}
-    \caption{Distribution of total retweets each user has received in logarithmic scale.}
-    \label{fig:total_retweets}
-\end{figure}
-
-\begin{figure}[ht]
-    \centering
-  
-        \includegraphics[width=.45\textwidth]{sections/images/distributions/all_users_log_tweet_count.jpeg}
-
-    \caption{Distribution of the count of tweets each user has posted in  logarithmic scale.}
-    \label{fig:tweets}
-\end{figure}
 
 \begin{figure}[h]
     \centering
@@ -83,504 +25,92 @@ Figure \ref{fig:user-creation-dates} offers insight into the surge in user accou
     \caption{User Account Creation Dates Distribution}
     \label{fig:user-creation-dates}
 \end{figure}
-
-\begin{figure}[h!]
-\centering
-\begin{subfigure}{0.45\textwidth}
-    \includegraphics[width=\textwidth]{sections/images/distributions/new_users_tweet_distribution.png}
-    \caption{Bar chart of users tweet count (log scale)}
-\end{subfigure}
-\label{fig:new-user-tweet}
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/users_before_mahsa_tweet_count.jpeg}
+        \caption{Tweets Distribution of Users Before Mahsa (before September 14, 2022)}
+        \label{fig:users-before-mahsa-tweet-count}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\textwidth]{sections/images/users_after_mahsa_tweet_count.jpeg}
+        \caption{Tweets Distribution of Users After Mahsa (after September 14, 2022)}
+        \label{fig:users-after-mahsa-tweet-count}
+    \end{subfigure}
+    \caption{Distribution of Users' Tweet Counts Before and After Mahsa}
+    \label{fig:users-tweet-count-mahsa}
 \end{figure}
 
-
+ 
 
 \subsubsection{Top Hashtags }
-Figure \ref{fig:top_25_hashtags} provides a graphical representation of the top 25 most frequently used hashtags in the time span from January 1, 2022, to May 1, 2023. A more detailed exploration is offered in Table \ref{table:top_20_hashtags}, where the top 20 hashtags from this period are listed alongside their respective counts and English translations.
+Figure \ref{fig:top_25_hashtags} provides a graphical representation of the top 25 most frequently used hashtags in the time span from January 1, 2022, to April 1, 2023. A more detailed exploration is offered in Table \ref{table:hashtag_translations_explanations}, where the top 25 hashtags from this period are listed alongside their respective counts and explanations.  
+
 
 
 \begin{table}[]
 \centering
-\begin{tabular}{|c|c|p{7cm}|}
+\begin{adjustbox}{width=0.90\textwidth}
+    
+\begin{tabular}{|c|m{1.8cm}|m{1.4cm}|m{7.5cm}|}
 \hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
+\textbf{Hashtag} & \textbf{Count} & \textbf{User Count} & \textbf{Translation/Explanation} \\
 \hline
-Mahsa-related hashtags & \textbf{91,576,322} & \multirow{5}{7cm}{Mahsa Amini} \\
-\textpersian{مهسا امینی} & 73,409,255 & \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
+ (Merged) & \textbf{91,576,322} & \textbf{419,027} & \multirow{6}{=}{Mahsa Jina Amini, a 22-year-old Iranian Kurdish woman who died after arrest by Iran's morality police. Known as the symbol of Women Life Freedom movement.} \\
+\textpersian{مهسا\_امینی} & 73,373,911 & 409,504 & \\
+MahsaAmini & 13,588,558 & 261,031 & \\
+Mahsa\_Amini & 3,750,046 & 170,698 & \\
+\textpersian{مهساامینی} & 951,482 & 127,641 & \\
+mahsaamini  & 869,469 & 59,183 & \\
 \hline
-OpIran-related hashtags & \textbf{20,876,947} & \multirow{3}{7cm}{OpIran: Anonymous support for Iran's protests. YourAnonNews and other Anonymous handles confirmed support for Iranian protesters on Twitter.} \\
-OpIran & 19,736,001 & \\
-Oplran & 1,140,946 & \\
+(Merged) & \textbf{21,560,913} & \textbf{237,002} & \multirow{4}{=}{Symbol of Anonymous support for Iran's protests. The second and third hashtag use "l" instead of I, a tactic to dilute the movement's online presence. } \\
+OpIran & 19,735,970 & 226,159 & \\
+oplran & 1,140,939 & 76,767 & \\
+Oplran & 681,066 & 74,338 & \\
 \hline
-Nationwide movements & \textbf{15,632,963} & \multirow{3}{7cm}{Nationwide movements in Iran.} \\
-\textpersian{اعتصابات سراسری} & 14,456,105 & \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & \\
+ (Merged) & \textbf{15,632,963} & \textbf{221,025} & \multirow{3}{=}{Nationwide Strikes/Protests} \\
+\textpersian{اعتصابات سراسری} & 14,441,752 & 210,923 & \\
+\textpersian{اعتراضات سراسری} & 1,089,092 & 76,350 & \\
 \hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi: Iranian hip hop artist known for protest songs. Worked as a metalworking laborer. Sentenced to prison for participating in 2022 Iran protests and arrested during Mahsa Amini protests.\footnote{\href{https://en.wikipedia.org/wiki/Toomaj_Salehi}{Wikipedia: Toomaj Salehi}} \\
+\textpersian{توماج صالحی} & 1,390,678 & 72,414 & Tomaj Salehi: Iranian hip hop artist known for protest songs. He was sentenced to prison for participating in the 2022 Iran protests and arrested during Mahsa Amini protests.  \\
 \hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi: Iranian human rights activist and blogger. Imprisoned multiple times for his activities and became a prominent face during the Mahsa Amini protests.\footnote{\href{https://en.wikipedia.org/wiki/Hossein_Ronaghi}{Wikipedia: Hossein Ronaghi}} \\
+IRGCterrorists & 6,624,805 & 103,668 & IRGC Terrorists, referring to the Islamic Revolutionary Guard Corps. \\
 \hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami: 16-year-old girl who disappeared during the 2022 protests after Mahsa Amini's death and was later found dead under suspicious circumstances.\footnote{\href{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}{Wikipedia: Nika Shakarami}} \\
+\textpersian{نیکا شاکرمی} & 3,278,086 & 147,280 & Nika Shakarami: 16-year-old girl who disappeared during the 2022 protests after Mahsa Amini's death and was later found dead.  \\
 \hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
+\textpersian{حسین رونقی} & 830,647 & 72,785 & Hossein Ronaghi: Iranian human rights activist and blogger. He was imprisoned multiple times for his activities before and became a prominent face during the Mahsa Amini protests after his re-arrest in 2022.  \\
 \hline
-IranRevolution & 1,779,720 & Iran Revolution \\
+\textpersian{اشنویه} & 1,649,292 & 70,641 & Oshnavieh: City in West Azerbaijan, Iran \\
 \hline
-\textpersian{اشنویه} & 1,649,857 & Oshnavieh: City in West Azerbaijan, Iran \\
+IranRevolution & 1,779,567 & 64,980 & Iran Revolution \\
 \hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
+\textpersian{زن زندگی آزادی} & 1,579,093 & 158,129 & Women Life Freedom \\
 \hline
-StopHazaraGenocide & 1,225,973 & Campaign to draw attention to the persecution of the Hazara community. \\
+StopHazaraGenocide & 1,225,247 & 19,730 & Campaign to draw attention to the persecution of the Hazara community, a minority in Afghanistan. \\
 \hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
+\textpersian{لبیک یا خامنه ای} & 944,117 & 17,556 & At Your Service, Khamenei, showing support or allegiance to Khamenei. \\
 \hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King: Reference to the Pahlavi dynasty \\
+\textpersian{جاویدشاه} & 874,987 & 15,429 & Everlasting King: Referring to the Pahlavi dynasty and monarchist sentiments \\
 \hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
+\textpersian{کیرم تو بیت رهبری} & 813,624 & 49,679 & Insult to Leadership (Khamenei) \\
+\hline
+\textpersian{محسن\_شکاری} & 668,122 & 83,301 & Mohsen Shekari was executed by the Islamic Republic after being found guilty of Moharebeh, meaning "waging in war against God." Shekari's execution holds significance as it's believed to be the first state-sanctioned execution directly linked to the 2022 Mahsa Amini demonstrations. \\
+\hline
+Iran & 574,537 & 45,100 & Refers to the country of Iran. \\
+\hline
+\textpersian{من\_وکالت\_میدهم} & 553,858 & 36,508 & Translates to I Give Attorneyship. Refers to a petition on change.org declaring Reza Pahlavi as “my representative” \\
 \hline
 \end{tabular}
-\caption{The top 15 prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations. Similar hashtags are merged together.}
+\end{adjustbox}
+
+
+\caption{The top 25 most frequently used hashtags between January 1, 2022, and April 1, 2023, with translations and explanations. Similar hashtags are grouped together.}
 \label{table:hashtag_translations_explanations}
 \end{table}
 
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|p{6cm}|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-Mahsa-related hashtags & \textbf{91,576,322} & \multirow{5}{6cm}{Mahsa Amini} \\
-\textpersian{مهسا امینی} & 73,409,255 & \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
-\hline
-OpIran-related hashtags & \textbf{20,876,947} & \multirow{3}{6cm}{OpIran: Anonymous support for Iran's protests. YourAnonNews and other Anonymous handles confirmed support for Iranian protesters on Twitter.} \\
-OpIran & 19,736,001 & \\
-Oplran & 1,140,946 & \\
-\hline
-Nationwide movements & \textbf{15,632,963} & \multirow{3}{6cm}{Nationwide movements in Iran.} \\
-\textpersian{اعتصابات سراسری} & 14,456,105 & \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & \multirow{1}{6cm}{Tomaj Salehi: Iranian hip hop artist known for protest songs. Worked as a metalworking laborer. Sentenced to prison for participating in 2022 Iran protests and arrested during Mahsa Amini protests\footnote{\url{https://en.wikipedia.org/wiki/Toomaj_Salehi}}.} \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & \multirow{1}{6cm}{Hossein Ronaghi: Iranian human rights activist and blogger. Imprisoned multiple times for his activities and became a prominent face during the Mahsa Amini protests\footnote{\url{https://en.wikipedia.org/wiki/Hossein_Ronaghi}}.} \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & \multirow{1}{6cm}{Nika Shakarami: 16-year-old girl who disappeared during the 2022 protests after Mahsa Amini's death and was later found dead under suspicious circumstances\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}}.} \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Oshnavieh: City in West Azerbaijan, Iran \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-StopHazaraGenocide & 1,225,973 & Campaign to draw attention to the persecution of the Hazara community. \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King: Reference to the Pahlavi dynasty \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{The top 15 prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations. Similar hashtags are merged together.}
-\label{table:hashtag_translations_explanations}
-\end{table}
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|p{6cm}|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-Merged & \textbf{91,576,322} & \\
-\textpersian{مهسا امینی} & 73,409,255 & Mahsa Amini \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
-\hline
-OpIran-related hashtags & \textbf{20,876,947} & OpIran: Anonymous support for Iran's protests. YourAnonNews and other Anonymous handles confirmed support for Iranian protesters on Twitter. \\
-OpIran & 19,736,001 & \\
-Oplran & 1,140,946 & \\
-\hline
-Nationwide movements & \textbf{15,632,963} & \\
-\textpersian{اعتصابات سراسری} & 14,456,105 & Nationwide Strikes \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & Nationwide Protests \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi: Iranian hip hop artist known for protest songs. Worked as a metalworking laborer. Sentenced to prison for participating in 2022 Iran protests and arrested during Mahsa Amini protests\footnote{\url{https://en.wikipedia.org/wiki/Toomaj_Salehi}}. \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi: Iranian human rights activist and blogger. Imprisoned multiple times for his activities and became a prominent face during the Mahsa Amini protests\footnote{\url{https://en.wikipedia.org/wiki/Hossein_Ronaghi}}. \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami: 16-year-old girl who disappeared during the 2022 protests after Mahsa Amini's death and was later found dead under suspicious circumstances\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}}. \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Oshnavieh: City in West Azerbaijan, Iran \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-StopHazaraGenocide & 1,225,973 & Campaign to draw attention to the persecution of the Hazara community. \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King: Reference to the Pahlavi dynasty \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{The top 15 prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations. Similar hashtags are merged together.}
-\label{table:hashtag_translations_explanations}
-\end{table}
-
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-\multirow{5}{*}{\textbf{91,576,322}} & \textpersian{مهسا امینی} & Mahsa Amini \\
-& 73,409,255 & \\
-& MahsaAmini & \\
-& 13,588,991 & \\
-& Mahsa\_Amini & \\
-& 3,750,085 & \\
-& \textpersian{مهساامینی} & \\
-& 951,496 & \\
-& mahsaamini & 869,485 \\
-\hline
-\multirow{2}{*}{\textbf{20,876,947}} & OpIran & Op Iran: Anonymous support for protests\footnote{YourAnonNews on Twitter confirmed support for Iranian protesters.} \\
-& 19,736,001 & \\
-& Oplran & 1,140,946 \\
-\hline
-\multirow{2}{*}{\textbf{15,632,963}} & \textpersian{اعتصابات سراسری} & Nationwide movements \\
-& 14,456,105 & \\
-& \textpersian{اعتراضات سراسری} & 1,176,858 \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi: Artist  protester  \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi: Activist   \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami: 2022 protests victim\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}} \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Oshnavieh: City in West Azerbaijan, Iran \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-StopHazaraGenocide & 1,225,973 & Campaign against Hazara persecution \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King: Pahlavi dynasty \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{The top 15 prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations. Similar hashtags are merged together.}
-\label{table:hashtag_translations_explanations}
-\end{table}
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-\multirow{5}{*}{\textbf{Merged Count}} & \multirow{5}{*}{\textbf{91,576,322}} & \multirow{5}{*}{Mahsa Amini} \\
-\textpersian{مهسا امینی} & 73,409,255 & \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
-\hline
-\multirow{2}{*}{\textbf{Merged Count}} & \multirow{2}{*}{\textbf{20,876,947}} & \multirow{2}{*}{Op Iran, referring to Anonymous support for Iran's protest.\footnote{On Twitter, YourAnonNews and other Anonymous handles have expressed support for Iranian protesters.}} \\
-OpIran & 19,736,001 & \\
-Oplran & 1,140,946 & \\
-\hline
-\multirow{2}{*}{\textbf{Merged Count}} & \multirow{2}{*}{\textbf{15,632,963}} & \multirow{2}{*}{Nationwide movements in Iran} \\
-\textpersian{اعتصابات سراسری} & 14,456,105 & \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi, an Iranian hip hop artist known for his protest songs.\footnote{\url{https://en.wikipedia.org/wiki/Toomaj_Salehi}} \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi, an Iranian human rights activist and blogger.\footnote{\url{https://en.wikipedia.org/wiki/Hossein_Ronaghi}} \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami, a 16-year-old Iranian girl who disappeared during the 2022 Iranian protests.\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}} \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{List of prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations and usage frequency.}
-\label{table:hashtag_translations_explanations}
-\end{table}
-
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|p{7cm}|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-\multirow{5}{*}Merged Count & \multirow{5}{*}{91,576,322} & \multirow{5}{*}{Mahsa Amini} \\
-\textpersian{مهسا\_امینی} & 73,409,255 & \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
-\hline
-\multirow{2}{*}{\textbf{Merged Count}} & \multirow{2}{*}{\textbf{20,876,947}} & \multirow{2}{*}{Op Iran, referring to Anonymous support for Iran's protest.\footnote{On Twitter, YourAnonNews and other Anonymous handles have expressed support for Iranian protesters.}} \\
-OpIran & 19,736,001 & \\
-oplran & 1,140,946 & \\
-\hline
-\multirow{2}{*}{\textbf{Merged Count}} & \multirow{2}{*}{\textbf{15,632,963}} & \multirow{2}{*}{Nationwide Protests/Strikes} \\
-\textpersian{اعتصابات سراسری} & 14,456,105 & \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi, an Iranian hip hop artist known for his protest songs. He was arrested during the Mahsa Amini protests.\footnote{\url{https://en.wikipedia.org/wiki/Toomaj_Salehi}} \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi, an Iranian human rights activist, blogger, and prominent figure during the Mahsa Amini protests.\footnote{\url{https://en.wikipedia.org/wiki/Hossein_Ronaghi}} \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami, a 16-year-old who disappeared during the 2022 Iranian protests and later found dead.\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}} \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{List of prevalent hashtags between January 1, 2022, and April 17, 2023, with translations/explanations and usage frequency.}
-\label{table:hashtag_translations_explanations}
-\end{table}
-
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|p{6cm}|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{Translation/Explanation} \\
-\hline
-\textbf{Merged Count} & \textbf{91,576,322} & \multirow{5}{*}{Mahsa Amini} \\
-\textpersian{مهسا\_امینی} & 73,409,255 \\
-MahsaAmini & 13,588,991 & \\
-Mahsa\_Amini & 3,750,085 & \\
-\textpersian{مهساامینی} & 951,496 & \\
-mahsaamini & 869,485 & \\
-\hline
-OpIran & 19,736,001 & \multirow{2}{*}{Op Iran} \\
-Oplran & 1,140,946 & \\
-\hline
-\textbf{Merged Count} & \textbf{20,876,947} & \\
-\hline
-\textpersian{اعتصابات سراسری} & 14,456,105 & \multirow{2}{*}{Nationwide Protests/Strikes} \\
-\textpersian{اعتراضات سراسری} & 1,176,858 & \\
-\hline
-\textbf{Merged Count} & \textbf{15,632,963} & \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi, an Iranian hip hop artist known for his protest songs.\footnote{\url{https://en.wikipedia.org/wiki/Toomaj_Salehi}} \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi, an Iranian human rights activist and blogger.\footnote{\url{https://en.wikipedia.org/wiki/Hossein_Ronaghi}} \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarami, a 16-year-old Iranian girl who disappeared during the 2022 Iranian protests.\footnote{\url{https://en.wikipedia.org/wiki/Killing_of_Nika_Shakarami}} \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists, referring to the Islamic Revolutionary Guard Corps. \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution, likely referring to movements or uprisings in Iran. \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh, a location or event in Iran. \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom, possibly a slogan or movement advocating for women's rights. \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide, advocating against the persecution of the Hazara people. \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei, showing support or allegiance to Ayatollah Khamenei. \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King, possibly referring to the Pahlavi dynasty or monarchist sentiments. \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 & Leadership (Khamenei), a commentary or stance on Ayatollah Khamenei. \\
-\hline
-\end{tabular}
-\caption{List of prevalent hashtags between January 1, 2022, and April 17, 2023, with explanations and usage frequency.}
-\label{table:hashtag_explanations}
-\end{table}
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{English Translation} \\
-\hline
-\multirow{5}{*}{\textpersian{مهسا امینی}} & 73,409,255 & \multirow{5}{*}{Mahsa Amini (Merged)} \\
-& 13,588,991 & \\
-& 3,750,085 & \\
-& 951,496 & \\
-& 869,485 & \\
-\hline
-\multirow{2}{*}{OpIran} & 19,736,001 & \multirow{2}{*}{Op Iran (Merged)} \\
-& 1,140,946 & \\
-\hline
-\multirow{2}{*}{\textpersian{اعتصابات سراسری}} & 14,456,105 & \multirow{2}{*}{Nationwide (Merged)} \\
-& 1,176,858 & \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarmi \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King\\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 &  Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{Consolidated list of the most prevalent hashtags between January 1, 2022, and April 17, 2023, along with their English translations and usage frequency.}
-\label{table:consolidated_hashtags}
-\end{table}
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-\textbf{Hashtag Group} & \textbf{Total Count} & \textbf{English Translation} \\
-\hline
-\textpersian{مهسا امینی}, MahsaAmini, Mahsa\_Amini, \textpersian{مهساامینی}, mahsaamini & 91,570,322 & Mahsa Amini \\
-\hline
-OpIran, Oplran & 20,876,947 & Op Iran \\
-\hline
-\textpersian{اعتصابات سراسری}, \textpersian{اعتراضات سراسری} & 15,632,963 & Nationwide Strikes/Protests \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarmi \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King\\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 &  Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{The merged hashtags between January 1, 2022, and April 17, 2023, along with their English translations and total usage frequency.}
-\label{table:merged_hashtags}
-\end{table}
-
-\begin{table}[]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-\textbf{Hashtag} & \textbf{Count} & \textbf{English Translation} \\
-\hline
-\textpersian{مهسا امینی} & 73,409,255 & Mahsa Amini \\
-\hline
-OpIran & 19,736,001 & Op Iran \\
-\hline
-\textpersian{اعتصابات سراسری} & 14,456,105 & Nationwide Strikes \\
-\hline
-MahsaAmini & 13,588,991 & Mahsa Amini \\
-\hline
-IRGCterrorists & 6,625,876 & IRGC Terrorists \\
-\hline
-Mahsa\_Amini & 3,750,085 & Mahsa Amini \\
-\hline
-\textpersian{نیکا شاکرمی} & 3,279,432 & Nika Shakarmi \\
-\hline
-IranRevolution & 1,779,720 & Iran Revolution \\
-\hline
-\textpersian{اشنویه} & 1,649,857 & Ashnaveh \\
-\hline
-\textpersian{زن زندگی آزادی} & 1,579,203 & Woman Life Freedom \\
-\hline
-\textpersian{توماج صالحی} & 1,392,313 & Tomaj Salehi \\
-\hline
-StopHazaraGenocide & 1,225,973 & Stop Hazara Genocide \\
-\hline
-\textpersian{اعتراضات سراسری} & 1,176,858 & Nationwide Protests \\
-\hline
-Oplran & 1,140,946 & Op Iran \\
-\hline
-\textpersian{لبیک یا خامنه ای} & 964,347 & At Your Service, Khamenei \\
-\hline
-\textpersian{جاویدشاه} & 958,202 & Everlasting King\\
-\hline
-\textpersian{مهساامینی} & 951,496 & Mahsa Amini \\
-\hline
-mahsaamini & 869,485 & Mahsa Amini \\
-\hline
-\textpersian{حسین رونقی} & 847,212 & Hossein Ronaghi \\
-\hline
-\textpersian{کیرم تو بیت رهبری} & 813,663 &  Leadership (Khamenei) \\
-\hline
-\end{tabular}
-\caption{The 20 most prevalent hashtags between January 1, 2022, and April 17, 2023, along with their English translations and usage frequency.}
-\label{table:top_20_hashtags}
-\end{table}
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.6\textwidth]{sections/images/top_hashtags_1-25.png}
-    \caption{Frequency distribution of the top 25 hashtags used by users from January 1, 2022, to May 1, 2023.}
-    \label{fig:top_25_hashtags}
+    \includegraphics[width=1\textwidth]{sections/images/gtop_hashtags.png}
+\caption{Frequency distribution of usage count and user count for the top 25 most frequently used hashtags used from September 14, 2022, to April 1, 2023.}    \label{fig:top_25_hashtags}
 \end{figure}

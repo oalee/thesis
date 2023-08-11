@@ -1,8 +1,9 @@
 
-\subsection{Deadends}
+\section{Deadends}
+\label{sec:deadend}
 
 \subsection{Labeling Twitter Data}
-
+A novel annotation methodology was pursued to delve deeper into the nuances of propaganda in Twitter data. Unlike traditional labeling methods which often focus on merely identifying propaganda techniques, this methodology also aimed to discern the positive targets, negative targets, and the overarching objectives of the propaganda. 
 A custom web application was developed for labeling the Twitter dataset, which communicated with OpenAI's ChatGPT API for semantic analysis and labeling assistance. The labeling process utilized the following algorithm:
 
 \begin{enumerate}
@@ -26,6 +27,6 @@ A custom web application was developed for labeling the Twitter dataset, which c
     \item \textbf{Storing the Validated Data}: Once the human labeler is satisfied with the labeling and the ChatGPT model has undergone re-evaluation, the validated data is stored in JSON format for further analysis.
 \end{enumerate}
 
-The outlined methodology was ultimately not pursued further due to a critical flaw in its design. During a two-week period, more than 350 tweets were labeled using this approach. However, this process necessitates a consensus among multiple data labelers. The lack of a collective decision-making mechanism posed significant challenges, causing the abandonment of this approach.
+The outlined methodology was ultimately not pursued further due to a critical flaw in its design. During a three-week period, more than 350 tweets were labeled using this approach. However, this process necessitates a consensus among multiple data labelers. The lack of resources posed significant challenges, causing the abandonment of this approach.
 
-In a similar endeavor, an entity-based sentiment analysis task was conducted. This involved determining the sentiment of a tweet towards a specific person or entity, and accordingly assigning explanation and various labels. Although the new method exhibited potential, it ran into the same hurdle. The methodology required the human validation of labels, which necessitates agreement among multiple labelers. The absence of annotators for collective validation once again led to the discontinuation of this approach.
+ 

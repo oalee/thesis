@@ -1,4 +1,4 @@
-\section{Explainable Propaganda Technique Classification}
+\section{Classification and Explanation Propaganda Technique }
 
 
 \subsection{Background Information and Related Work}
@@ -6,7 +6,7 @@
 
 
 
-\subsection{Natural Language Processing in Artificial Intelligence}
+\subsubsection{Natural Language Processing}
 
 Natural Language Processing (NLP) is a critical component of artificial intelligence that interacts with computers and human language. It seeks to allow machines to interpret, generate, and respond to human language in a manner that is meaningful. \cite{Jurafsky2020}
 
@@ -188,17 +188,14 @@ The interpretability arises from the ability to break down the prediction into t
 
 
 \paragraph{Interpretable Propaganda Detection Using Semantic and Syntactic Features}
-\cite{yu2021interpretable}
-The second paper focuses on a method for detecting and explaining propaganda techniques at the sentence level, with interpretability being central to its approach. Based on the hypothesis that readers often engage with less than 50\% of online articles, the research considers this aspect in the engineering of features, aiming to reflect the actual reading behavior of users.
-
-The method employs three main categories of features:
+Yu et al. \cite{yu2021interpretable} proposed a method to detect propaganda techniques in sentences by leveraging a combination of semantical, syntactical, and structural features. The method combines:
 \begin{itemize}
-\item \textbf{Relative Position of the Sentence ($f_{\text{rp}}$):} This captures the location of the sentence within the article, reflecting the importance of the sentence's position.
-\item \textbf{Topic Similarity and Stance with respect to the Title ($f_{\text{sim}}$ and $f_{\text{stn}}$):} These features analyze the alignment and correlation of the sentence with the title's subject matter and attitude.
-\item \textbf{Syntactic and Semantic Information ($f_{\text{dp}}$, $f_{\text{sent}}$, and $f_{\text{doc}}$):} This includes structural attributes like sentence complexity, along with sentiment analysis and document-level features to capture broader textual characteristics.
+    \item The relative position of the sentence within an article (\(f_{\text{rp}}\)).
+    \item Topic similarity and stance with respect to the article's title (\(f_{\text{sim}}\) and \(f_{\text{stn}}\)).
+    \item Syntactic structures from parsed sentences and sentiment indicators, as well as document-level propaganda predictions (\(f_{\text{dp}}\), \(f_{\text{sent}}\), and \(f_{\text{doc}}\)).
 \end{itemize}
 
-The method's interpretability arises from these transparent, quantifiable features that align closely with human language understanding. By employing such features, the model can associate specific propaganda techniques like Name Calling, Doubt, and Loaded Language with particular aspects of a text, making its decisions explainable.
+Central to the interpretability of their approach is a covariance matrix that maps the correlation between these features and 18 recognized propaganda techniques. This method offers a clear view of the relationships, allowing a quick determination of features strongly correlated with specific propaganda techniques. It explains why a particular sentence or article is flagged as propagandistic. When a sentence displays high values for features closely associated with a specific propaganda technique, it gives a reason for its classification. For instance, if the "Sentiment" feature (\(f_{\text{stn}}\)) has high covariance with the "Loaded Language" technique, it indicates that sentences with strong sentiment are likely to be using the "Loaded Language" technique, and this feature can interpret the model's decision of detecting this technique.
 
 \paragraph{Annotation Enhancement with GPT-Generated Explanations}
 Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatGPT explanations during the annotation process. Their experiments showed a notable increase in inter-annotator agreement metrics, with a 17.20\% in absolute agreement. They also observed a 3.45\% improvement in detecting disclosed sponsored posts. Despite these positive outcomes, potential biases introduced by explanations were recognized as limitations.
@@ -267,13 +264,13 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
     \centering
     
     \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/ex_dataset/original_labels_distribution.png}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/original.png}
         \caption{Original label distribution of PTD dataset.}
         \label{fig:orig_label_dist}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/ex_dataset/downsampled_labels_orig_distribution.png}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/original_downsampled.png}
         \caption{Downsampled original label distribution.}
         \label{fig:downsampled_orig_label_dist}
     \end{subfigure}
@@ -295,9 +292,11 @@ The PTD comes pre-labeled, but to enhance its value for training machine learnin
 
 
 \begin{itemize}
-    \item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The GPT3.5 model was primed with a carefully crafted prompt that outlined the task and clarified the nature of the PTD data. It was directed to generate explanations that justified why each label applied to the corresponding text. The specific instructions sent to GPT3.5 were as follows:
+    \item \textbf{Contextualizing GPT3.5 with Chain of Thought Prompt}: The information is explained using two distinct prompts, one focusing on objectives and targets\footnote{The emphasis on objectives and targets stems from the methodology detailed in the \ref{sec:deadend} section, where the data not only identified propaganda techniques but also their respective objectives and targets} and the other focusing more on general explanations.
 
-\begin{lstlisting}
+    \begin{enumerate}
+        \item \textit{Explanation-Centric Prompt}:
+        \begin{lstlisting}
 Instructions:
     Read the provided JSON example containing the following fields: "id", "text", and "labels".
     Check if there are any propaganda labels present in the "labels" field.
@@ -310,6 +309,36 @@ Instructions:
     Return the output JSON object as the result.
 \end{lstlisting}
 
+\item \textit{Objective-Centric Prompt}:
+
+\begin{lstlisting}
+Instructions:
+
+Read the provided JSON example containing the following fields: "id", "text", and "labels".
+Check if there are any propaganda labels present in the "labels" field.
+If there are propaganda labels:
+a. Generate an explanation for each propaganda technique present in the text.
+b. Formulate a comprehensive explanation or provide exemplification of how each propaganda technique is employed in the text, including the identified targets and objectives of the propaganda.
+c. Include the explanation, targets, and objectives for each propaganda label in the output JSON.
+If there are no propaganda labels:
+a. Analyze the content of the text to explain why no specific propaganda labels were identified.
+
+Format the output as a JSON object with the following fields:
+a. "id": The identifier for the example.
+b. "labels": A list of identified labels of propaganda, if any.
+c. "explanation": A single explanation section describing or exemplifying how each propaganda technique is employed in the text, including the identified targets and objectives of the propaganda, and the explanations. If there are no labels, provide an explanation and the rationale for the absence of propaganda techniques.
+Return the output JSON object as the result.
+Remember to return the output as JSON and provide one single explanation section for all propaganda labels, targets, objectives, and the rationale for the absence of specific propaganda labels as a string.
+
+Text: '''{text}'''
+
+Your JSON Reply:
+
+\end{lstlisting}
+    \end{enumerate}
+
+
+
     \item \textbf{Multiple Explanations}: To ensure diversity and richness in the generated explanations, multiple explanations for the same paragraph were obtained using GPT3.5. Paragraphs from the PTD dataset were randomly selected for explanation generation. 
 
 
@@ -320,7 +349,7 @@ By augmenting the PTD, we gain an additional layer of information for each label
 
 \subsubsection{Curation of Training Data}
 
-For training, two types of prompts were used to optimize the model. The prompts are:
+For training, three types of prompts were used to optimize the model. The prompts are:
 
 \begin{lstlisting}
 instruction_only_labels = """
@@ -338,15 +367,26 @@ Task:
     If not, create a comprehensive and in-depth explanation of why the text is not propaganda.
     Return a JSON object with "labels" and "explanation".
 """
+
+instruction_objective = """
+Role: Propaganda Analysis
+
+Task:
+
+    Analyze text for propaganda techniques.
+    If found, create an explanation including objectives and targets.
+    If not, explain why the text is not propaganda.
+    Return a JSON object with "labels" and "explanation".
+"""
 \end{lstlisting}
 
 In the JSON structure, the 'labels' key had priority, reflecting its primary role in the classification task. 
 
-\paragraph{Iterative Downsampling of Datasets}
-Given the inherent imbalances in the dataset distribution, the iterative downsampling approach was adopted. This method ensures that instances are chosen such that no specific label surpasses a pre-defined target count. 
+\paragraph{Downsampling of Datasets}
+Addressing class imbalances in multi-lingual, multi-label datasets is especially challenging \cite{he2009learning}. Striking a perfect balance in such contexts is intricate. Given these complexities, a straightforward multi-class random downsampling approach was employed. Entries from each class were randomly selected to match the count of the least populous class. While this method brings each class closer to the size of the smallest one, it does not ensure an absolute balance across all classes. 
 
 \subsubsection{Experimental Setting}
-The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. Parameters were set to maintain a context length of 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
+The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. The context length of 1024 tokens was chosen for training efficiency as each individual input and output paragraph in the training set is less than 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
 
 
 \subsection{Results}
@@ -364,13 +404,13 @@ The explanation augmented label distributions provide a visualization of the num
     \centering
     
     \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/ex_dataset/labels_ex_distribution.png}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/original_explain.png}
         \caption{Explanation augmented label distribution of PTD dataset.}
         \label{fig:ex_label_dist}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.49\textwidth}
-        \includegraphics[width=\textwidth]{sections/images/ex_dataset/downsampled_labels_distribution.png}
+        \includegraphics[width=\textwidth]{sections/images/ex_dataset/explain_down.png}
         \caption{Downsampled explanation augmented label distribution.}
         \label{fig:downsampled_ex_label_dist}
     \end{subfigure}

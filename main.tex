@@ -1,18 +1,19 @@
-\documentclass{article}
+\documentclass[10pt]{reportMaster}
+\usepackage[a4paper]{geometry}
+
 \usepackage{polyglossia}
-\usepackage{fontspec}
-\usepackage{graphicx}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
+% \usepackage{fontspec}
+% \usepackage{graphicx}
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
 \usepackage{caption}
-\usepackage{hyperref}
-\usepackage{geometry}
+% \usepackage{hyperref}
 \usepackage{siunitx}
 \usepackage{subcaption}
-\usepackage{todonotes}
-\usepackage{tikz}
+% \usepackage{todonotes}
+% \usepackage{tikz}
 \usepackage{booktabs}
-\usepackage[utf8]{inputenc}
+% \usepackage[utf8]{inputenc}
 \usepackage{adjustbox}
 
 \usepackage{listings}
@@ -27,65 +28,33 @@
     breaklines=true,
 }
 
-\usepackage{titlesec}
-% \newfontfamily\englishfont{Times New Roman}
-% \setmainfont{Times New Roman}
-
-\usetikzlibrary{shapes.geometric, arrows}
+% \usetikzlibrary{shapes.geometric, arrows}
 \setmainlanguage{english}
 \setotherlanguage{persian}
 \setotherlanguage{hebrew}
 \newfontfamily\persianfont[Script=Arabic]{Amiri} % Amiri is a font that supports Persian and is available on Overleaf
 \newfontfamily\hebrewfont[Script=Hebrew]{Ezra SIL} % Substitute "Ezra SIL" with the font you want to use
 
-\geometry{margin=3cm}
-\graphicspath{{./images}}
-
-
 \newcommand\ainote[1]{\textcolor{green}{[AI: #1]}}
 \newcommand\arnote[1]{\textcolor{blue}{AR: #1}}
 
-
-\title{
-    \textbf{MSc Thesis} \\
-    \vspace{10mm}
-    Decoding Computational Propaganda: A Network-Centric and LLM Exploration for Explainable Propaganda Identification
-}
-\vspace{20mm}
-\author{
-    Ali Rahimi \\
-    \vspace{10mm}
-    MSc in Artificial Intelligence \\
-    \vspace{10mm}
-    Supervisor: Prof. Adriana Iaminichi \\
-    \vspace{20mm}
-    \includegraphics[width=50mm,scale=0.5]{umlogo.png} \\
-    \vspace{15mm}
-    Department of Advanced Computing Sciences \\
-    \vspace{5mm}
-    Maastricht University \\
-    Netherlands
-}
-\vspace{30mm}
-\date{August 2023}
-
-
+\title{ Decoding Computational Propaganda: A Network-Centric and LLM Exploration for Explaining Propaganda}
+\author{Ali Rahimi}
+\nameMastersProgramme{Artificial Intelligence}
+\committee{Prof. A. Iaminichi\\ Dr. J. Spanakis }
+\date{August 22, 2023}
+ 
 \begin{document}
 
-
-
-
 \maketitle
+
 \thispagestyle{empty}
 \newpage
 \thispagestyle{empty}
-
-
 \newpage
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-
 \textit{
 This work is dedicated to the memory of Mahsa Amini, Nika Shahkarami, and Sarina Esmaeilzadeh. Mahsa, a young woman of just 22, faced an untimely death after being detained by the "Morality Police" for improper Hijab. Her tragic passing ignited the Women.Life.Freedom movement. Nika and Sarina, only 16, fearlessly took to the streets to join in the cries of Women.Life.Freedom, but their lives were tragically cut short. Their voices, now silent, still echo in our minds, serving as a stark reminder of the human struggle for basic rights.  May their courage inspire us to seek equality, truth, and justice relentlessly.
 }
@@ -99,44 +68,15 @@ This work is dedicated to the memory of Mahsa Amini, Nika Shahkarami, and Sarina
 
 I would like to express my profound gratitude to Prof. Adriana Iaminichi for her invaluable guidance, unwavering support, and invaluable insights throughout this research. Her expertise and mentorship have been instrumental in shaping this thesis.  I'd also like to thank the DSRI (Data Science Research Infrastructure) team for equipping me with the necessary resources that made this research possible. Lastly, a special thanks to my dear friends for their continuous encouragement and support.
 
-
-
-
-\newpage
-
-
 \tableofcontents
-\clearpage
-
-
+ 
 \input{sections/01_intro}
 
 \input{sections/02_ptc}
 
 \input{sections/03_twitter}
 
-
-
-% \input{sections/02_preliminaries} \label{sec:preliminaries}
-
-% \input{sections/03_methodology}
-
-% \input{sections/04_dataset}
-% % \section{Dataset}
-
-
-
-% \input{sections/06_analysis}
-
-
-
-% \input{sections/05_deadend}
-
 \section{Discussions and Conclusions}
-
-
- 
-
 
 
 \bibliographystyle{plain}
@@ -144,3 +84,10 @@ I would like to express my profound gratitude to Prof. Adriana Iaminichi for her
 \bibliography{ref.bib}
 
 \end{document}
+
+
+
+
+
+\newpage
+
