@@ -1,10 +1,10 @@
 
 
-\subsection{Background Information and Related Work}
+\section{Background Information and Related Work}
 
 % \subsection{Computational Propaganda, and Social Network Analysis}
  
-\subsubsection{Grassroots Movements and Social Media Activism}
+\subsection{Grassroots Movements and Social Media Activism}
 
 Grassroots social movements are forms of collective action that emerge organically within communities, driven by shared concerns or common goals. These movements leverage the power of collective voice to advocate for change, often operating outside traditional political systems or institutional frameworks \cite{diani1992concept}.
 The advent of social media has revolutionized the way grassroots movements organize and operate. Through social media platforms, activists can efficiently communicate, mobilize, and coordinate efforts on a global scale \cite{bennett2012logic}. These digital tools allow movements to transcend geographical boundaries and reach a wider audience than traditional media channels, providing new opportunities for engagement and advocacy.
@@ -31,7 +31,7 @@ The crucial role of social media in these movements highlights the emergence of 
 
 % From a sociological perspective, this movement signifies a convergence of cultural, political, and technological dynamics \cite{daneshpour2022women, kermani2023mahsaamini}. These movements have broadened the scope of digital feminism in Iran, challenging systemic anti-women viewpoints and misogynistic culture, and forming part of a global movement against sexual violence. The interaction between political parties, traditional media limitations, and diaspora involvement, combined with the persistent efforts of women and feminist activists, makes Twitter a vital and contested space in Iran's political field \cite{khazraee2019, sohrabi2021}.
 
-\subsubsection{Iran's Historical Context}
+\subsection{Iran's Historical Context}
 
 \paragraph{Pre-1979: The Pahlavi Dynasty's Governance}
 
@@ -57,7 +57,7 @@ The 2020 downing of Ukraine International Airlines Flight PS752 attracted consid
 
 % Masih Alinejad stands out among the women's rights proponents in Iran, particularly for her stance against the compulsory hijab and her push for broader gender equality. Activism in this area often comes with considerable personal risks in the current Iranian context.
 
-\subsubsection{Women and Feminist Digital Activism in the Iranian Context}
+\subsection{Women and Feminist Digital Activism in the Iranian Context}
 
 The condition of women in Iran represents a complex interaction of legal discrimination, cultural norms, and a persistent spirit of resistance that transcends what might be observed in Western democracies, where women’s rights are generally protected by law \cite{mohammadi2007iranian}. The situation in Iran is more profound than merely victim-blaming; it involves fundamental, systemic challenges that intertwine with cultural, ethnic, and political tensions \cite{ kermani2022hashtag}.
 
@@ -115,7 +115,7 @@ These feminist movements exemplify a convergence of cultural, political, and tec
 % \paragraph{Women's Rights Activism: Masih Alinejad and Nazanin Boniadi}
 % Women's rights activists like Masih Alinejad and Nazanin Boniadi have played critical roles in the broader struggle for gender equality in Iran. Their work transcends political affiliations, focusing on human rights and individual freedoms.
 
-\subsubsection{Political Field on Iranian Twittersphere}
+\subsection{Political Field on Iranian Twittersphere}
 Twitter's role in Iran presents a unique platform for political discourse, distinguishing itself from the political environment of Western democracies. In Iran, where severe constraints are placed on traditional media outlets, Twitter becomes the main channel for political engagement \cite{sohrabi2021new, kermani2023walking}. Unlike Western societies where social media is a choice, for Iranians, it is a necessity. The stringency of media censorship forces political parties and figures to rely on Twitter to express their ideas, making Iranian Twittersphere a more realistic portrayal of Iran's political landscape, with no voices removed. \cite{kermani2023walking}
 
 Iran's political system, primarily divided between reformist and conservative parties, saw both sides turn to Twitter, turning the platform into a political battleground \cite{khazraee2019mapping, kelly2008mapping, azadi2021clash}. The 2017 election marked a particular moment where conservative, reformist, and diaspora political figures actively operated accounts to dominate their ideologies \cite{azadi2021clash}.
@@ -186,13 +186,11 @@ The Iranian diaspora, secular democrats, reformists, conservatives, and newly vo
 
 % Using this pipeline, the textual data is transformed into a format that's amenable to various NLP and machine learning tasks, including topic modeling.
 
-\subsubsection{Topic Modeling}
-Topic modeling is a type of statistical model used in text mining and NLP to discover abstract topics within a collection of documents. Its primary objective is to identify patterns or clusters of words that frequently co-occur, signifying underlying topics. \cite{blei2003latent, manning2008} The predominant technique for topic modeling is Latent Dirichlet Allocation (LDA) introduced by. LDA posits that each document in a corpus is a mixture of topics, with each topic being a distribution over words. By analyzing word occurrences, LDA iteratively refines the word distributions for topics and the topic distributions for documents.
-
-Other methods, such as Non-Negative Matrix Factorization (NMF) and Latent Semantic Analysis (LSA), have also been utilized \cite{lee1999learning, deerwester1990indexing}. LSA uses singular value decomposition on term-document matrices, whereas NMF decomposes high-dimensional vectors into a non-negative data representation. Another common approach is the use of n-grams.
+\subsubsection{Topic Identification}
+Topic identification is the process of determining the primary themes or subjects present within a collection of texts. Unlike topic modeling, which seeks to uncover latent semantic structures in documents through statistical methods, topic identification often focuses on direct patterns, such as frequently occurring terms or phrases, to pinpoint the main areas of discussion. \cite{ manning2008} 
 
 \paragraph{N-Grams}
-N-grams are contiguous sequences of \( n \) words or characters from a text \cite{manning2008}. They capture the local linguistic structure, representing commonly co-occurring words or phrases. For instance:
+N-grams are contiguous sequences of \( n \) words or characters from a text \cite{manning2008}. This ability to encapsulate local context makes N-grams particularly valuable for topic identification, as the combination of words often provides more nuanced insights than individual words. For instance:
 
 \begin{itemize}
     \item 1-gram (unigram): ``apple"
@@ -203,7 +201,7 @@ N-grams are contiguous sequences of \( n \) words or characters from a text \cit
 N-grams have diverse NLP applications, including usage as a feature for feature engineering, predictive typing, spell-checking, text classification, and plagiarism detection. \cite{boyd2017applications}
 
 \paragraph{Term Frequency-Inverse Document Frequency (TF-IDF)}
-TF-IDF gauges the importance of a term within a document relative to a corpus \cite{manning2008}. It emphasizes terms that are frequent in a document but rare across the corpus. The TF-IDF score, \( \text{TF-IDF}(t,d,D) \), for a term is:
+TF-IDF calculates the importance of a term within a document relative to a corpus \cite{manning2008}. It emphasizes terms that are frequent in a document but rare across the corpus. The TF-IDF score, \( \text{TF-IDF}(t,d,D) \), for a term is:
 
 \[ \text{TF-IDF}(t,d,D) = \text{TF}(t,d) \times \text{IDF}(t,D) \]
 
@@ -211,30 +209,30 @@ Where \( \text{TF}(t,d) \) is the term's frequency in the document and \( \text{
 
 \[ \text{IDF}(t,D) = \log\left(\frac{N}{1+\text{df}(t,D)}\right) \]
 
-Here, \( N \) represents the total number of documents, and \( \text{df}(t,D) \) is the number of documents containing term \( t \).
+Here, \( N \) represents the total number of documents, and \( \text{df}(t,D) \) is the number of documents containing term \( t \). This method effectively filters out common terms that don't differentiate the content. 
 
 \paragraph{Lemmatization}
 Lemmatization, in NLP, reduces words to their base or dictionary form. Unlike stemming, it considers word morphology, using a vocabulary and morphological analysis to achieve this conversion \cite{manning2008}. For example, "running", "runs", and "ran" are all lemmatized to "run".
 
-\paragraph{A Typical Pipeline for Computing N-grams}
-N-grams' inclusion in topic modeling can capture thematic expressions better. A typical pipeline for text preprocessing may include the following: \cite{10.1017/s1351324922000213,manning2008}:
+% \paragraph{Preprocessing Pipeline for Topic Identification}
+%  Text preprocessing is paramount for topic identification, as clean, consistent data ensures that the subsequent analysis is both accurate and meaningful. A typical pipeline for this may include: \cite{10.1017/s1351324922000213,manning2008}:
 
-\begin{enumerate}
-    \item \textbf{Stop Word Removal}: Eliminating common words that usually don't convey significant meaning such as ``be", ``is", etc.
-    \item \textbf{Lemmatization}: Words are reduced to their base form.
-    \item \textbf{N-Gram}: N-grams are generated from lemmatized words.
-    \item \textbf{TF-IDF Vectorization with N-grams}: Post lemmatization, TF-IDF can be applied on N-grams to identify the most important n-grams in a document.
-\end{enumerate}
+% \begin{enumerate}
+%     \item \textbf{Stop Word Removal}: Eliminating common words that usually don't convey significant meaning such as ``be", ``is", etc.
+%     \item \textbf{Lemmatization}: Words are reduced to their base form.
+%     \item \textbf{N-Gram}: N-grams are generated from lemmatized words.
+%     \item \textbf{TF-IDF Vectorization with N-grams}: Post lemmatization, TF-IDF can be applied on N-grams to identify the most important n-grams in a document. 
+% \end{enumerate}
  
 
 
-\subsubsection{Social Network Analysis}
+\subsection{Social Network Analysis}
 
 
 
 Social network analysis (SNA) is an interdisciplinary analytical approach utilized for examining social structures via networks and graph theory. \cite{wasserman1994social} Social networks consist of nodes (actors or entities) connected by edges (relationships or interactions). SNA provides both a visual and mathematical analysis of human relationships and has become a vital tool in fields such as sociology, economics, psychology, and computer science. SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network. \cite{wasserman1994social,fortunato2010community}
 
-\subsubsection*{Community Detection}
+\subsection*{Community Detection}
 
 One key aspect of social network analysis is the detection of communities or clusters within a network. These communities represent groups of nodes that are more densely connected with each other than with the rest of the network. Identifying these communities can reveal significant structures and hidden patterns in social networks, leading to a better understanding of complex network dynamics. \cite{newman2004detecting,fortunato2010community,rosvall2008maps}
 
@@ -243,34 +241,31 @@ The Louvain method is a popular heuristic for community detection that relies on
 In response to some limitations of the Louvain method, the Leiden algorithm was developed. \cite{traag2019louvain} It improves upon the Louvain method by incorporating a refinement phase, which allows for the movement of individual nodes to enhance the quality of partitions. This inclusion leads to higher modularity and more stable community detection. Furthermore, the Leiden algorithm has been shown to be robust against the resolution limit problem that hampers the Louvain method. These improvements make the Leiden algorithm an attractive choice for community detection in social network analysis.
 
 
-\subsubsection{Network Analysis Perspective of Computational Propaganda}
+\subsection{Network Analysis Perspective of Computational Propaganda}
 
 Computational propaganda is an evolving field that necessitates a thorough analysis of both content and network behavior to ensure accurate detection and mitigation. Aspects such as textual rhetoric play a role, but understanding the network dynamics—specifically, malicious coordination—is essential \cite{martino2020survey}.
 
 \paragraph{Early Approaches}
-The genesis of detecting malicious coordination was anchored in classifying individual nodes within a network as either malicious or benign. Post-classification, clusters of these flagged nodes were then assessed for potential coordinated behavior. It's crucial to note that these methodologies did not inherently incorporate the concept of coordination within their detection paradigms but rather appended it as an afterthought. \cite{martino2020survey}
+Initially detecting malicious coordination focused on classifying individual nodes within a network as either malicious or not. Post-classification, clusters of these flagged nodes were then assessed for potential coordinated behavior. These methodologies did not inherently incorporate the concept of coordination within their detection paradigms but rather appended it as an afterthought. Most techniques during this phase were predominantly grounded in supervised machine learning. The detection process treated each account in isolation. The foundational presumption here was that malicious accounts exhibit discernible features that markedly differentiate them from legitimate counterparts. Classic machine learning models, encompassing decision trees, random forests, SVMs, ensemble methods like boosting and bagging, and with time, deep neural networks were harnessed for this purpose \cite{kudugunta2018deep, martino2020survey}.
 
-Most techniques during this phase were predominantly grounded in supervised machine learning. The detection process treated each account in isolation. The foundational presumption here was that malicious accounts exhibit discernible features that markedly differentiate them from legitimate counterparts. Classic machine learning models, encompassing decision trees, random forests, SVMs, ensemble methods like boosting and bagging, and with time, deep neural networks were harnessed for this purpose \cite{kudugunta2018deep, martino2020survey}.
+\textit{Botometer} \cite{sayyadiharikandeh2020detection} stands as a testament to this approach. By harnessing over 1,200 features of a social media account, it evaluates diverse dimensions ranging from profile attributes to temporal behaviors. However, it's essential to note that while some systems, such as Botometer, adopted a holistic approach, others confined their focus to merely network attributes \cite{yang2015votetrust}, text content \cite{rangel2019overview}, or user profiles \cite{lee2014early}. Such mono-dimensional detectors, despite their simplicity, are more susceptible to manipulation due to their narrow lens of analysis \cite{martino2020survey}. 
 
-\textit{Botometer} \cite{sayyadiharikandeh2020detection} stands as a testament to this approach. By harnessing over 1,200 features of a social media account, it meticulously evaluates diverse dimensions ranging from profile attributes to temporal behaviors. However, it's essential to note that while some systems, such as Botometer, adopted a holistic approach, others confined their focus to merely network attributes \cite{yang2015votetrust}, text content \cite{rangel2019overview}, or user profiles \cite{lee2014early}. Such mono-dimensional detectors, despite their simplicity, are more susceptible to manipulation due to their narrow lens of analysis \cite{martino2020survey}. 
-
-\paragraph{Evolving Threats}
+\paragraph{Evolving Challenges}
 The preliminary success of these methodologies was soon overshadowed by intrinsic challenges. Foremost among these was the dependency on accurate training datasets. More often than not, genuine datasets were unattainable, leading to an over-reliance on human annotators. This was problematic due to the absence of a universally accepted definition of "malicious accounts" \cite{grimme2017social}, compounded by the inherent biases and difficulties human annotators face in identifying sophisticated malicious entities \cite{cresci2017paradigm}.
 
-The evolution of \textit{Botometer} is a prime example of the adaptive nature of computational propaganda detection. Initially released as BotOrNot, it has undergone several refinements to become Botometer V4\cite{sayyadiharikandeh2020detection}, its current iteration. This evolution highlights the dynamic challenges of combating computational propaganda. Botometer V1 \cite{davis2016botornot} relied on limited features and models to detect the "bot-like" behavior of a user. However, as malicious actors became more sophisticated, Botometer evolved as well. V2 \cite{varol2017online} introduced a more comprehensive feature set and leveraged Random Forest classifiers. The advent of Botometer V3 \cite{yang2019arming} incorporated deep learning, significantly boosting its accuracy and detection capabilities. By the time V4 was launched, it not only employed an ensemble of machine learning algorithms but also assimilated a vast range of nuanced features reflecting user content, sentiment, network patterns, and temporal behaviors. \cite{yang2022botometer}
-
-In addition, the nefarious actors began adapting, employing advanced AI tools for text generation (e.g., GPT and LLaMA) and image creation (e.g., GANs and Diffusion Models), thus enhancing their deception capabilities \cite{martino2020survey}. 
+The evolution of \textit{Botometer} is a prime example of the adaptive nature of computational propaganda detection. Initially released as BotOrNot\cite{davis2016botornot}, it has undergone several refinements to become Botometer V4\cite{sayyadiharikandeh2020detection}, its current iteration. This evolution highlights the dynamic challenges of combating computational propaganda. Botometer V1 (BotOrNot) relied on limited features and models to detect a user's "bot-like" behavior. However, as malicious actors became more sophisticated, Botometer had evolved as well. V2 \cite{varol2017online} introduced a more comprehensive feature and training set and leveraged Random Forest classifiers. The advent of Botometer V3 \cite{yang2019arming} incorporated deep learning, significantly boosting its accuracy and detection capabilities. By the time V4 was launched, it employed an ensemble of machine learning algorithms and assimilated a vast range of training sets and engineered features reflecting user content, sentiment, network patterns, and temporal behaviors. \cite{yang2022botometer}
+In addition, the bad actors began to employ advanced AI tools for text generation (e.g., GPT and LLaMA) and image creation (e.g., GANs and Diffusion Models), thus enhancing their deception capabilities \cite{martino2020survey}. 
 
 \paragraph{Modern Approaches}
-Acknowledging the shortcomings of early techniques paved the way for methodologies that emphasized group-centric analysis over individual account scrutiny. Contemporary detectors internalized the concept of coordination, recognizing that malicious entities often function in tandem to amplify their reach and impact, as seen in botnets or troll armies \cite{zhang2016rise}.
+Acknowledging the shortcomings of early techniques paved the way for methodologies emphasizing group-centric analysis over individual account scrutiny. Contemporary detectors internalized the concept of coordination, recognizing that malicious entities often function in tandem to amplify their reach and impact, as seen in botnets or troll armies \cite{zhang2016rise}.
 
 This shift from individual to group-centric analysis also witnessed a transition from traditional machine learning models to bespoke algorithms, especially tailored for coordination detection. The emphasis transitioned from merely engineering features to crafting effective feature representations and algorithms \cite{cai2017detecting}. Unsupervised and semi-supervised approaches gained prominence to counter the limitations posed by the dearth of exhaustive training datasets \cite{echeverri2018lobo}.
 
-One popular strand of modern systems harnesses network-based techniques. Their primary objective is identifying suspicious connectivity patterns among accounts \cite{liu2017holoscope, chetan2019corerank, pacheco2020unveiling}. In this context, coordinated behaviors manifest as closely interconnected communities in graphs, dense clusters in adjacency matrices, or distinctive patterns in spectral subspaces \cite{jiang2016inferring}.
+One popular strand of modern systems harnesses network-based techniques. Their primary objective is identifying suspicious connectivity patterns among accounts \cite{liu2017holoscope, chetan2019corerank, pacheco2020unveiling,alieva2022investigating}. In this context, coordinated behaviors manifest as closely interconnected communities in graphs, dense clusters in adjacency matrices, or distinctive patterns in spectral subspaces \cite{jiang2016inferring}.
 
-Other advanced techniques adopted unsupervised methodologies to detect anomalies in the temporal tweeting and retweeting behaviors of account groups. The foundation of such methods rests on the observation that genuine human-driven behaviors are inherently more varied than their automated, inauthentic counterparts \cite{cresci2020emergent}. Therefore, if there's a substantial group of accounts displaying highly similar behavior, it could raise alarms for coordinated inauthentic actions. To measure the distance (or similarity) between activity time series of accounts, techniques like dynamic time warping \cite{chavoshi2016debot} or the Euclidean distance calculation between feature vectors outputted by LSTM autoencoders have been employed \cite{mazza2019rtbust}.
+Other advanced techniques adopted unsupervised methodologies to detect anomalies in account groups' temporal tweeting and retweeting behaviors. The foundation of such methods rests on the observation that genuine human-driven behaviors are inherently more varied than their automated, inauthentic counterparts \cite{cresci2020emergent}. Therefore, if there's a substantial group of accounts displaying highly similar behavior, it could raise alarms for coordinated inauthentic actions. To measure the distance (or similarity) between activity time series of accounts, techniques like dynamic time warping \cite{chavoshi2016debot} or the Euclidean distance calculation between feature vectors outputted by LSTM autoencoders have been employed \cite{mazza2019rtbust}.
 
-One crucial observation from the evolution of detection techniques is the reactive nature of the development cycle. Often, advancements materialize in response to the identification of new malicious behaviors, offering adversaries a temporal advantage. Additionally, it's pertinent to understand that machine learning algorithms, designed for static and neutral environments, may falter when introduced to the dynamic and adversarial landscape of propaganda detection \cite{martino2020survey}.
+One crucial observation from the evolution of detection techniques is the reactive nature of the development cycle. Often, advancements materialize in response to identifying new malicious behaviors, offering adversaries a temporal advantage. Additionally, it's pertinent to understand that machine learning algorithms designed for static and neutral environments may falter when introduced to the dynamic and adversarial landscape of propaganda detection \cite{martino2020survey}.
 
 
 % Some of the most common network analysis techniques used for computational propaganda detection include:
@@ -288,28 +283,30 @@ One crucial observation from the evolution of detection techniques is the reacti
 
 
 
-\subsubsection{Related Work}\
+\subsection{Related Work}
 
-\textbf{Community Structures and Propaganda:}
-Ferrara et al. \cite{ferrara2016rise} utilized user metadata, content, and network structures to detect coordinated propaganda campaigns on Twitter. Their dataset helped identify certain communities where information spread seemed more synchronized, pointing to coordinated actions.
+Gargiulo et al. \cite{gargiulo2015topology}
+ analyzed Twitter activity related to ``Occupy Wall Street'' using a network-centric methodology. They formed a bipartite graph of Users-\#Hashtags and examined its two major projections: the ``semantic network'', with hashtags as nodes, and the ``users interest network'', representing users as nodes. They used the Louvain community detection algorithm on the ``semantic network" to find semantic communities. Their findings indicate that the discussion topics, represented by semantic networks (\#hashtags), showed notable structural heterogeneity.
+ % \textbf{Community Structures and Propaganda:}
+% Ferrara et al. \cite{ferrara2016rise} utilized user metadata, content, and network structures to detect coordinated propaganda campaigns on Twitter. Their dataset helped identify certain communities where information spread seemed more synchronized, pointing to coordinated actions.
 
-\textbf{Temporal Features and Astroturfing:}
-Ratkiewicz et al. \cite{ratkiewicz2011detecting} introduced the Truthy system to spotlight political astroturfing on Twitter. By analyzing temporal patterns in their dataset, they pinpointed bursts of activity that deviated from natural user behaviors, suggesting orchestrated campaigns. Linguistic cues also aided their detection.
+ Conover et al. \cite{conover2011political} examined political polarization on Twitter by analyzing the communities detected between mentions and retweets networks. Using a combination of network clustering algorithms and manually-annotated data, their findings revealed a polarization within the retweet network, whereas the mention network displayed more heterogeneity. This divergence was partly attributed to using neutral or mixed-valence hashtags, facilitating interactions across ideological boundaries. However, despite these cross-ideological engagements, the retweet network reflected persistent political segregation, indicating limited dissemination of diverse views within users' core communities.
+% \textbf{Temporal Features and Astroturfing:}
+% Ratkiewicz et al. \cite{ratkiewicz2011detecting} introduced the Truthy system to spotlight political astroturfing on Twitter. By analyzing temporal patterns in their dataset, they pinpointed bursts of activity that deviated from natural user behaviors, suggesting orchestrated campaigns. Linguistic cues also aided their detection.
 
-\textbf{Propagative Patterns of Misinformation:}
-Starbird et al. \cite{starbird2014rumors} analyzed tweets related to the 2013 Boston Marathon bombing. They differentiated verified information from rumors in their dataset, studying how false information propagated in terms of speed and audience reach.
+% \textbf{Propagative Patterns of Misinformation:}
+% Starbird et al. \cite{starbird2014rumors} analyzed tweets related to the 2013 Boston Marathon bombing. They differentiated verified information from rumors in their dataset, studying how false information propagated in terms of speed and audience reach.
  
-  
-\textbf{\#MahsaAmini: Iranian Twitter Activism in Times of Computational Propaganda}:
+ Alieva et al. \cite{alieva2022investigating} conducted a case study to examine a Russian disinformation campaign centered around the topic of U.S. biolabs and alleged biological weapon development in Ukraine by investigating disinformation narrative that was officially propagated by the Russian government and disseminated through state-funded media. The study employed various methods, including network, super influencer, spread, coordination, and qualitative data analysis. They used the Leiden clustering method to identify communities participating in these conversations. To detect coordination, the researchers defined a network based on activities that occurred within a tight five-minute interval, with a focus on actions such as tweets that shared the same user mentions, hashtags, URLs. 
 
- Kermani  \cite{kermani2023mahsaamini} Studied the \#MahsaAmini movement on Twitter, Kermani examines the tactics used by the Iranian regime's cyber army to manipulate and suppress the movement, with a particular focus on sharing fake news and other disinformation strategies.
+% Schuhbauer et al. \cite{schuhbauerquantitative}
+%  in the study "A Quantitative Social Network Analysis of Politicians’ Tweets to Explore Political Communication," analyzed German MPs' Twitter interactions around the 2021 federal election. They utilized cluster analysis, social network analysis, and sentiment analysis to identify shifts in political communication. Interactions, including mentions, retweets, and replies, were examined both collectively and separately using the Girvan-Newman Algorithm to determine MP clusters. 
 
-Kermani identifies eight specific tactics utilized by the cyber army: downgrading discussions to the level of the government, justifying state policies, creating an illusion that everything is normal, redirecting debates, spreading fake news, trending misleading hashtags, mocking dissidents and activists, and encouraging other users who support the regime's policies.
-
-An in-depth analysis of the cyber army's activity during the \#MahsaAmini movement shows a change in their tactics as the movement grew in prominence. Though the cyber army had previously dominated the Iranian Twittersphere, their efforts to manipulate discussions became ineffective during this particular movement. One intriguing case was the cyber army's attempt to create confusion by replacing the Persian letter \textpersian{ی} with its Arabic counterpart \textpersian{ي} in hashtags, a tactic aimed at diluting the movement's online presence. However, this manipulation was quickly identified and countered by the movement's supporters. 
+% \textbf{\#MahsaAmini: Iranian Twitter Activism in Times of Computational Propaganda}:
 
 
-Kermani also argues that the \#MahsaAmini movement indicates a transition to a new phase of hybrid movements in Iran, where both online and street protests can effectively counter online manipulation attempts. He underlines the continued relevance of social media, especially Twitter, in fostering democratic movements despite challenges posed by computational propaganda and suppression.
+ % Kermani examined the tactics used by the Iranian regime's cyber army to manipulate and suppress the movement, with a particular focus on sharing fake news and other disinformation strategies.
+ Kermani \cite{kermani2023mahsaamini} studied computational propaganda around the \#MahsaAmini movement on Twitter. Kermani identified eight specific tactics utilized by the Islamic Republic's cyber army: downgrading discussions to the level of the government, justifying state policies, creating an illusion that everything is normal, redirecting debates, spreading fake news, trending misleading hashtags, mocking dissidents and activists, and encouraging other users who support the regime's policies. Kermani identified a noticeable shift in the cyber army's tactics as the movement grew in prominence. Though the cyber army had previously dominated the Iranian Twittersphere, their efforts to manipulate discussions became ineffective during this particular movement. One intriguing case was the cyber army's attempt to create confusion by replacing the Persian letter \textpersian{ی} with its Arabic counterpart \textpersian{ي} in hashtags, a tactic aimed at diluting the movement's online presence. However, this manipulation was quickly identified and countered by the movement's supporters.  Kermani also argues that the \#MahsaAmini movement indicates a transition to a new phase of hybrid movements in Iran, where both online and street protests can effectively counter online manipulation attempts. He underlines the continued relevance of social media, especially Twitter, in fostering democratic movements despite challenges posed by computational propaganda and suppression.
 
 % \ainote{this goes into Preliminaries -- that you could call Background and Related Work}
 

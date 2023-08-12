@@ -1,12 +1,13 @@
-\section{Classification and Explanation Propaganda Technique }
+\chapter{Explaining Propaganda Techniques With LLMs}
+\label{sec:ptc}
 
 
-\subsection{Background Information and Related Work}
+\section{Background Information and Related Work}
 
 
 
 
-\subsubsection{Natural Language Processing}
+\subsection{Natural Language Processing}
 
 Natural Language Processing (NLP) is a critical component of artificial intelligence that interacts with computers and human language. It seeks to allow machines to interpret, generate, and respond to human language in a manner that is meaningful. \cite{Jurafsky2020}
 
@@ -23,7 +24,7 @@ Natural Language Processing (NLP) is a critical component of artificial intellig
 \end{itemize}
 
 
-\subsubsection{Large Language Models}
+\subsection{Large Language Models}
 Large Language Models are AI models trained on extensive text data, enabling them to generate human-like text based on the inputs they receive. These models are based on machine learning architecture known as transformer architecture \cite{vaswani2017attention}, allowing them to consider a given text's context when generating new text. \cite{brown2020language, Radford2018}
 
 One of the key features of LLMs is their ability to perform few-shot learning. This means they can learn to perform a new task based on only a few examples, a feature that has been demonstrated in various applications, such as translation, question answering, and summarization. \cite{brown2020language}
@@ -49,7 +50,7 @@ LLaMA 2 was trained using a diverse mix of publicly accessible data, with the pr
 
 
 
-\subsubsection{Explainable AI}
+\subsection{Explainable AI}
 
 Explainable AI (XAI) emphasizes understanding the decision-making processes of AI models \cite{arrieta2020explainable}. This field aims for transparency and interpretability of machine learning models, facilitating human comprehension and trust. Advanced machine learning models, like neural networks, often operate as "black boxes", with inputs processed through multiple hidden layers to produce an output \cite{guidotti2018survey}. The intricate mechanisms within these models pose challenges for human understanding. XAI's importance is amplified by real-world implications. In sectors like healthcare, finance, and autonomous vehicles, comprehending AI decisions is essential for safety, regulatory compliance, and ethical considerations \cite{caruana2015intelligible,rudin2019stop}.
 
@@ -89,7 +90,7 @@ Post-hoc interpretability, on the other hand, involves the application of techni
 \textbf{Evaluation of Interpretability:}
 Evaluation of these explainability methods is also an important aspect. A common approach is human-grounded evaluations, where human evaluators judge the usefulness of explanations. This can be done through user studies or expert reviews. Another approach is functionally-grounded evaluations, which do not require human judgement. Here, the quality of an explanation is assessed by its ability to help achieve some functional requirement, like improving model performance when a particular feature indicated by the explanation is altered. \cite{arrieta2020explainable,lipton2017mythos}
  
-\subsubsection{Explainable AI and Natural Language Explanations}
+\subsection{Explaining AI in Natural Language}
 
 Explainable AI has seen tremendous growth recently due to the increasing need for transparency and accountability in AI systems. Although several methods have been proposed for enhancing the interpretability of machine learning models, there is an emergent trend towards generating natural language explanations of model decisions.
 
@@ -108,7 +109,7 @@ Lastly, the work of Miller et al. \cite{miller2018explanation} emphasizes the im
 These techniques highlight the potential for using AI models to produce understandable and intuitive explanations of their predictions. They represent a step towards making AI models more transparent and accountable, aligning them with human cognition and ethical considerations.
 
 
-\subsubsection{Computational Propaganda}
+\subsection{Computational Propaganda}
 
 Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
 
@@ -163,7 +164,7 @@ As of 2023, major platforms like Twitter and Reddit have halted their Academic A
 
 \end{itemize}
 
-\subsubsection{Related Work}
+\subsection{Related Work}
 
 
 \paragraph{Early Efforts}
@@ -200,7 +201,7 @@ Central to the interpretability of their approach is a covariance matrix that ma
 \paragraph{Annotation Enhancement with GPT-Generated Explanations}
 Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatGPT explanations during the annotation process. Their experiments showed a notable increase in inter-annotator agreement metrics, with a 17.20\% in absolute agreement. They also observed a 3.45\% improvement in detecting disclosed sponsored posts. Despite these positive outcomes, potential biases introduced by explanations were recognized as limitations.
 
-\subsection{Dataset}
+\section{Dataset}
 
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
@@ -305,10 +306,10 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
     \label{fig:original_labels}
 \end{figure}
 
-\subsection{Methodology}
+\section{Methodology}
 
 
-\subsubsection{Augmenting PTD with GPT3.5 Explanations}
+\subsection{Augmenting PTD with GPT3.5 Explanations}
 
 The main objective of this section is to address the research gap in propaganda technique classification by developing a method that the general public can easily understand and is not language dependent. Unlike traditional approaches that rely on specific linguistic feature engineering, the goal is to devise a language-agnostic methodology.
 
@@ -373,7 +374,7 @@ Your JSON Reply:
 By augmenting the PTD, we gain an additional layer of information for each label, offering further insight into how propaganda techniques manifest within the text. This data enrichment could also facilitate the development of explainable classification systems, where models offer rationales for their labeling decisions.
 
 
-\subsubsection{Curation of Training Data}
+\subsection{Curation of Training Data}
 
 For training, three types of prompts were used to optimize the model. The prompts are:
 
@@ -411,18 +412,18 @@ In the JSON structure, the 'labels' key had priority, reflecting its primary rol
 \paragraph{Downsampling of Datasets}
 Addressing class imbalances in multi-lingual, multi-label datasets is especially challenging \cite{he2009learning}. Striking a perfect balance in such contexts is intricate. Given these complexities, a straightforward multi-class random downsampling approach was employed. Entries from each class were randomly selected to match the count of the least populous class. While this method brings each class closer to the size of the smallest one, it does not ensure an absolute balance across all classes. 
 
-\subsubsection{Experimental Setting}
+\subsection{Experimental Setting}
 The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. The context length of 1024 tokens was chosen for training efficiency as each individual input and output paragraph in the training set is less than 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
 
 
-\subsection{Results}
+\section{Results}
 
 
 % Second figure with explanation augmented distributions
 
 
 
-\subsubsection{Explanation Augmented PTD (exAug-PTD)}
+\subsection{Explanation Augmented PTD (exAug-PTD) Dataset}
 
 The explanation augmented label distributions provide a visualization of the number of instances for each propaganda technique in the augmented PTD dataset, as depicted in Figure \ref{fig:ex_labels}.
 

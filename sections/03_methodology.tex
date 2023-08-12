@@ -1,17 +1,17 @@
-\subsection{Methodology}
+\section{Methodology}
 \label{sec:methodology}
 
 In studying the impact of propaganda within the context of the Women.Life.Freedom movement on Twitter, this research applies a methodology particularly suited for unlabeled Twitter datasets. This approach combines a spectrum of computational and analytical techniques, each designed to delve into different aspects of the phenomenon while requiring minimal supervision. This section provides an overview of the methodology, discussing its stages, including unsupervised clustering, hashtag labeling, ideological affiliation assignment, and topic modeling and trend analysis.
 % \subsection{Social Network Analysis}
 
-\subsubsection{Research Design}
+\subsection{Research Design}
 
 
 
 This research is grounded in a quantitative design that leverages computational techniques to analyze propaganda influence on the Women.Life.Freedom movement within Twitter. This methodology is marked by its utilization of network analysis, hashtag analysis, keyword, topic modeling, and trend analysis. These tools collectively provide an insightful understanding of the intricate dynamics at play within this digital space.
 
 
-\subsubsection{Data Collection}
+\subsection{Data Collection}
 
 
 
@@ -26,7 +26,7 @@ The rationale behind selecting these specific queries for gathering a user pool 
 Unfortunately, the dataset could not be updated beyond April 2023 as snscrape also ceased functioning. Furthermore, due to the limitations of snscrape and the unavailability of Twitter's Academic API, the follower, retweets, and like data could not be collected. This represents a significant limitation in the data collection process, affecting the ability to fully understand the dissemination of information and the structure of interactions among the Twitter users involved in the movement.
 
 
-\subsubsection{Social Network Analysis}
+\subsection{Social Network Analysis}
 
 % The objective here is to analyze the effect of propaganda on Twitter around the Women.Life.Freedom movement. The Social Network Analysis (SNA) phase begins with a clustering phase, followed by labeling, algorithmic analysis,  and topic modeling and trend analysis. 
 
@@ -34,7 +34,7 @@ Social Network Analysis (SNA) forms the foundation of this research approach. It
 
 The initial phase involves unsupervised clustering, designed to segment and identify propaganda networks with minimal labeling. The following phase, hashtag labeling, focuses on classifying different ideologies based on associated hashtags within the dataset. Next, an algorithmic assignment of ideological affiliation to each user is performed, linking the network's actors to specific ideological groupings. Lastly, the SNA process concludes with topic modeling and trend analysis, which unravel the evolution of discussion themes over time and pinpoint the influence of the identified propaganda networks.
 
-\subsubsection{Unsupervised Clustering}
+\subsection{Unsupervised Clustering}
 
 Here the objective is to cluster propaganda networks.
 This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the Leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period, with the edge weight equal to the number of times the user has used the hashtag. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
@@ -53,7 +53,7 @@ This process is conducted over two distinct periods, termed "Before Mahsa" (Janu
 
 
 
-\subsubsection{Hashtag Labeling}
+\subsection{Hashtag Labeling}
 
 
 Here, the objective is to label hashtags associated with ideologies in the dataset for a deterministic clustering of the propaganda networks.
@@ -94,7 +94,7 @@ The objective in this phase is to deterministically assign an ideological affili
 
 It is important to note that in this context, 'Unaffiliated People' refers to the lack of affiliation with any of the labeled ideologies, and does not imply a lack of political or ideological stance.
 
-\subsubsection{Topic Modeling and Trend Analysis}
+\subsection{Topic Modeling and Trend Analysis}
 The goal of this analysis is to explore the evolution of the topics of discussion over time and the influence of propaganda networks on redirecting discussions. The analysis is performed using n-grams of tweets, computed daily, and then aggregated based on the number of users who used a particular n-gram on a given day per affiliation group.
 
 \paragraph{Pipeline Overview}
