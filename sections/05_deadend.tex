@@ -7,7 +7,7 @@ A novel annotation methodology was pursued to delve deeper into the nuances of p
 A custom web application was developed for labeling the Twitter dataset, which communicated with OpenAI's ChatGPT API for semantic analysis and labeling assistance. The labeling process utilized the following algorithm:
 
 \begin{enumerate}
-    \item \textbf{Initialization with Chain of Thought Prompt}: The ChatGPT model is initially provided with a "Chain of Thought" prompt. This prompt includes the context of the study, an explanation of the propaganda labels to be identified, and a request for acknowledgment from the model. The model is expected to reply with "..." to indicate that it has understood the instructions.
+    \item \textbf{Initialization with Chain of Thought Prompt}: The ChatGPT model is initially provided with a "Chain of Thought" prompt. This prompt includes the context of the study, an explanation of the propaganda labels to be identified.
     
     \item \textbf{Processing and Labeling Tweets}: Each tweet is fed to the ChatGPT model, which is requested to output a JSON file with the following fields:
     \begin{itemize}
