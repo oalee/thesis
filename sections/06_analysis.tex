@@ -7,11 +7,7 @@
 
 \subsection{Unsupervised Clustering}
 
-In this study, two distinct periods were analyzed using unsupervised clustering: 
-\begin{enumerate}
-    \item "Before Mahsa" spanning from January 2022 to September 14, 2022.
-    \item "After Mahsa" from September 14, 2022 to April 1, 2023.
-\end{enumerate}
+In this study, two distinct periods were analyzed using unsupervised clustering, namely "Before Mahsa" spanning from January 2022 to September 14, 2022 and "After Mahsa" from September 14, 2022 to April 1, 2023.
 
 For the "Before Mahsa" duration, the clustering outcome was optimally distinct when the top 1200 hashtags were selected. On the other hand, during the "After Mahsa" period, there was a trend of overlapping clusters. This overlapping could be due to the intertwined usage of hashtags during this latter timeframe. Additionally, incorporating a larger set of top hashtags led to the emergence of more, smaller communities.
 
@@ -31,7 +27,7 @@ Hashtags, commonly found in digital communications, particularly on platforms li
 The tables \ref{top10irpropagandahashtags}, \ref{top10mekpropagandahashtags}, and \ref{top10monarchypropagandahashtags} present the top 10 most frequently used labeled hashtags per affiliation. The following is an analysis of the labeled hashtags:
 
 \paragraph{Islamic Republic's Hashtag Analysis:}
-For the "Islamic Republic" network, the prevailing themes in their hashtags lean towards the Shia ideology with references to the savior figure, the 12 Shia Imam, Mahdi.  \textpersian{اللهم عجل لوليك الفرج} (`O Allah, hasten the return of your relief/Imam Zaman/Mahdi') and \textpersian{اللهم صل على محمد وآل محمد وعجل فرجهم} (`O Allah, bless Muhammad and the family of Muhammad and hasten their return') and ThePromisedSaviour resonate with Shia eschatological beliefs about Imam Mahdi's reappearance. The term \textpersian{لبیک یا خامنه ای} (`At your service, O Khamenei') exemplifies loyalty towards Iran's Supreme Leader, Khamenei. \textpersian{ایران قوی} (`Strong Iran') and  \textpersian{پایتخت بصیرت} (`Capital of Insight') portrays national pride and resilience. Further, \textpersian{حب الحسین یجمعنا} (`Love of Hussain Brings us together) emphasizes the uniting force of the love for Imam Hussein, a key figure in Shia Islam.  "GreatSatan" is a pejorative term for the USA, symbolizing the Islamic Republic's longstanding opposition to the US.
+For the "Islamic Republic" network, the prevailing themes in their hashtags lean towards the Shia ideology with references to the savior figure, the 12 Shia Imam, Mahdi.  \textpersian{اللهم عجل لوليك الفرج} (`O Allah, hasten the return of your relief/Imam Zaman/Mahdi') and \textpersian{اللهم صل على محمد وآل محمد وعجل فرجهم} (`O Allah, bless Muhammad and the family of Muhammad and hasten their return') and ThePromisedSaviour resonate with Shia eschatological beliefs about Imam Mahdi's reappearance. The term \textpersian{لبیک یا خامنه ای} (`At your service, O Khamenei') exemplifies loyalty towards Iran's Supreme Leader, Khamenei. \textpersian{ایران قوی} (`Strong Iran') and  \textpersian{پایتخت بصیرت} (`Capital of Insight') portrays national pride and resilience. Further, \textpersian{حب الحسین یجمعنا} (`Love of Hussain Brings us together) emphasizes the uniting force of the love for Imam Hussein, a key figure in Shia Islam.  "GreatSatan" and "USAHumanRights" are pejorative terms for the USA, symbolizing the Islamic Republic's longstanding opposition to the US.
 
 \paragraph{MEK's Hashtag Analysis}
 MEK's hashtags spotlight their organizational aspirations. "IStandWithMaryamRajavi" and \textpersian{درود بر رجوی} (`Salute to Rajavi') highlight respect and allegiance to their leadership. Hashtags about the "National Council of Resistance," is an organization primarily associated with the MEK \cite{abrahamian1989iranian}. By invoking the "National Council of Resistance," the MEK employs the "Flag Waving" propaganda technique, leveraging nationalistic sentiments to promote their cause and rally support. Hashtags like "IStandWithMaryamRajavi" and \textpersian{درود بر رجوی} (`Salute to Rajavi') further underscore their allegiance to their leadership and emphasize unity under their ideological banner.
@@ -42,7 +38,7 @@ The Monarchy's hashtags prominently manifest strong nationalistic sentiments, a 
 
 \begin{table}
 \centering
-\caption{Top 10 Hashtags for Islamic Republic}
+\caption{Top 10 Most Frequently used Hashtags from the labeled set for Islamic Republic after Mahsa}
 \label{top10irpropagandahashtags}
 \begin{tabular}{|p{6cm}|p{6cm}|c|}
 \toprule
@@ -64,7 +60,7 @@ The Monarchy's hashtags prominently manifest strong nationalistic sentiments, a 
 
 \begin{table}
 \centering
-\caption{Top 10 Hashtags for MEK}
+\caption{Top 10 Most Frequently used Hashtags from the labeled set for MEK after Mahsa}
 \label{top10mekpropagandahashtags}
 
 \begin{tabular}{|p{6cm}|p{6cm}|c|}
@@ -88,7 +84,7 @@ The Monarchy's hashtags prominently manifest strong nationalistic sentiments, a 
 \begin{table}
 \centering
 
-\caption{Top 10 Hashtags for Monarchy}
+\caption{Top 10 Most Frequently used Hashtags from the labeled set for Monarchy after Mahsa}
 \label{top10monarchypropagandahashtags}
 
 \begin{tabular}{|p{6cm}|p{6cm}|c|}
@@ -114,28 +110,26 @@ The Monarchy's hashtags prominently manifest strong nationalistic sentiments, a 
  
 \subsection{Affiliation Assignment}
 
-Figure \ref{fig:user_aff_threshold} depicts the influence of the threshold on the sizes of the identified ideological groups. Analyzing the consistency of hashtag usage during both "Before Mahsa" and "After Mahsa" periods, a threshold of 5 was determined to be a robust minimal value, ensuring consistency in ideological affiliations. The overall distribution of affiliations is portrayed in Figure \ref{fig:overall-affiliation-distributions}. Of these communities, the "Islamic Republic" represented 4.1\% of the dataset, the "Monarchy" accounted for 3.5\%, and notably, the 'MEK' community, was significantly smaller constituting only 0.2\% of the entire dataset. Figures \ref{fig:unaffiliated-affiliations}, \ref{fig:islamic-republic-affiliations}, \ref{fig:mek-affiliations}, and \ref{fig:monarchy-affiliations} delve deeper into the unique hashtag usage patterns within 'Unaffiliated People', 'Islamic Republic', `MEK' and 'Monarchy' groups, respectively, across both periods.
+Figure \ref{fig:user_aff_threshold} depicts the influence of the threshold on the sizes of the identified ideological groups. Analyzing the consistency of hashtag usage during both "Before Mahsa" and "After Mahsa" periods, a threshold of 5 was determined to be a robust minimal value, ensuring consistency in ideological affiliations. The overall distribution of affiliations is portrayed in Figure \ref{fig:overall-affiliation-distributions}. Of these communities, the "Islamic Republic" represented 4.1\% of the dataset, the "Monarchy" accounted for 3.5\%, and notably, the 'MEK' community, was significantly smaller constituting only 0.2\% of the entire dataset. Figures \ref{fig:unaffiliated-affiliations}, \ref{fig:islamic-republic-affiliations}, \ref{fig:mek-affiliations}, and \ref{fig:monarchy-affiliations} illustrate hashtag usage patterns within 'Unaffiliated People', 'Islamic Republic', `MEK' and 'Monarchy' groups, respectively, across both periods.
 
-In analyzing these figures, one significant observation is the adaptation strategy employed by the 'Monarchy' community. As can be observed in the word cloud, the group utilized the hashtags associated with Mahsa Amini and Women.Life.Freedom after the "Mahsa" period to amplify the reach of the hashtags they had employed prior to this period. This strategy demonstrates an intricate understanding of the power dynamics inherent in hashtag usage and the effectiveness of leveraging high-visibility events to further ideological propagation. Furthermore, the majority of the hashtags used by the Monarchy community fall within the "Flag Waving" and "Slogan" propaganda techniques, reflecting the community's proclivity for using nationalism and compelling catchphrases for ideological propagation. Another notable observation is the emergence of the hashtag "Death to three corrupt, Mullahs, Leftists and Mojahedin (MEK)" after Mahsa. This hashtag represents the "Slogan", "Labeling", and "Guilt By Association" propaganda techniques.
+In analyzing these figures, one significant observation is the adaptation strategy employed by the 'Monarchy' community. As can be observed in the word cloud, the group utilized the hashtags Mahsa Amini and Women Life Freedom after the Mahsa period to amplify the reach of the other hashtags they had employed prior to this period. This strategy demonstrates an intricate understanding of the power dynamics inherent in hashtag usage and the effectiveness of leveraging high-visibility events to further ideological propagation. Furthermore, the majority of the hashtags used by the Monarchy community fall within the "Flag Waving" and "Slogan" propaganda techniques, reflecting the community's proclivity for using nationalism and compelling catchphrases for ideological propagation. Another notable observation is the emergence of the hashtag "Death to three corrupt, Mullahs, Leftists and Mojahedin (MEK)" after Mahsa. This hashtag represents the "Slogan" and "Guilt By Association" propaganda techniques.
 
-Examining the 'MEK' community, as illustrated in Figure \ref{fig:mek-affiliations}, the post-Mahsa period manifests discernible strategic shifts in hashtag utilization. One prominent hashtag that emerged subsequent to the Mahsa incident is "Death to oppressor whether king or leader". This choice of phrasing is emblematic of the MEK's perennial stance against forms of authoritative governance, irrespective of their foundational basis—monarchic or theocratic. This could ostensibly be read as a counter-response to the 'Monarchy' community's slogans, hinting at a possible symbiotic antagonism between the two entities, where each group's narratives feed off and respond to the other's. Intriguingly, while the MEK used the hashtags associated with victims of the movement (e.g., Mahsa Amini and Mohsen Shekari)—possibly as an attempt to tether their agenda to more mainstream discursive currents—they refrained from incorporating the 'Women.Life.Freedom' hashtag into their digital repertoire. Such a selective appropriation of popular hashtags, while simultaneously eschewing others, can be interpreted as a calibrated strategy, delineating a space that aligns with the broader socio-political discourse, yet simultaneously demarcates boundaries to preserve their distinct ideological identity. 
+Examining the 'MEK' community, as illustrated in Figure \ref{fig:mek-affiliations}, the post-Mahsa period manifests discernible strategic shifts in hashtag utilization. One prominent hashtag that emerged subsequent to the Mahsa incident is "Death to oppressor, whether king or leader". This could ostensibly be read as a counter-response to the 'Monarchy' community's slogans, hinting at a possible symbiotic antagonism between the two entities, where each group's narratives feed off and respond to the other's. Intriguingly, while the MEK used the hashtags associated with victims of the movement (e.g., Mahsa Amini and Mohsen Shekari)—possibly as an attempt to tether their agenda to more mainstream discursive currents—they refrained from incorporating the 'Women Life Freedom' hashtag into their digital repertoire. Such a selective appropriation of popular hashtags, while simultaneously eschewing others, can be interpreted as a calibrated strategy, delineating a space that aligns with the broader socio-political discourse, yet simultaneously demarcates boundaries to preserve their distinct ideological identity. 
 
 
-Turning our attention to the 'Islamic Republic' community, we observe a distinct shift in their hashtag use after Mahsa Amini's incident. Notably, there is an increased use of the "At your service Khamenei" hashtag, reflecting an elevated display of loyalty towards the nation's supreme leader. This group also incorporated the Mahsa Amini and 'Women.Life.Freedom' hashtags into their discussions, but for a different purpose: to critique and counter these movements. For instance, the 'Islamic Republic' group used the hashtag "Do not execute the corrupt" sarcastically, indicating their support for the execution of those they perceive as corrupt.
-
-An intriguing strategy observed in this community, and previously reported by Kermani \cite{kermani2023mahsaamini}, involves the use of similar-looking hashtags that have slightly different Unicode characters. Although they appear the same on the surface, they have different functions: they capitalize on Twitter's auto-suggestion feature to dilute the actual movement's online presence. For Persian language hashtags, the half-space character can also be used as a substitute for an underline to make the hashtags a single word, as required by Twitter. 
+Turning our attention to the 'Islamic Republic' community, we observe a distinct shift in their hashtag use after Mahsa Amini's incident. Notably, there is an increased use of the "At your service Khamenei" hashtag, reflecting an elevated display of loyalty towards the nation's supreme leader. This group also incorporated the Mahsa Amini and 'Women.Life.Freedom' hashtags into their discussions, but for a different purpose: to critique and counter these movements. For instance, the 'Islamic Republic' group used the hashtag "Do not execute the corrupt" sarcastically, indicating their support for the execution of those they perceive as corrupt. An intriguing strategy observed in this community, and previously reported by Kermani \cite{kermani2023mahsaamini}, involves the use of similar-looking hashtags that have slightly different Unicode characters. The top 20 most frequently used hashtags containing \textpersian{مهسا} (Mahsa) from this community are presented in Table ~\ref{tab:hashtag_variants}. Although they appear the same on the surface, they have different functions: they capitalize on Twitter's auto-suggestion feature to dilute the actual movement's online presence. 
 
 \begin{table}[]
 \begin{center}
+
 \begin{adjustbox}{width=1\textwidth}
-\label{tab:hashtag_variants}
 \begin{tabular}{|c|c|c|}
 \hline
 \textbf{Hashtag (Translation)} & \textbf{Unique User Count} & \textbf{Total Usage Count} \\
 \hline
 \textpersian{مهسا\textunderscore امینی} (Mahsa Amini) & 6038 & 130515 \\
 \textpersian{مهسا\textunderscore ایمنی} (Mahsa Imeni) & 2088 & 10138 \\
-\textpersian{مهساامینی} (MahsaAmini (Half Space)) & 1572 & 5032 \\
+\textpersian{مهساامینی} (MahsaAmini (Half Space)\footnote{For Persian language hashtags, the half-space character can also be used as a substitute for an underline to make the hashtags a single word, as required by Twitter}) & 1572 & 5032 \\
 \textpersian{مهسا\textunderscore امیتی} (Mahsa Amiti) & 59 & 3095 \\
 \textpersian{دروغ\textunderscore ضرب\textunderscore و\textunderscore شتم\textunderscore مهسا} (Lie: Beating of Mahsa) & 757 & 2553 \\
 \textpersian{مهسا\textunderscore امینی\textunderscore بهانه\textunderscore است} (Mahsa Amini is an Excuse) & 387 & 2134 \\
@@ -157,6 +151,7 @@ An intriguing strategy observed in this community, and previously reported by Ke
 \end{tabular}
 \end{adjustbox}
 \caption{Frequency and Unique User Count of Variant Hashtags of top 20 hashtags including \textpersian{مهسا} (Mahsa) in the 'Islamic Republic' Community}
+\label{tab:hashtag_variants}
 \end{center}
 \end{table}
 
@@ -166,7 +161,7 @@ An intriguing strategy observed in this community, and previously reported by Ke
 \subsection{Trend Analysis}
 % \captionsetup{skip=5pt}
 
-The trend of most frequently used discussions for each groups are presented at \ref{fig:unaffiliated_n-grams}, \ref{fig:monarchy_n-grams}, \ref{fig:islamic_n-grams}). Upon a review of these groups' discourse trends, two striking surges in the 'People' community stood out:
+The trend of most frequently used discussions for each groups are presented at \ref{fig:unaffiliated_n-grams}, \ref{fig:monarchy_n-grams}, \ref{fig:islamic_n-grams}). In accordance with the established methodology, it's important to note that the 'MEK' community, which represented a mere 0.2\% of the dataset, was excluded from the following analysis due to its limited size. Upon a review of these groups' discourse trends, two sudden surges in the 'People' community stood out:
 
 \paragraph{The Emergence of Men Homeland Prosperity on September 28, 2022}
 Upon examining the tri-grams, a surge and peak in the use of "Men Homeland Prosperity" (M.H.P) is noticed on September 28. To uncover the catalyst for this abrupt shift, the word cloud of n-grams for each community was analyzed a week before and after this date. Interestingly, the word cloud for unaffiliated individuals reveals the frequent usage of \textpersian{برای} (For/Because of). This trend proliferated during the second week of the movement as people took to Twitter to voice their reasons for protesting. The time of the sudden spike corresponds to the release of the Grammy Award-winning song 'Baraye' by Sherwin Hajipour\footnote{\url{https://time.com/6253188/iran-grammys-shervin-hajipour/}} on 28th of September, which contains \textpersian{برای مرد میهن آبادی} (For Men Homeland Prosperity) and is composed of lyrics crafted from tweets containing \textpersian{برای}. To find the source of this slogan, the first 20 tweets with this tri-gram have been detailed in Table \ref{tab:mma}, offering insights into the slogan's genesis preceding the song's launch.
@@ -211,24 +206,10 @@ An intriguing observation emerges when studying post-petition word clouds and tr
 
 \begin{subfigure}{1\textwidth}
   \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Tri-Grams.jpeg}
-  \label{fig:unaffiliated_tri-grams}
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Bi-Grams.jpeg}
+  \label{fig:monarchy_bi-grams}
 \end{subfigure}\vspace{-2.5em} % Reduce space between subfigures
 
-\begin{subfigure}{1\textwidth}
-  \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Four-Grams.jpeg}
-  \label{fig:unaffiliated_four-grams}
-\end{subfigure}
-\vspace{-3em}
-\caption{N-grams for Unaffiliated People. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their daily tweets. }
-\label{fig:unaffiliated_n-grams}
-\end{figure}
-
-
-\begin{figure}[h]
-\vspace{-5em} 
-\centering
 \begin{subfigure}{1\textwidth}
   \centering
   \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Bi-Grams.jpeg}
@@ -236,31 +217,19 @@ An intriguing observation emerges when studying post-petition word clouds and tr
   \label{fig:islamic_bi-grams}
 \end{subfigure}\vspace{-2.5em} % Reduce space between subfigures
 
-\begin{subfigure}{1\textwidth}
-  \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Tri-Grams.jpeg}
-  % \caption{Tri-grams for Islamic Republic}
-  \label{fig:islamic_tri-grams}
-\end{subfigure}\vspace{-2.5em} % Reduce space between subfigures
-
-\begin{subfigure}{1\textwidth}
-  \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Four-Grams.jpeg}
-  % \caption{Four-grams for Islamic Republic}
-  \label{fig:islamic_four-grams}
-\end{subfigure}
-\vspace{-3em}
-\caption{N-grams for Islamic Republic. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their tweets on a daily basis. }
-\label{fig:islamic_n-grams}
+\caption{Top Bi-grams for Unaffiliated People, Monarchy and Islamic Republic after Mahsa. The Y-axis represents the number of unique users utilizing the corresponding Bi-gram combination within their daily tweets. }
+\label{fig:bi_grams_after_mahsa}
 \end{figure}
+
 
 \begin{figure}[h]
 \vspace{-5em} 
 \centering
 \begin{subfigure}{1\textwidth}
   \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Bi-Grams.jpeg}
-  \label{fig:monarchy_bi-grams}
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Unaffiliated People_Tri-Grams.jpeg}
+  % \caption{Tri-grams for Islamic Republic}
+  \label{fig:islamic_tri-grams}
 \end{subfigure}\vspace{-2.5em} % Reduce space between subfigures
 
 \begin{subfigure}{1\textwidth}
@@ -271,17 +240,134 @@ An intriguing observation emerges when studying post-petition word clouds and tr
 
 \begin{subfigure}{1\textwidth}
   \centering
-  \includegraphics[width=1\textwidth]{sections/images/ngrams/Monarchy_Four-Grams.jpeg}
-  \label{fig:monarchy_four-grams}
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/Islamic Republic_Tri-Grams.jpeg}
+  % \caption{Tri-grams for Islamic Republic}
+  \label{fig:islamic_tri-grams}
+\end{subfigure}\vspace{-2.5em} % Reduce space between 
+
+
+\caption{Top 10 Tri-grams for Unaffiliated People, Monarchy and Islamic Republic after Mahsa. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their tweets on a daily basis. }
+\label{fig:tri-grams_after_mahsa}
+\end{figure}
+
+% Figure for Bi-Grams during 2022-09-21 to 2022-10-5
+\begin{figure}[h]
+\centering
+\vspace{-5em} 
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Unaffiliated People_Bi-Grams_2022-09-21_2022-10-5.jpeg}
+  \vspace{-2.5em}
+  % \caption{Unaffiliated People}
 \end{subfigure}
-\vspace{-3em}
-\caption{N-grams for Monarchy. The Y-axis represents the number of unique users utilizing the corresponding n-gram combination within their tweets on a daily basis. }
-\label{fig:monarchy_n-grams}
+
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Monarchy_Bi-Grams_2022-09-21_2022-10-5.jpeg}
+  % \caption{Monarchy}
+\end{subfigure}\vspace{-2.em}
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Islamic Republic_Bi-Grams_2022-09-21_2022-10-5.jpeg}
+  % \caption{Islamic Republic}
+\end{subfigure}
+% \vspace{-2.5em}
+
+
+\caption{Top 10 Bi-Grams from 2022-09-21 to 2022-10-5. The Y-axis represents the number of unique users using the Bi-Gram daily.}
+\label{fig:bi-grams_2022}
 \end{figure}
 
 
+% Figure for Tri-Grams during 2022-09-21 to 2022-10-5
+\begin{figure}[h]
+\centering
+\vspace{-5em} 
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Unaffiliated People_Tri-Grams_2022-09-21_2022-10-5.jpeg}
+  % \caption{Unaffiliated People}
+\end{subfigure}
+\vspace{-2.5em}
 
-\input{sections/tweets}
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Monarchy_Tri-Grams_2022-09-21_2022-10-5.jpeg}
+  % \caption{Monarchy}
+\end{subfigure}\vspace{-2.em}
+
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Islamic Republic_Tri-Grams_2022-09-21_2022-10-5.jpeg}
+  % \caption{Islamic Republic}
+\end{subfigure}
+% \vspace{-2.5em}
+
+
+\caption{Top 10 Tri-Grams from 2022-09-21 to 2022-10-05.  The Y-axis represents the number of unique users using the Bi-Gram daily.}
+\label{fig:tri-grams_2022}
+\end{figure}
+
+% Figure for Bi-Grams during 2023-01-15 to 2023-01-29
+\begin{figure}[h]
+\centering
+\vspace{-5em}
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Unaffiliated People_Bi-Grams_2023-01-15_2023-01-29.jpeg} \vspace{-2.5em}
+  % \caption{Unaffiliated People}
+\end{subfigure}
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Monarchy_Bi-Grams_2023-01-15_2023-01-29.jpeg}
+  % \caption{Monarchy}
+\end{subfigure}\vspace{-2.em}
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Islamic Republic_Bi-Grams_2023-01-15_2023-01-29.jpeg}
+  % \caption{Islamic Republic}
+\end{subfigure}
+\vspace{-2.5em}
+
+
+\caption{Top 10 Bi-Grams from 2023-01-15 to 2023-01-29.  The Y-axis represents the number of unique users using the Bi-Gram daily.}
+\label{fig:bi-grams_2023}
+\end{figure}
+
+% Figure for Tri-Grams during 2023-01-15 to 2023-01-29
+\begin{figure}[h]
+\centering
+\vspace{-5em} 
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Unaffiliated People_Tri-Grams_2023-01-15_2023-01-29.jpeg}
+  % \caption{Unaffiliated People}
+  \vspace{-2.5em}
+\end{subfigure}
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Monarchy_Tri-Grams_2023-01-15_2023-01-29.jpeg}
+  \caption{Monarchy}
+\end{subfigure}\vspace{-2.5em}
+
+
+\begin{subfigure}{1\textwidth}
+  \centering
+  \includegraphics[width=1\textwidth]{sections/images/ngrams/time/Islamic Republic_Tri-Grams_2023-01-15_2023-01-29.jpeg}
+  % \caption{Islamic Republic}
+\end{subfigure}
+% \vspace{-2.5em}
+
+
+\caption{Top 10 Tri-Grams for 2023-01-15 to 2023-01-29.  The Y-axis represents the number of unique users using the Bi-Gram daily.}
+\label{fig:tri-grams_2023}
+\end{figure}
+
+
 
 \include{sections/05_deadend}
 
