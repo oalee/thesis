@@ -222,82 +222,57 @@ Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatG
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories as defined by Piskorski et al. :  
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories and definitions: \cite{piskorski-etal-2023-semeval,martino2020survey}  
 
 \begin{itemize}
     \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
-
-         \begin{quote}
-        ``
-    \begin{itemize}
-        \item \textit{Name Calling or Labelling}: a form of argument in which loaded labels are directed at an individual, group, object or activity, typically in an insulting or demeaning way, but also using labels the target audience finds desirable.
-        \item \textit{Guilt by Association}: attacking the opponent or an activity by associating it with another group, activity, or concept that has sharp negative connotations for the target audience.
-        \item \textit{Casting Doubt}: questioning the character or the personal attributes of someone or something in order to question their general credibility or quality.
-        \item \textit{Appeal to Hypocrisy}: the target of the technique is attacked based on their reputation by charging them with hypocrisy/inconsistency.
-        \item \textit{Questioning the Reputation}: the target is attacked by making strong negative claims about it, focusing specially on undermining its character and moral stature rather than relying on an argument about the topic.
-    \end{itemize}
-  ''
-    \end{quote} 
+\begin{itemize}
+    \item \textit{Name Calling or Labelling}: Using specific labels to characterize an individual, group, object, or activity, often in a derogatory manner, but sometimes using terms the audience views positively.
+    \item \textit{Guilt by Association}: Criticizing someone or something by linking them with another group, action, or idea that is viewed negatively by the audience.
+    \item \textit{Casting Doubt}: Challenging the integrity or characteristics of a person or entity to cast suspicion on their overall trustworthiness or value.
+    \item \textit{Appeal to Hypocrisy}: Attacking the subject by highlighting their inconsistencies or hypocritical behavior.
+    \item \textit{Questioning the Reputation}: Targeting an entity by making negative assertions about them, particularly attacking their character and moral integrity, rather than focusing on the primary topic.
+\end{itemize}
 
     \item \textbf{Justification}: Comprises a statement and an explanation or appeal, where the latter justifies or supports the statement.
-    \begin{quote}
-   ``
-    \begin{itemize}
-        \item \textit{Flag Waiving}: justifying an idea by exhaling the pride of a group or highlighting the benefits for that specific group.
-        \item \textit{Appeal to Authority}: a weight is given to an argument, an idea or information by simply stating that a particular entity considered as an authority is the source of the information.
-        \item \textit{Appeal to Popularity}: a weight is given to an argument or idea by justifying it on the basis that allegedly “everybody” (or the large majority) agrees with it or “nobody” disagrees with it.
-        \item \textit{Appeal to Values}: a weight is given to an idea by linking it to values seen by the target audience as positive.
-        \item \textit{Appeal to Fear, Prejudice}: promotes or rejects an idea through the repulsion or fear of the audience towards this idea.
-    \end{itemize}
-  ''
-    \end{quote}
+   \begin{itemize}
+    \item \textit{Flag Waiving}: Evoking patriotism or identity, and endorsing a concept by emphasizing a group's pride or the benefits for that group.
+    \item \textit{Appeal to Authority}: Lending credence to a statement or idea by attributing it to a recognized authoritative figure or entity.
+    \item \textit{Appeal to Popularity}: Supporting an argument by claiming it is the popular view or that the majority holds this perspective.
+    \item \textit{Appeal to Values}: Giving importance to an idea by associating it with values cherished by the audience.
+    \item \textit{Appeal to Fear, Prejudice}: Advancing or rejecting a notion based on eliciting fear or prejudice in the audience.
+\end{itemize}
         
     \item \textbf{Simplification}: Excessively simplifies a problem, usually regarding the cause, consequence, or existence of choices.
     
-      \begin{quote}
-   ``
-    \begin{itemize}
-        \item \textit{Causal Oversimplification}: assuming a single cause or reason when there are actually multiple causes for an issue.
-        \item \textit{False Dilemma or No Choice}: a logical fallacy that presents only two options or sides when there are many options or sides. In extreme, the author tells the audience exactly what actions to take, eliminating any other possible choices.
-        \item \textit{Consequential Oversimplification}: is an assertion one is making of some “first” event/action leading to a domino-like chain of events that have some significant negative (positive) effects and consequences that appear to be ludicrous or unwarranted or with each step in the chain more and more improbable.
-    \end{itemize}
- ''
-    \end{quote}
+     \begin{itemize}
+    \item \textit{Causal Oversimplification}: Attributing a situation to a singular cause when multiple factors may be at play.
+    \item \textit{False Dilemma or No Choice}: Presenting only two possible options when more exist. At its peak, it prescribes a specific course of action, negating all alternatives.
+    \item \textit{Consequential Oversimplification}: Describing a chain reaction from an initial event that leads to increasingly unlikely outcomes, often in a dramatic manner.
+\end{itemize}
 
 
     \item \textbf{Distraction}: Diverts focus away from the main topic or argument to distract the reader.
 
-    \begin{quote}
-    ``
-    \begin{itemize}
-        \item \textit{Strawman}: consists in making an impression of refuting an argument of the opponent’s proposition, whereas the real subject of the argument was not addressed or refuted, but instead was replaced with a false one.
-        \item \textit{Red Herring}: consists in diverting the attention of the audience from the main topic being discussed, by introducing another topic, which is irrelevant.
-        \item \textit{Whataboutism}: a technique that attempts to discredit an opponent’s position by charging them with hypocrisy without directly disproving their argument.
-    \end{itemize}
-  ''
-    \end{quote}
+   \begin{itemize}
+    \item \textit{Strawman}: Creating a distorted version of an opponent's argument to easily refute it, while avoiding the actual issue.
+    \item \textit{Red Herring}: Introducing an unrelated or irrelevant topic to divert the audience's attention from the main discussion.
+    \item \textit{Whataboutism}: Challenging an opponent's stance by pointing out their perceived hypocrisy, without addressing their original argument.
+\end{itemize}
     \item \textbf{Call}: Not an argument, but encouragement to act or think in a particular way.
-       \begin{quote}
-    ``
-    \begin{itemize}
-        \item \textit{Slogans}: a brief and striking phrase, often acting like an emotional appeal, that may include labeling and stereotyping.
-        \item \textit{Conversation Killer}: words or phrases that discourage critical thought and meaningful discussion about a given topic.
-        \item \textit{Appeal to Time}: the argument is centred around the idea that time has come for a particular action.
-    \end{itemize}
-''
-    \end{quote}
+     \begin{itemize}
+    \item \textit{Slogans}: A memorable phrase, often with emotional resonance, that can include categorization or generalizations.
+    \item \textit{Conversation Killer}: Terms that stifle in-depth discussion or critical analysis on a subject.
+    \item \textit{Appeal to Time}: An argument built around the notion that the moment is right for a specific action or change.
+\end{itemize}
 
     \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
-   \begin{quote}
- ``
-    \begin{itemize}
-        \item \textit{Loaded Language}: use of specific words and phrases with strong emotional implications (either positive or negative) to influence and convince the audience that an argument is valid.
-        \item \textit{Obfuscation, Intentional Vagueness, Confusion}: use of words that are deliberately not clear, vague, or ambiguous so that the audience may have its own interpretations.
-        \item \textit{Exaggeration or Minimisation}: consists of either representing something in an excessive manner or making something seem less important or smaller than it really is.
-        \item \textit{Repetition}: the speaker uses the same phrase repeatedly with the hope that the repetition will lead to persuade the audience.
-    \end{itemize}
-  ''
-    \end{quote}
+   \begin{itemize}
+    \item \textit{Loaded Language}: Employing words with strong emotional connotations to sway audience opinion.
+    \item \textit{Obfuscation, Intentional Vagueness, Confusion}: Using intentionally unclear or ambiguous language, allowing for varied audience interpretations.
+    \item \textit{Exaggeration or Minimisation}: Amplifying or downplaying something beyond its actual scale or significance.
+    \item \textit{Repetition}: Reiterating a phrase or idea with the intent of instilling it in the audience's mind.
+\end{itemize}
 
         
 \end{itemize}
