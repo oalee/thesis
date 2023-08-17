@@ -124,74 +124,7 @@ Lastly, the work of Miller et al. \cite{miller2018explanation} emphasizes the im
 These techniques highlight the potential for using AI models to produce understandable and intuitive explanations of their predictions. They represent a step towards making AI models more transparent and accountable, aligning them with human cognition and ethical considerations.
 
 
-\subsection{Computational Propaganda}
-
-Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
-
-The rise of computational propaganda can be attributed to technological advances, particularly in social automation, machine learning, and artificial intelligence. These technologies make it possible to create and distribute persuasive messages on an unprecedented scale, thereby increasing the potential for manipulation and disruption in the political arena  \cite{woolley2017computational}.
-
-Social media platforms like Twitter and Facebook are prime environments for computational propaganda due to their broad reach and algorithmically driven content distribution. These platforms’ design often leads to echo chambers, where users are exposed mainly to opinions that align with their own, thus making them susceptible to misinformation and propaganda  \cite{woolley2017computational}.
-
-Computational propaganda is being used in a variety of contexts around the world. Examples include its use in influencing elections, manipulating public opinion during times of crisis, and spreading disinformation. The methods employed in computational propaganda are diverse and continually evolving, making it a challenging phenomenon to track and counteract \cite{woolley2017computational}.
-
-The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
-
-\paragraph{Problems of Computational Propaganda:}
-
-Computational propaganda introduces several critical
-problems and concerns:
-\begin{itemize}
-\item \textbf{Influence on Democratic Processes:} Computational propaganda's potential to manipulate public opinion and disseminate misinformation may affect the integrity of political discourse and democratic decision-making \cite{tucker2018social}.
-\item \textbf{Integrity of Information:} Automation in disseminating information can blur the distinction between genuine news and fabricated content, possibly eroding trust in media sources \cite{allcott2017social}.
-\item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2018republic}.
-\end{itemize}
-
-\paragraph{Challenges in Addressing Computational Propaganda}
-
- 
-\begin{itemize}
-
-\item \textbf{Multimodal Mode}:
-Propaganda is not limited to textual information. Images, videos, and speech often carry more potent messages. The challenge lies in how to integrate these modalities effectively for analysis. Cross-modal information understanding has seen some research, but applying this understanding to detect propaganda remains underexplored. Developing algorithms capable of synthesizing and interpreting such diverse data sources is a critical and unresolved challenge \cite{martino2020survey}.
-
-
-\item \textbf{Explainability}: The explainability of a system, especially in controversial decisions like banning accounts or post removal, is crucial for its societal acceptance. Many current approaches leverage deep learning, known for its lack of transparency. Creating models that provide explainable and justifiable decisions without sacrificing effectiveness is a pressing need \cite{martino2020survey}.
-
-
-\item \textbf{Automated Propaganda Generation and Neural Language Models}:
-Modern language models can manipulate text output and even transfer styles between domains. These capabilities mean that automatically-generated propaganda, indistinguishable from human-created content, may soon become prevalent. The challenge is to develop detection methods that can keep pace with these evolving synthetic techniques \cite{martino2020survey}.
-
-\item \textbf{Understanding Strategy and Goals of Propaganda Campaigns}:
-While there has been significant progress in detecting and classifying propaganda campaigns, much less has been done to comprehend the underlying strategies and goals of propaganda campaigns. Understanding these aspects is not only essential for a more profound insight into how propaganda functions but also for developing targeted interventions and countermeasures. Without grasping the overarching objectives, merely detecting individual instances may fall short of addressing the problem comprehensively. This challenge calls for a broader, interdisciplinary approach that synergizes efforts in both detection and strategic understanding of propaganda. The current research landscape in this area is fragmented, and cohesive methodologies for analyzing strategies are largely unsolved \cite{ martino2020survey}.
-
-\item \textbf{Generalization and Dataset Limitations}: Many detectors are evaluated on specific datasets, limiting their broader applicability. Future work must focus on curating large, diverse datasets to test generalizability \cite{martino2020survey}.
-
-\item \textbf{Ethical Considerations in User Data}: Privacy and ethical concerns can limit data availability, posing challenges in implementing robust privacy-preserving mechanisms \cite{martino2020survey}.
-
-
-\item \textbf{Labeling and Bias in Annotation}: The hidden nature of sources and purposes complicates the task of identifying intent in propaganda, demanding intricate analysis and judgment \cite{jowett2018propaganda}. Subjectivity in labeling can introduce biases, and evolving propaganda techniques impede static definitions and consistent categorization \cite{martino2020survey}.
-
-
-\item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{martino2020survey}.
-
-\item \textbf{Platform Regulation}:
-As of 2023, major platforms such as Twitter have halted their Academic API, introducing significant barriers to research on social media. Such changes in data accessibility have implications not only for computational propaganda research but also for the reproducibility of past studies, considering these platforms are central to the largely unregulated spread of propaganda\footnote{"Twitter is making researchers delete data it gave them unless they pay \$42,000". “The changes to the Twitter API are having catastrophic effects on our research into the spread of disinformation and its harms, the manipulation of social media, and the vulnerability of people and platforms to online abuse,” said Filippo Menczer, director of the Observatory on Social Media at Indiana University. \\ Independent, May 25, 2023. \url{https://inews.co.uk/news/twitter-researchers-delete-data-unless-pay-2364535}}. On the other hand, the European Union's Digital Services Act (DSA) represents a step forward in addressing platform accountability and transparency. It mandates a more structured and open approach to content moderation and data sharing.
-
-\end{itemize}
-
-\subsection{Related Work In Textual Analysis Perspective}
-
-
-\paragraph{Early Efforts}
-Early computational studies, such as Rashkin et al. \cite{rashkin2017truth}, addressed propaganda detection at the document level. Their approach classified texts into four categories: trusted, satire, hoax, and propaganda using distant supervision. Expanding on this, Barrón-Cedeno et al.\cite{barron2019proppy} investigated writing styles and readability as metrics to discern propaganda from non-propaganda. Their results indicated that enhanced representations combined with distant supervision can determine the source of an article effectively.
-
-\paragraph{Detailed Propaganda Analysis}
-Da San Martino et al. \cite{EMNLP19DaSanMartino} introduced a detailed approach by developing a dataset annotated with 18 propaganda techniques. Their methodology divided the tasks into detection and classification of technique spans, with the application of a multi-granular gated deep neural network. This dataset facilitated further research, leading to the Prta system's release \cite{da2020prta}, methods to address transformer limitations in propaganda detection \cite{chernyavskiy2021transformers}, and initial investigations into interpretable propaganda detection \cite{yu2021interpretable}.
-
-\paragraph{Shared Tasks in Propaganda Detection}
-The EMNLP-IJCNLP 2019 conference organized a shared task on Fine-Grained Propaganda Detection, emphasizing Sentence Level Classification (SLC) and Fragment Level Classification (FLC). The adopted methodologies incorporated ensemble attention neural networks utilizing BERT, tailored BERT models, and hybrid approaches integrating XGboost, BiLSTM, and BERT \cite{da-san-martino-etal-2019-findings}. Subsequent shared tasks, such as SemEval-2020's Task 11 and SemEval-2021's Task 6, furthered this research, with the latter emphasizing both text and image propaganda detection \cite{da-san-martino-etal-2020-semeval}. The WANLP’2022 task concentrated on Arabic tweets \cite{refaee-etal-2022-arabem}. These tasks showcased advancements in strategies like the use of pre-trained models, ensemble techniques, transfer learning, and data augmentation. Notably, SemEval-2023's Task 3 \cite{piskorski-etal-2023-semeval} expanded the scope to multilingual detection across various article genres.
-
- 
+ \subsection{Related Work in Explainable Propaganda Detection}
 
 \paragraph{Linguistic and Game-Theoretic Approach to Propaganda Detection}
 Barfar \cite{barfar2022linguistic} leveraged SHAP from cooperative game theory to interpret the decisions made by the LightGBM gradient boosting decision tree algorithm. The interpretation was framed around the idea of a cooperative game where each linguistic feature was treated as a player collaborating in the game.
@@ -219,7 +152,9 @@ Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatG
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques, which can be grouped into the following categories and definitions: \cite{piskorski-etal-2023-semeval,martino2020survey}  
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda. The distinguishing factor frequently resides in the intent and methods utilized.
+
+Below are some of the categorized persuasion techniques \cite{piskorski-etal-2023-semeval,martino2020survey}:
 
 \begin{itemize}
     \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
@@ -398,7 +333,7 @@ Task:
 In the JSON structure, the `labels' key had priority, reflecting its primary role in the classification task. 
 
 \paragraph{Downsampling of Datasets}
-Addressing class imbalances in multi-lingual, multi-label datasets is especially challenging \cite{he2009learning}. Striking a perfect balance in such contexts is intricate. Given these complexities, a straightforward multi-class random downsampling approach was employed. Entries from each class were randomly selected to match the count of the least populous class. While this method brings each class closer to the size of the smallest one, it does not ensure an absolute balance across all classes. 
+Addressing class imbalances in multi-lingual, multi-label datasets is especially challenging \cite{he2009learning}. Given these complexities, a straightforward multi-class random downsampling approach was employed. Entries from each class were randomly selected to match the count of the least populous class. While this method brings each class closer to the size of the smallest one, it does not ensure an absolute balance across all classes. 
 
 \subsection{Experimental Setting}
 The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. The context length of 1024 tokens was chosen for training efficiency as each individual input and output paragraph in the training set is less than 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
