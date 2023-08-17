@@ -1,4 +1,4 @@
-\chapter{Explaining Propaganda Techniques With LLMs}
+\chapter{Explaining Persuasion Techniques With LLMs}
 \label{sec:ptc}
 
 
@@ -142,17 +142,30 @@ Yu et al. \cite{yu2021interpretable} proposed a method to detect propaganda tech
 
 Central to the interpretability of their approach is a covariance matrix that maps the correlation between these features and 18 recognized propaganda techniques. This method offers a clear view of the relationships, allowing a quick determination of features strongly correlated with specific propaganda techniques. It explains why a particular sentence or article is flagged as propagandistic. When a sentence displays high values for features closely associated with a specific propaganda technique, it gives a reason for its classification. For instance, if the "Sentiment" feature (\(f_{\text{stn}}\)) has high covariance with the "Loaded Language" technique, it indicates that sentences with strong sentiment are likely to be using the "Loaded Language" technique, and this feature can interpret the model's decision of detecting this technique.
 
-\subsection{Related Work in Automatic Generated Explanations}
+\subsection{Related Work in AI Generated Explanations}
 
 \paragraph{Annotation Enhancement with GPT-Generated Explanations}
-Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatGPT explanations during the annotation process. Their experiments showed a notable increase in inter-annotator agreement metrics, with a 17.20\% in absolute agreement. They also observed a 3.45\% improvement in detecting disclosed sponsored posts. Despite these positive outcomes, potential biases introduced by explanations were recognized as limitations.
+Bertaglia et al.'s study \cite{bertaglia2023closing} highlights the potential of using AI-generated explanations, particularly from ChatGPT, to enhance the annotation process, especially in the context of influencer marketing regulations. Recognizing the increasing global emphasis on transparency in influencer marketing, the study leverages AI capabilities to meet the challenges posed by the vastness of the influencer market.
+
+The primary concern in automating the detection of sponsored content is the inconsistency in human data annotations. Low inter-annotator agreement can diminish the reliability of the models trained on this data. Bertaglia et al. proposed the incorporation of ChatGPT in the annotation process to furnish annotators with relevant features and concise explanations. This approach showcased a consistent improvement in inter-annotator agreement and the accuracy of annotations, as validated by their experiments.
+
+From the their findings, two primary observations stands out:
+
+\begin{enumerate}
+    \item \textbf{Annotation Quality Improvement}:  The inclusion of explanations led to a notable increase in inter-annotator agreement metrics with a 17.20\% in absolute agreement and a 3.45\% improvement in detecting disclosed sponsored posts. This suggests that the introduction of AI-backed explanations not only facilitates more accurate identification of sponsored content but also stabilizes the annotation process, reducing variability between annotators.
+    \item \textbf{Positive User Experience}: Feedback from annotators reflected a generally positive experience. Most found the explanations to be both helpful and accurate, which in turn bolstered their confidence in making decisions. The consistent and dependable nature of these explanations can be instrumental in refining the data labelling process and supporting decision-making in contexts where regulatory compliance is essential.
+\end{enumerate}
+   
+    
+
+However, despite its promising results, the study did acknowledge certain limitations. A primary concern is the potential for bias introduced by the explanations. If annotators disproportionately rely on specific cues presented by ChatGPT, it might inadvertently shape their annotations in a particular direction. For instance, the group that utilized both the traditional annotation setting and the ChatGPT-augmented setting displayed a significant alignment with GPT predictions compared to the proportion of detected sponsored posts. This could suggest an undue influence of the AI on human annotators.
 
 \section{Dataset}
 
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda. The distinguishing factor frequently resides in the intent and methods utilized.
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda. The distinguishing factor frequently resides in the intent.
 
 Below are some of the categorized persuasion techniques \cite{piskorski-etal-2023-semeval,martino2020survey}:
 

@@ -1,4 +1,4 @@
-\chapter{Computational Propaganda}
+\chapter{Background on Computational Propaganda}
 
 % \subsection{Computational Propaganda}
 
@@ -12,7 +12,7 @@ Computational propaganda is being used in a variety of contexts around the world
 
 The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
 
-\section{Problems of Computational Propaganda:}
+\section{Problems of Computational Propaganda}
 
 Computational propaganda introduces several critical
 problems and concerns:
@@ -51,7 +51,8 @@ While there has been significant progress in detecting and classifying propagand
 \item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{martino2020survey}.
 
 \item \textbf{Platform Regulation}:
-As of 2023, major platforms such as Twitter have halted their Academic API, introducing significant barriers to research on social media. Such changes in data accessibility have implications not only for computational propaganda research but also for the reproducibility of past studies, considering these platforms are central to the largely unregulated spread of propaganda\footnote{"Twitter is making researchers delete data it gave them unless they pay \$42,000". “The changes to the Twitter API are having catastrophic effects on our research into the spread of disinformation and its harms, the manipulation of social media, and the vulnerability of people and platforms to online abuse,” said Filippo Menczer, director of the Observatory on Social Media at Indiana University. \\ Independent, May 25, 2023. \url{https://inews.co.uk/news/twitter-researchers-delete-data-unless-pay-2364535}}. On the other hand, the European Union's Digital Services Act (DSA) represents a step forward in addressing platform accountability and transparency. It mandates a more structured and open approach to content moderation and data sharing.
+As of 2023, major platforms such as Twitter have halted their Academic API, introducing significant barriers to research on social media. Such changes in data accessibility have implications not only for computational propaganda research but also for the reproducibility of past studies, considering these platforms are central to the largely unregulated spread of propaganda\footnote{ “The changes to the Twitter API are having catastrophic effects on our research into the spread of disinformation and its harms, the manipulation of social media, and the vulnerability of people and platforms to online abuse,” said Filippo Menczer, director of the Observatory on Social Media at Indiana University. \\ 
+"Twitter is making researchers delete data it gave them unless they pay \$42,000", Independent, May 25, 2023. \url{https://inews.co.uk/news/twitter-researchers-delete-data-unless-pay-2364535}}. On the other hand, the European Union's Digital Services Act (DSA) represents a step forward in addressing platform accountability and transparency. It mandates a more structured and open approach to content moderation and data sharing.
 
 \end{itemize}
 
@@ -80,7 +81,7 @@ Initially detecting malicious coordination focused on classifying individual nod
 \paragraph{Evolving Challenges}
 The preliminary success of these methodologies was soon overshadowed by intrinsic challenges. Foremost among these was the dependency on accurate training datasets. More often than not, genuine datasets were unattainable, leading to an over-reliance on human annotators. This was problematic due to the absence of a universally accepted definition of "malicious accounts" \cite{grimme2017social}, compounded by the inherent biases and difficulties human annotators face in identifying sophisticated malicious entities \cite{cresci2017paradigm}.
 
-The evolution of \textit{Botometer} is a prime example of the adaptive nature of computational propaganda detection. Initially released as BotOrNot\cite{davis2016botornot}, it has undergone several refinements to become Botometer V4\cite{sayyadiharikandeh2020detection}, its current iteration. This evolution highlights the dynamic challenges of combating computational propaganda. Botometer V1 (BotOrNot) relied on limited features and models to detect a user's "bot-like" behavior. However, as malicious actors became more sophisticated, Botometer had evolved as well. V2 \cite{varol2017online} introduced a more comprehensive feature and training set and leveraged Random Forest classifiers. The advent of Botometer V3 \cite{yang2019arming} incorporated deep learning, significantly boosting its accuracy and detection capabilities. By the time V4 was launched, it employed an ensemble of machine learning algorithms and assimilated a vast range of training sets and engineered features reflecting user content, sentiment, network patterns, and temporal behaviors. \cite{yang2022botometer}
+The evolution of \textit{Botometer} is a prime example of the adaptive nature of computational propaganda detection. Initially released as BotOrNot\cite{davis2016botornot}, it has undergone several refinements to become Botometer V4\cite{sayyadiharikandeh2020detection}, its current iteration. This evolution highlights the dynamic challenges of combating computational propaganda. Botometer V1 (BotOrNot) relied on limited features and models to detect a user's "bot-like" behavior. However, as malicious actors became more sophisticated, Botometer had evolved as well. V2 \cite{varol2017online} introduced a more comprehensive feature and training set and leveraged Random Forest classifiers. The advent of Botometer V3 \cite{yang2019arming} incorporated deep learning, significantly boosting its accuracy and detection capabilities. By the time V4 was launched, it employed an ensemble of machine learning algorithms and assimilated a vast range of training sets and engineered features reflecting user content, sentiment, network patterns, and temporal behaviors \cite{yang2022botometer}. 
 % In addition, the bad actors began to employ advanced AI tools for text generation (e.g., GPT and LLaMA) and image creation (e.g., GANs and Diffusion Models), thus enhancing their deception capabilities \cite{martino2020survey}. 
 
 \paragraph{Modern Approaches}

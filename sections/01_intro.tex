@@ -2,7 +2,6 @@
 
 % \section{Notes}
 
-
 % \texbf{Anda to do on 24 July:}
 % \begin{enumerate}
 %     \item read and send feedback on Section~\ref{sec:methodology}. (table of hashtags is at the end on Table~\ref{table:hashtagscontinuedIslamicRepublic} and around.
@@ -105,9 +104,7 @@ Social media platforms are key players in global communication, activism, and in
 
 
 
-\section{Problem Statement}
-
-While social media platforms have emerged as dominant channels for global communication, their vulnerability to the dissemination of propaganda remains a pressing concern. The mechanisms and strategies behind this digital propagation are not fully understood \cite{martino2020survey}, and the integration of advanced AI tools, such as Large Language Models, can compound the problem. The challenge is to discern and decode these evolving propaganda techniques in real time and within the vast datasets inherent to social media platforms. This research seeks to bridge this gap by focusing on the detection and analysis mechanisms of propaganda on social media, particularly within the Women Life Freedom in the Iranian Twittersphere.
+% \section{Problem Statement}
 
 
 
@@ -123,10 +120,54 @@ The advancement of AI, specifically the development of LLMs and data science met
 
 \section{Research Questions}
 
-This research aims to answer the following research questions:
+While social media platforms have emerged as dominant channels for global communication, their vulnerability to the dissemination of propaganda remains a pressing concern. The mechanisms and strategies behind this digital propagation are not fully understood \cite{martino2020survey}, and the integration of advanced AI tools, such as LLMs, can compound the problem. The challenge is to discern and decode these evolving propaganda techniques in real time and within the vast datasets inherent to social media platforms. This research seeks to bridge this gap by focusing on the detection and analysis mechanisms of propaganda on social media, particularly within the Women Life Freedom in the Iranian Twittersphere, and investigate the use of LLMs to address online propaganda.
 
-\begin{enumerate}
-    \item Can we use large language models to address computational propaganda?
-    \item Who are the key propaganda networks in Iranian Tweetsphere, and how can we identify them?
-    \item What propaganda techniques do these networks employ, and how and when have they managed to pervasive public discourse?
-\end{enumerate}
+
+This research aims to answer the following research questions:
+% \ignore{
+% \begin{enumerate}
+%     \item Can we use large language models to address computational propaganda?
+%     \item Who are the key propaganda networks in Iranian Tweetsphere, and how can we identify them?
+%     \item What propaganda techniques do these networks employ, and how and when have they managed to pervasive public discourse?
+% \end{enumerate}
+% }
+
+
+\begin{itemize}
+\item Who are the ideological groupings active on Twitter in the wake of the Mahsa Amini/Women.Life.Freedom movement?
+\item How do these ideologically conflicting groupings use the hashtags related to the movement?
+\item What are the dominant propaganda strategies these groupings use over time, and what are the successful strategies in redirecting public discourse? 
+\item While chatGPT-like tools can contribute to the online manipulation by lowering the cost of creating content, how can we leverage it for the good?
+
+\end{itemize}
+
+
+This thesis makes the following contributions: 
+        \begin{enumerate}
+
+            \item We propose an algorithm to assign ideological affiliation based on a small set of Twitter hashtags identified/labeled by an unsupervised clustering methodology.
+            \item We applied this technique in the context of the Women Life Freedom movement discussion on Iranian Tweetersphere
+            \item We discovered 3 main political ideological communities in Iran, we discovered hashtags each community is using to promote their ideology and we discovered some of these hashtags maps to propaganda techniques well-established in academia. While ideologically opposite, these groupings are using the same hashtags to push their agendas.
+
+            \begin{enumerate}
+                \item All groups use Mahsa Amini hashtags (different variations)
+                \item Manipulative misspelling of hashtag to dilute the movement's online presence and exploit the auto-suggestion algorithm. 
+                \item Confirm Kermani's finding on Mahsa Amini hashtag variations introduced by I.R
+                \item We observe that after Mahsa Amini's death, hashtags in all these three communities change to more radical.
+                \item Women.Life.Freedom is used by M in top 20 hashtags, used less by IR, especially to denigrate the movement, and is not used by MEK. (perhaps rephrase to not used in top 20).
+                \item MEK and M are using hashtags with the names of the victims to incite emotions via use of propaganda techniques (such as Loaded Language), while IR is not.
+                \item We observed that each community employs different combinations of propaganda techniques:  \ainote{is this true? Even if all are employing the same strategies is a good story to tell. Enumerate the most common strategies used.}
+            \end{enumerate}
+            
+            \item we propose a methodology for finding dominant topics and trend analysis of discourse over a period of time using N-grams.
+            \begin{enumerate}
+                \item We show that Monarchy affiliated users insert M.H.P that spreads with Sherwin Hajipour's Grammy award-winning song, composed of tweets. We show that the initial disseminator of M.H.P uses Guilt By Association propaganda technique by connecting Women Life Freedom to communism and suggests its 'incomplete' without 'Men Homeland Prosperity'.
+                \item 
+                We show that Reza Pahlavi became the most frequently used Bi-Gram in People's topics of discussion for seven weeks after the launch of an attorneyship campaign on change.org and in the first week, people's topic of discussion, reflect the monarchy's most frequently used propaganda terms and techniques in their discussions, namely appeal to fear and appeal to values by separationism and territorial integrity 
+            \end{enumerate}
+
+            
+            \item We can employ large language models to counterattack computational propaganda by training them to identify and explain propaganda techniques ---possibility finding targets we show this as a proof of concept on a small dataset
+            
+        \end{enumerate}
+
