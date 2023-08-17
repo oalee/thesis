@@ -151,7 +151,7 @@ problems and concerns:
  
 \begin{itemize}
 
-\item \textbf{Multimodal Analysis}:
+\item \textbf{Multimodal Mode}:
 Propaganda is not limited to textual information. Images, videos, and speech often carry more potent messages. The challenge lies in how to integrate these modalities effectively for analysis. Cross-modal information understanding has seen some research, but applying this understanding to detect propaganda remains underexplored. Developing algorithms capable of synthesizing and interpreting such diverse data sources is a critical and unresolved challenge \cite{martino2020survey}.
 
 
@@ -175,11 +175,11 @@ While there has been significant progress in detecting and classifying propagand
 \item \textbf{Adaptation by Propagandists}: The propagandists' constant tactic evolution requires continuous research and innovation to maintain detection effectiveness \cite{martino2020survey}.
 
 \item \textbf{Platform Regulation}:
-As of 2023, major platforms like Twitter and Reddit have halted their Academic APIs, introducing significant barriers to research on social media. Such changes in data accessibility can cripple computational propaganda research, as these platforms house the dissemination of propaganda practically unregulated. Furthermore, platform regulations are often not formulated with academic and research considerations. For instance, platforms enforcing policies that mandate researchers to delete data upon user request can unintentionally abet propagandists. By merely requesting their data be removed, propagandists can shield themselves from scrutiny and hamper the transparency and reproducibility inherent in open science practices. These regulatory challenges underscore the need for a more collaborative approach between platforms and the academic community, emphasizing the significance of unimpeded research while respecting user privacy and rights.
+As of 2023, major platforms such as Twitter have halted their Academic API, introducing significant barriers to research on social media. Such changes in data accessibility have implications not only for computational propaganda research but also for the reproducibility of past studies, considering these platforms are central to the largely unregulated spread of propaganda\footnote{"Twitter is making researchers delete data it gave them unless they pay \$42,000". “The changes to the Twitter API are having catastrophic effects on our research into the spread of disinformation and its harms, the manipulation of social media, and the vulnerability of people and platforms to online abuse,” said Filippo Menczer, director of the Observatory on Social Media at Indiana University. \\ Independent, May 25, 2023. \url{https://inews.co.uk/news/twitter-researchers-delete-data-unless-pay-2364535}}. On the other hand, the European Union's Digital Services Act (DSA) represents a step forward in addressing platform accountability and transparency. It mandates a more structured and open approach to content moderation and data sharing.
 
 \end{itemize}
 
-\subsection{Related Work}
+\subsection{Related Work In Textual Analysis Perspective}
 
 
 \paragraph{Early Efforts}
@@ -191,19 +191,14 @@ Da San Martino et al. \cite{EMNLP19DaSanMartino} introduced a detailed approach 
 \paragraph{Shared Tasks in Propaganda Detection}
 The EMNLP-IJCNLP 2019 conference organized a shared task on Fine-Grained Propaganda Detection, emphasizing Sentence Level Classification (SLC) and Fragment Level Classification (FLC). The adopted methodologies incorporated ensemble attention neural networks utilizing BERT, tailored BERT models, and hybrid approaches integrating XGboost, BiLSTM, and BERT \cite{da-san-martino-etal-2019-findings}. Subsequent shared tasks, such as SemEval-2020's Task 11 and SemEval-2021's Task 6, furthered this research, with the latter emphasizing both text and image propaganda detection \cite{da-san-martino-etal-2020-semeval}. The WANLP’2022 task concentrated on Arabic tweets \cite{refaee-etal-2022-arabem}. These tasks showcased advancements in strategies like the use of pre-trained models, ensemble techniques, transfer learning, and data augmentation. Notably, SemEval-2023's Task 3 \cite{piskorski-etal-2023-semeval} expanded the scope to multilingual detection across various article genres.
 
-% \paragraph{Explainable Propaganda Detection}
-% Explainable propaganda detection represents an emerging direction in the field, focusing on identifying the presence of propaganda and elucidating the underlying techniques and mechanisms. Recent work has started combining traditional classification models with interpretability methods to reveal insights into specific propaganda techniques employed within a text. 
+ 
 
 \paragraph{Linguistic and Game-Theoretic Approach to Propaganda Detection}
 Barfar \cite{barfar2022linguistic} leveraged SHAP from cooperative game theory to interpret the decisions made by the LightGBM gradient boosting decision tree algorithm. The interpretation was framed around the idea of a cooperative game where each linguistic feature was treated as a player collaborating in the game.
 The Shapley value assigned a value to each feature (or player) based on its contribution to the prediction. Specifically, it calculated how much a particular feature, when added to different subsets of features, changes the prediction score. This gave a quantifiable measure of the importance of each feature in the overall prediction.
 
 The interpretability arises from the ability to break down the prediction into the sum of contributions from individual features. By isolating the impact of each feature, the Shapley value helped elucidate how different linguistic aspects of an article contribute to its classification as propaganda. This granular understanding provides insights into what specific characteristics of the text are most indicative of propaganda, translating the complex decision-making process of the model into terms that can be understood and analyzed.
-% The Shapley value assigned a value to each feature (or player) based on its contribution to the prediction. Specifically, it calculated how much a particular feature, when added to different subsets of features, changes the prediction score. This gave a quantifiable measure of the importance of each feature in the overall prediction.
-
-% The interpretability arises from the ability to break down the prediction into the sum of contributions from individual features. By isolating the impact of each feature, the Shapley value helped elucidate how different linguistic aspects of an article contribute to its classification as propaganda. This granular understanding provides insights into what specific characteristics of the text are most indicative of propaganda, translating the complex decision-making process of the model into terms that can be understood and analyzed.
-
-
+ 
 \paragraph{Interpretable Propaganda Detection Using Semantic and Syntactic Features}
 Yu et al. \cite{yu2021interpretable} proposed a method to detect propaganda techniques in sentences by leveraging a combination of semantical, syntactical, and structural features. The method combines:
 \begin{itemize}
@@ -213,6 +208,8 @@ Yu et al. \cite{yu2021interpretable} proposed a method to detect propaganda tech
 \end{itemize}
 
 Central to the interpretability of their approach is a covariance matrix that maps the correlation between these features and 18 recognized propaganda techniques. This method offers a clear view of the relationships, allowing a quick determination of features strongly correlated with specific propaganda techniques. It explains why a particular sentence or article is flagged as propagandistic. When a sentence displays high values for features closely associated with a specific propaganda technique, it gives a reason for its classification. For instance, if the "Sentiment" feature (\(f_{\text{stn}}\)) has high covariance with the "Loaded Language" technique, it indicates that sentences with strong sentiment are likely to be using the "Loaded Language" technique, and this feature can interpret the model's decision of detecting this technique.
+
+\subsection{Related Work in Automatic Generated Explanations}
 
 \paragraph{Annotation Enhancement with GPT-Generated Explanations}
 Bertaglia et al. \cite{bertaglia2023closing} explored the effects of using ChatGPT explanations during the annotation process. Their experiments showed a notable increase in inter-annotator agreement metrics, with a 17.20\% in absolute agreement. They also observed a 3.45\% improvement in detecting disclosed sponsored posts. Despite these positive outcomes, potential biases introduced by explanations were recognized as limitations.
