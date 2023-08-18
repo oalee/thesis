@@ -1,6 +1,22 @@
 
-\section{Dataset}
+\chapter{Dataset}
 
+The rapid digitization and growth of social media platforms have facilitated the emergence of various socio-political movements worldwide. Among these platforms, Twitter stands out due to its microblogging nature, enabling users to express opinions, mobilize support, and document live events. The Women Life Freedom movement, which burgeoned in Iran, is one such example of how socio-political sentiments manifest on digital platforms. This chapter delves into the dataset compiled from Twitter, capturing tweets related to this movement. It presents a comprehensive understanding of the data collection methodology, the reasoning behind choosing specific search queries, and an overview of the results that provide a snapshot of the movement's digital footprint.
+
+\section{Methdology}
+
+
+This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape\footnote{\url{https://github.com/JustAnotherArchivist/snscrape}}, a Python library that scrapes Twitter data without the need for API access. This approach was chosen because Twitter recently discontinued its Academic API, which previously allowed researchers to access historical and real-time Twitter data. 
+
+
+For data collection, tweets containing specific Persian-language search queries were scraped to identify a relevant subset of Twitter users engaged in or affected by the movement. The search queries are ``\textpersian{زن زندگی آزادی}" (translated as “Women Life Freedom”), ``\textpersian{ مرد میهن آبادی }'' (translated as “Men Homeland Prosperity”), and ``\textpersian{مهسا امینی}'' (“Mahsa Amini”). These queries were employed as they are emblematic of the lexicon recurrently used in discussions and propaganda pertinent to the movement. From March 24, 2023, to April 1, 2023, these specific search queries were used to scrape tweets. During this period, any tweets posted after September 2022 that contained these queries were downloaded. This scraping process resulted in identifying a pool of 464,712 users. The complete tweets of these users were collected between the 1st of April to the 17th of April, 2023.  
+Subsequently, the dataset contains posts from September 25, 2006, to April 17, 2023. 
+
+The rationale behind selecting these specific queries for gathering a user pool is based on the understanding that these terms are integral to the discourse surrounding the Women.Life.Freedom movement and are employed by a diverse array of Twitter users. Notably, while activists and supporters of the movement use these terms, they are also employed by other entities, such as state-associated propagandists and various political factions. These groups often use these terms to interact with, influence, or respond to the movement. By using these terms as queries, the data collection process can capture a representative pool of Twitter users actively engaging with the movement or its themes, either in support or otherwise. This enables the study to include a wide spectrum of perspectives and dynamics that reflect the complex environment in which the Women.Life.Freedom movement operates.
+
+Unfortunately, the dataset could not be updated beyond April 2023 as snscrape also ceased functioning. Furthermore, due to the limitations of snscrape and the unavailability of Twitter's Academic API, the follower, retweets, and like data could not be collected. This represents a significant limitation in the data collection process, affecting the ability to fully understand the dissemination of information and the structure of interactions among the Twitter users involved in the movement.
+
+\section{Result}
 
  
 

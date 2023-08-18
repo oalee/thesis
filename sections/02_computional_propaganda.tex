@@ -1,6 +1,58 @@
-\chapter{Background on Computational Propaganda}
+\chapter{Computational Propaganda: Technologies, Challenges, and Countermeasures}
 
-% \subsection{Computational Propaganda}
+This chapter delves into computational propaganda, which uses algorithms and automation to manipulate public opinion. It examines historical propaganda techniques and the challenges of detecting and countering this digital manipulation. The text explores two main detection perspectives: analyzing the content and analyzing network behavior. The future outlook suggests an integrated approach combining both perspectives, addressing multimedia propaganda, and fostering public awareness.
+
+\section{Propaganda and its Techniques}
+Propaganda exhibits various characteristics, prominently its persuasive function, a vast target audience, representation of a certain group's agenda, and the employment of either faulty reasoning or emotional appeals \cite{miller1939}. Originating in the 17th century, the term "propaganda" was initially affiliated with promoting the Catholic faith in the New World \cite{jowett2012}. However, it soon garnered a negative connotation, extending its meaning to oppose Protestantism. A definition by the Institute for Propaganda Analysis \cite{institute1938detect} positions propaganda as \begin{quote}
+    Expression of opinion or action by individuals or groups deliberately designed to influence opinions or actions of other individuals or groups concerning predetermined ends.
+\end{quote} Bolsover and Howard \cite{bolsover2017computational} dissect this definition, spotlighting its emphasis on intentional opinion manipulation. While propaganda is an expansive concept, it primarily influences opinions through myriad rhetorical and psychological techniques \cite{da-san-martino-etal-2020-semeval}. Although the definition of propaganda has a consensus in literature, the techniques—and their precise definitions—witness variance across scholars \cite{torok2015}. For instance, while Miller \cite{miller1939} identifies seven techniques, Weston \cite{weston2018} lists 24. Da San Martino et al. \cite{da-san-martino-etal-2020-semeval} compiled a refined list of techniques; the techniques are as follows:
+
+\begin{itemize}
+    \item \textbf{Loaded language}: Employing words or phrases with strong emotional implications, either positive or negative, to sway an audience \cite{weston2018}.
+    
+    \item \textbf{Name calling or labeling}: Designating a target of propaganda with terms that evoke strong emotions, be they negative (e.g., fear, hatred) or positive (e.g., love, admiration) \cite{miller1939}.
+    
+    \item \textbf{Repetition}: Continuously echoing the same message so that the audience will eventually accept it \cite{torok2015,miller1939}.
+    
+    \item \textbf{Exaggeration or minimization}: This technique can take two forms. Exaggeration involves excessively portraying something, magnifying its qualities to make it appear larger, better, or worse than it truly is. Minimization, on the other hand, involves diminishing something's importance or size, making it seem less significant or smaller than its actual magnitude. \cite{jowett2012}.
+    
+    \item \textbf{Doubt}: A technique where the credibility of a person or a piece of information is questioned, casting uncertainty and doubt. \cite{da-san-martino-etal-2020-semeval}.
+    
+    \item \textbf{Appeal to fear/prejudice}: This involves building support for a particular viewpoint by creating anxiety, fear, or panic in the audience. The fear invoked may be towards an alternative perspective or idea, possibly grounded in pre-existing biases or judgments \cite{da-san-martino-etal-2020-semeval}.
+    
+    \item \textbf{Flag-waving}: A technique that leverages strong sentiments related to nationalism, race, gender, political preference, or other group affiliations to endorse or rationalize a specific action or ideology \cite{hobbs2014teaching}.
+    
+    \item \textbf{Causal oversimplification}: A method that simplistically attributes an issue to just one cause when, in reality, there are several underlying reasons \cite{da-san-martino-etal-2020-semeval}. 
+    
+    \item \textbf{Slogans}: These are concise and memorable phrases that often encompass labeling and stereotyping. Slogans tend to serve as emotional appeals. \cite{dan2015techniques}.
+    
+    \item \textbf{Appeal to authority}: Asserting a claim's veracity solely based on an expert's endorsement, without additional evidence \cite{goodwin2011accounting}.
+    
+    \item \textbf{Black-and-white fallacy}: Presenting a limited set of choices, usually two extremes \cite{torok2015}.
+    
+    \item \textbf{Dictatorship}: Prescribing specific actions to the audience, eliminating alternatives or choices \cite{torok2015}.
+    
+    \item \textbf{Thought-terminating cliché}: Using phrases that deter critical thinking or discussion \cite{hunter2015brainwashing}.
+    
+    \item \textbf{Whataboutism}: A tactic used to challenge an opponent's stance by accusing them of hypocrisy. Instead of directly countering the opponent's argument, it redirects attention by pointing to an alleged inconsistency or failure in the opponent's position \cite{richter2017kremlin}.
+    
+    \item \textbf{Straw man}: Substituting and refuting an argument similar to, but weaker than, the opposition's actual argument \cite{walton2013methods}.
+    
+    \item \textbf{Red herring}: Introducing unrelated content to divert attention \cite{weston2018}.
+    
+    \item \textbf{Bandwagon}: Persuading the audience to join or follow a cause since "everyone else is" \cite{hobbs2014teaching}.
+    
+    \item \textbf{Reductio ad hitlerum}: Also known as Guilt By Association, a strategy that seeks to persuade the audience to reject an action or idea by associating it with groups or concepts that are despised or held in contempt by the target audience \cite{teninbaum2009reductio}.
+\end{itemize}
+
+Additionally, the technique of \textbf{Glittering Generalities (Virtue)} has also been elucidated in literature \cite{fleming1995understanding}. This method leverages words or symbols that are deeply embedded in the value system of the target audience. By associating these virtue words or symbols—like peace, hope, happiness, security, wise leadership, freedom, and "The Truth"—with a person or issue, they can generate a positive image.  
+
+
+Moreover, Propaganda techniques often overlap with persuasion techniques. While there are similarities, it's essential to note that their main goals and applications vary \cite{JRC132862}. One technique illustrating this intersection is the \textbf{Appeal to Time}. This technique, as described by Piskorski et al. \cite{JRC132862}, argues that the present moment is right for a specific action or change. Originally identified in the context of persuasion, it highlights the calling for acting now. However, the distinction between persuasion and propaganda isn't straightforward. For instance, while the "Appeal to Time" might typically fit a persuasive context, it has also been found in propaganda settings, as shown in further analysis.
+
+ 
+ 
+\section{Computational Propaganda}
 
 Computational propaganda refers to the use of algorithms, automation, and human curation to manipulate public opinion, usually through the distribution of misinformation and propaganda on digital platforms. The term was coined to encapsulate the increasingly sophisticated use of technologies for political purposes and the threat it poses to democratic processes \cite{woolley2017computational}.
 
@@ -12,7 +64,7 @@ Computational propaganda is being used in a variety of contexts around the world
 
 The study of computational propaganda is crucial for understanding and mitigating its impact on society. It involves various disciplines, including social sciences, data science, computational social science, computer science, and artificial intelligence. Techniques such as network analysis, machine learning, and natural language processing are often used to detect and analyze patterns of computational propaganda on social media platforms \cite{martino2020survey,bradshaw2017troops}.
 
-\section{Problems of Computational Propaganda}
+\subsection{Problems of Computational Propaganda}
 
 Computational propaganda introduces several critical
 problems and concerns:
@@ -22,8 +74,11 @@ problems and concerns:
 \item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2018republic}.
 \end{itemize}
 
-\section{Challenges in Addressing Computational Propaganda}
+Navigating the outlined challenges, the research landscape primarily divides into two core areas: the textual analysis perspective, examining linguistic intricacies of propaganda, and the network analysis perspective, focusing on its propagation patterns. In the subsequent sections, we'll delve into these two approaches to understanding and combating computational propaganda.
 
+\subsection{Challenges in Addressing Computational Propaganda}
+
+Tackling the complexities of computational propaganda presents a formidable array of challenges that demand comprehensive and innovative solutions capable of keeping pace with the rapid evolution of computational propaganda techniques. In this section, we delve into the multifaceted nature of these challenges, ranging from the adaptability of propagandists' techniques to the ethical considerations surrounding data privacy and the intricate balance between freedom of speech and misinformation mitigation. 
  
 \begin{itemize}
 
@@ -56,8 +111,8 @@ As of 2023, major platforms such as Twitter have halted their Academic API, intr
 
 \end{itemize}
 
-\section{Textual Analysis Perspective}
-
+\subsection{Textual Analysis Perspective}
+Textual analysis provides a critical lens to unravel the intricacies of digital propaganda. Charting from early computational studies to refined technique-based research, this perspective offers insights into the evolving landscape of text-based manipulations and the methodologies developed to decipher them.
 
 \paragraph{Early Efforts}
 Early computational studies, such as Rashkin et al. \cite{rashkin2017truth}, addressed propaganda detection at the document level. Their approach classified texts into four categories: trusted, satire, hoax, and propaganda using distant supervision. Expanding on this, Barrón-Cedeno et al.\cite{barron2019proppy} investigated writing styles and readability as metrics to discern propaganda from non-propaganda. Their results indicated that enhanced representations combined with distant supervision can determine the source of an article effectively.
@@ -69,7 +124,7 @@ Da San Martino et al. \cite{EMNLP19DaSanMartino} introduced a detailed approach 
 The EMNLP-IJCNLP 2019 conference organized a shared task on Fine-Grained Propaganda Detection, emphasizing Sentence Level Classification (SLC) and Fragment Level Classification (FLC). The adopted methodologies incorporated ensemble attention neural networks utilizing BERT, tailored BERT models, and hybrid approaches integrating XGboost, BiLSTM, and BERT \cite{da-san-martino-etal-2019-findings}. Subsequent shared tasks, such as SemEval-2020's Task 11 and SemEval-2021's Task 6, furthered this research, with the latter emphasizing both text and image propaganda detection \cite{da-san-martino-etal-2020-semeval}. The WANLP’2022 task concentrated on Arabic tweets \cite{refaee-etal-2022-arabem}. These tasks showcased advancements in strategies like the use of pre-trained models, ensemble techniques, transfer learning, and data augmentation. Notably, SemEval-2023's Task 3 \cite{piskorski-etal-2023-semeval} expanded the scope to multilingual detection across various article genres.
 
 
-\section{Network Analysis Perspective}
+\subsection{Network Analysis Perspective}
 
 Computational propaganda is an evolving field that necessitates a thorough analysis of both content and network behavior to ensure accurate detection and mitigation. Aspects such as textual rhetoric play a role, but understanding the network dynamics—specifically, malicious coordination—is essential \cite{martino2020survey}.
 
@@ -94,3 +149,13 @@ One popular strand of modern systems harnesses network-based techniques. Their p
 Other advanced techniques adopted unsupervised methodologies to detect anomalies in account groups' temporal tweeting and retweeting behaviors. The foundation of such methods rests on the observation that genuine human-driven behaviors are inherently more varied than their automated, inauthentic counterparts \cite{cresci2020emergent}. Therefore, if there's a substantial group of accounts displaying highly similar behavior, it could raise alarms for coordinated inauthentic actions. To measure the distance (or similarity) between activity time series of accounts, techniques like dynamic time warping \cite{chavoshi2016debot} or the Euclidean distance calculation between feature vectors outputted by LSTM autoencoders have been employed \cite{mazza2019rtbust}.
 
 One crucial observation from the evolution of detection techniques is the reactive nature of the development cycle. Often, advancements materialize in response to identifying new malicious behaviors, offering adversaries a temporal advantage. Additionally, it's pertinent to understand that machine learning algorithms designed for static and neutral environments may falter when introduced to the dynamic and adversarial landscape of propaganda detection \cite{martino2020survey}.
+
+\subsection{Future Outlook}
+
+The computational landscape of propaganda detection is poised for notable advancements, shaped by the nuanced techniques of propaganda dissemination and the technological strides in its detection. Drawing from the anticipated directions and challenges discussed, several pertinent trajectories in the realm of propaganda research and counter-strategies can be discerned.
+
+Da San Martino et al. \cite{martino2020survey} emphasize an emergent requirement for an amalgamated approach, one that combines both textual and network analysis approaches for efficacious propaganda detection. The advent of refined tools, such as GPT, which can adeptly craft propaganda, underscores the vulnerability of depending exclusively on linguistic attributes. Therefore, a more integrative strategy, which delves into the network dynamics underlying content distribution, is imperative. This strategy would necessitate a focus on both the content and its dissemination channels, posing a formidable challenge to covert propagandist activities.
+
+Furthermore, the shift towards multimedia propaganda is especially highlighted by Da San Martino et al. \cite{martino2020survey}. With a growing inclination among the millennial generation to consume information through visuals rather than text, propagandists are capitalizing on this trend. This transition underscores the urgent need for research to pivot from being primarily text-focused to adopting a multimodal perspective, enabling a thorough analysis across diverse data modalities.
+
+Another salient trajectory for future endeavors is the confluence of technology and public awareness. An informed populace holds intrinsic value in this battle. Hence, future research could strategically leverage technology to apprise and educate the general public about computational propaganda, equipping them with the tools to assess and counter such content critically.
