@@ -20,8 +20,10 @@ Unfortunately, the dataset could not be updated beyond April 2023 as snscrape al
 
  
 
-The dataset for this study includes \textbf{464,712} users and \textbf{1,006,786,621} tweets.  Several visualizations provide insights into the dataset, such as user account creation dates, tweet volumes from new users. Figure \ref{fig:user-creation-dates} displays user account creation patterns. Subfigure \ref{fig:user-year-creation} shows yearly account creations, and subfigure \ref{fig:user-month-creation} displays monthly creations post-2022. In Figure \ref{fig:users-tweet-count-mahsa}, subfigure \ref{fig:users-before-mahsa-tweet-count} represents tweet distributions before September 14, 2022, while subfigure \ref{fig:users-after-mahsa-tweet-count} captures the distributions after this date.
+The dataset for this study includes \textbf{464,712} users and \textbf{1,006,786,621} tweets.  Several visualizations provide insights into the dataset, such as user account creation dates, and tweet volumes from users.
+A pronounced spike in user account creations in September 2022, as depicted in Figure \ref{fig:user-creation-dates}, strongly suggests that the Mahsa Amini movement catalyzed significant interest and subsequent user registrations.
 
+When analyzing the distributions of user tweet counts from Figure \ref{fig:users-tweet-count-mahsa}, a noteworthy observation emerges. Although the distributions appear similar pre- and post-Mahsa, the median tweet counts tell a more nuanced story. Users created before the Mahsa Amini movement have a median tweet count of 539, whereas the users who joined post-movement have a median of 91 in only seven months. Proportionally, this suggests that post-Mahsa users are exhibiting higher activity levels on the platform when compared to the pre-Mahsa period.
 
 \begin{figure}[h]
     \centering
@@ -42,12 +44,12 @@ The dataset for this study includes \textbf{464,712} users and \textbf{1,006,786
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]{sections/images/users_before_mahsa_tweet_count.jpeg}
-        \caption{Tweets Distribution of Users Before Mahsa (before September 14, 2022)}
+        \caption{Tweets Distribution of Accounts Created Before Mahsa (before September 14, 2022)}
         \label{fig:users-before-mahsa-tweet-count}
     \end{subfigure}
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]{sections/images/users_after_mahsa_tweet_count.jpeg}
-        \caption{Tweets Distribution of Users After Mahsa (after September 14, 2022)}
+        \caption{Tweets Distribution of Accounts Created After Mahsa (after September 14, 2022)}
         \label{fig:users-after-mahsa-tweet-count}
     \end{subfigure}
     \caption{Distribution of Users' Tweet Counts Before and After Mahsa}
@@ -131,5 +133,5 @@ StopHazaraGenocide & 1,225,247 & 19,730 & Campaign to draw attention to the pers
 \begin{figure}
     \centering
     \includegraphics[width=1\textwidth]{sections/images/gtop_hashtags.png}
-\caption{Frequency distribution of hashtag total usage count and unique user count for the top 25 most frequently used hashtags from September 14, 2022, to April 1, 2023. The x-axis is set to log scale.}    \label{fig:top_25_hashtags}
+\caption{Frequency distribution of hashtag total usage count and number of users using the hashtag for the top 25 most frequently used hashtags from September 14, 2022, to April 16, 2023. The x-axis is set to log scale.}    \label{fig:top_25_hashtags}
 \end{figure}

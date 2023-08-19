@@ -7,7 +7,7 @@
 
 % \include{sections/03_methodology}
 
-\section{Results}
+\section{Results and Analysis}
 
 \subsection{Unsupervised Clustering}
 
@@ -17,16 +17,23 @@ For the "Before Mahsa" duration, the clustering outcome was optimally distinct w
 
 Using the Leiden community detection algorithm, distinct communities were discerned. These communities were labeled based on the predominant themes evident in their hashtag usage. The identified communities were: "People", "Islamic Republic", "NFT/Crypto Currency", "Monarchy", "K-pop BTS Fans", "International/English Speaking Activists", "MEK", "Arabic Media", and "K-pop EXO Fans". Notably, the "Islamic Republic", "Monarchy", and "MEK" communities emerged as networks with prominent propagandistic tendencies.
 
-A visual representation of the primary hashtags employed by these communities can be found in a series of figures, starting from Figure~\ref{fig:wordcloud-community-0} for the "People" community, moving to Figure~\ref{fig:wordcloud-community-8} for the "K-pop EXO Fans" community. Specifically, the "Islamic Republic" community's hashtag usage is presented in Figure~\ref{fig:wordcloud-community-1}, the "Monarchy" community in Figure~\ref{fig:wordcloud-community-3}, and the "MEK" community's propagandistic tendencies are evident in their respective figure. Lastly, a pie chart, offering visualization of the community distribution during the "Before Mahsa" period with the top 1500 hashtags, is showcased in Figure~\ref{fig:pie-before}.
+A visual representation of the primary hashtags employed by these communities can be found in a series of figures, starting from Figure~\ref{fig:wordcloud-community-0} for the "People" community, moving to Figure~\ref{fig:wordcloud-community-8} for the "K-pop EXO Fans" community. Specifically, the "Islamic Republic" community's hashtag usage is presented in Figure~\ref{fig:wordcloud-community-1}, the "Monarchy" community in Figure~\ref{fig:wordcloud-community-3}, and the "MEK" community's propagandistic tendencies are evident in their respective figure. Lastly, a pie chart, offering visualization of the community distribution during the "Before Mahsa" period with the top 1200 hashtags, is showcased in Figure~\ref{fig:pie-before}.
 
-\include{sections/06_images_0}
+\begin{figure}[h]
+\centering
+\centering
+\includegraphics[width=0.65\textwidth]{sections/images/community_unsupervised/community_distribution_unsupervised.jpeg}
+\caption{Distribution of the Unsupervised Network Clusters: This pie chart visualizes the proportion of various networks clustered with the top 1200 hashtags and 113,087 users before Mahsa (January 2022 to September 14, 2022). }
+\label{fig:pie-before}
+\end{figure}
+
 
 \subsection{Hashtag Labeling}
 
 The unsupervised clustering identifies three key propaganda networks: ``Islamic Republic", ``MEK" and ``Monarchy". The associated hashtags, categorized by direct affiliations or negative orientations towards alternate ideologies, are presented in Appendix ~\ref{app:hashtag}.  The Tables \ref{top10irpropagandahashtags}, \ref{top10mekpropagandahashtags}, and \ref{top10monarchypropagandahashtags} present the top 10 most frequently used labeled hashtags per affiliation. The following is an analysis of the labeled hashtags:
 
 \paragraph{Islamic Republic's Hashtag Analysis:}
-For the "Islamic Republic" network, the prevailing themes in their hashtags lean towards the Shia ideology with references to the savior figure, the 12 Shia Imam, Mahdi.  \textpersian{اللهم عجل لوليك الفرج} (`O Allah, hasten the return of your relief/Imam Zaman/Mahdi') and \textpersian{اللهم صل على محمد وآل محمد وعجل فرجهم} (`O Allah, bless Muhammad and the family of Muhammad and hasten their return') and ThePromisedSaviour resonate with Shia eschatological beliefs about Imam Mahdi's reappearance. The term \textpersian{لبیک یا خامنه ای} (`At your service, O Khamenei') exemplifies loyalty towards Iran's Supreme Leader, Khamenei. \textpersian{ایران قوی} (`Strong Iran') and  \textpersian{پایتخت بصیرت} (`Capital of Insight') portrays national pride and resilience. Further, \textpersian{حب الحسین یجمعنا} (`Love of Hussain Brings us together) emphasizes the uniting force of the love for Imam Hussein, a key figure in Shia Islam.  "GreatSatan" and "USAHumanRights" are pejorative terms for the USA, symbolizing the Islamic Republic's longstanding opposition to the US.
+For the "Islamic Republic" network, the prevailing themes in their hashtags lean towards the Shia ideology with references to the savior figure, the 12 Shia Imam, Mahdi.  \textpersian{اللهم عجل لوليك الفرج} (`O Allah, hasten the return of your relief/Imam Zaman/Mahdi') and \textpersian{اللهم صل على محمد وآل محمد وعجل فرجهم} (`O Allah, bless Muhammad and the family of Muhammad and hasten their return') and ThePromisedSaviour resonate with Shia eschatological beliefs about Imam Mahdi's reappearance. Their use of the term "GreatSatan" for the USA combines both \textbf{Loaded Language} and \textbf{Name Calling/Labeling} techniques, casting the USA in a negative light. The terms \textpersian{ایران قوی} (`Strong Iran') and \textpersian{پایتخت بصیرت} (`Capital of Insight') exemplify the \textbf{Flag-waving} technique, portraying an image of national strength and insight. The term \textpersian{لبیک یا خامنه ای} (`At your service, O Khamenei') not only signifies allegiance to Khamenei using the \textbf{Appeal to Authority} technique but also acts as a rallying \textbf{Slogan} for followers of the Islamic Republic.
 
 \paragraph{MEK's Hashtag Analysis}
 MEK's hashtags spotlight their organizational aspirations. Hashtags about the ``National Council of Resistance" is an organization primarily associated with the MEK \cite{abrahamian1989iranian}. By invoking the "National Council of Resistance," the MEK employs the "Flag Waving" propaganda technique, leveraging nationalistic sentiments to promote their cause and rally support. Hashtags like "IStandWithMaryamRajavi" and \textpersian{درود بر رجوی} (`Salute to Rajavi') further underscore their allegiance to their leadership and emphasize unity under their ideological banner.
