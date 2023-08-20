@@ -125,6 +125,8 @@ These techniques highlight the potential for using AI models to produce understa
 
 
  \subsection{Related Work in Explainable Propaganda Detection}
+ 
+Explainable propaganda detection represents an emerging direction in the field, focusing on identifying the presence of propaganda and elucidating the underlying techniques and mechanisms. Recent work has started combining traditional classification models with interpretability methods to reveal insights into specific propaganda techniques employed within a text. 
 
 \paragraph{Linguistic and Game-Theoretic Approach to Propaganda Detection}
 Barfar \cite{barfar2022linguistic} leveraged SHAP from cooperative game theory to interpret the decisions made by the LightGBM gradient boosting decision tree algorithm. The interpretation was framed around the idea of a cooperative game where each linguistic feature was treated as a player collaborating in the game.
@@ -462,3 +464,38 @@ No propaganda techniques were identified in the text. The text primarily discuss
 \subsection{Evaluation}
 
 \arnote{I'm re-running the training to get the accuracy metric over checkpoints. We'll have an interesting finding, after 500 steps (8000 training samples) we  almost reach the best accuracy, showcasing the power of pre-trained LLMs, and less data necessary to be labeled by human annotators}
+
+\section{A Methodology for PropagandaTeacherGPT}
+
+Understanding neural network decisions has become a central aspect of contemporary AI research. Although the presented methodology doesn't explain the inner workings of the model---characteristic of classical explainable AI---it introduces a pragmatic approach to explain model decisions. This strategy holds the potential to enhance public understanding of propaganda techniques. However, one must remain cognizant of potential biases in GPT-generated label explanations. The following section outlines a methodology for the creation and assessment of `PropagandaTeacherGPT'.
+
+
+The proposed methodology is structured as follows:
+
+\begin{enumerate}
+\item \textbf{Identification of Target Groups}: Initiate by distinguishing the primary audience segments. These segments should encompass academia, policymakers, and various subdivisions within the general public, which can be categorized by age brackets like young children, adolescents, adults, and seniors. Each group's distinct cognitive abilities and baseline knowledge will guide the crafting of age-appropriate and context-relevant explanations.
+
+\item \textbf{Dataset Curation}: Compile a dataset prioritizing an equal distribution for each propaganda technique across multiple languages. The emphasis should not primarily be on the volume of the dataset but rather on achieving a balanced representation of all techniques to ensure comprehensive training. This is in line with the empirical findings of this research that 11200 samples were sufficient for attaining the targeted model accuracy. This aligns with findings from the "LIMA: Less Is More for Alignment" \cite{zhou2023lima} study, which indicates that LLMs can perform effectively with a limited dataset of even 1,000 carefully curated samples. 
+
+
+\item \textbf{Human Annotation}: Collaborate with domain experts to annotate and explain these techniques. Given the predetermined target groups:
+\begin{itemize}
+\item Generate explanations that cater to varying depth levels, tailoring the content to the identified audience segments.
+\item While the bulk of this procedure should be manual to encapsulate the intricacies of propaganda, AI can play a supplementary assistant role in shaping explanations suitable for the complexity level of each group.
+\item Annotations should also identify the targets of the propaganda techniques. This includes:
+\begin{itemize}
+\item \textit{Positive Targets}: Those who stand to benefit or are portrayed favorably through the use of the propaganda technique.
+\item \textit{Negative Targets}: Those who are depicted in a negative light or stand to suffer due to the propaganda technique.
+\item \textit{Objective}: What is the objective of the propaganda within the input? This provides a neutral, unbiased description of the propaganda technique's intention.
+\end{itemize}
+\end{itemize}
+
+
+\item \textbf{Crafting Custom Prompts}: For each target group, formulate specific prompts that guide the model in generating explanations tailored to the audience segment. These prompts can explicitly signal the intended audience or level of complexity, such as "Explain this propaganda technique as if I am a five-year-old" or "Provide an in-depth explanation suitable for a legal professional." These audience-aware prompts aid in directing the model's response to align with the cognitive abilities and knowledge base of the specified group.
+
+\item \textbf{Evaluation Mechanism}: The evaluation hinges on the cosine similarity metric, which measures the semantic alignment of AI-generated explanations to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One potent mechanism to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its capability needs to be extended. The aim is to harness the TSDAE to generate embeddings that can encapsulate the richer semantic content of entire paragraphs. This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This structured approach provides a tangible and quantifiable means to assess the fidelity and effectiveness of the AI explanations.
+
+\end{enumerate}
+
+By adhering to this methodological blueprint, the endeavor is to yield explanations that harmonize with human thought processes, ensuring clarity and minimized biases, while resonating effectively with a spectrum of audience profiles.
+
