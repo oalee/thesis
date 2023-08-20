@@ -467,10 +467,7 @@ No propaganda techniques were identified in the text. The text primarily discuss
 
 \section{A Methodology for PropagandaTeacherGPT}
 
-Understanding neural network decisions has become a central aspect of contemporary AI research. Although the presented methodology doesn't explain the inner workings of the model---characteristic of classical explainable AI---it introduces a pragmatic approach to explain model decisions. This strategy holds the potential to enhance public understanding of propaganda techniques. However, one must remain cognizant of potential biases in GPT-generated label explanations. The following section outlines a methodology for the creation and assessment of `PropagandaTeacherGPT'.
-
-
-The proposed methodology is structured as follows:
+Understanding the decisions made by neural networks has emerged as a pivotal focus within modern AI research. While the methodology presented does not elucidate the intricate workings of the model in the manner classical explainable AI does, it offers a pragmatic approach for interpreting model decisions. This research empirically demonstrated, as a proof of concept, that LLMs can be effectively trained on various objectives to deliver natural language explanations in conjunction with their predictions. Nonetheless, caution is warranted: GPT-generated label explanations cannot be deemed reliable without proper validation, as they carry inherent biases of the AI model. This section aims to detail a methodology for the development and assessment of `PropagandaTeacherGPT'. The proposed methodology is structured as follows:
 
 \begin{enumerate}
 \item \textbf{Identification of Target Groups}: Initiate by distinguishing the primary audience segments. These segments should encompass academia, policymakers, and various subdivisions within the general public, which can be categorized by age brackets like young children, adolescents, adults, and seniors. Each group's distinct cognitive abilities and baseline knowledge will guide the crafting of age-appropriate and context-relevant explanations.
@@ -494,6 +491,16 @@ The proposed methodology is structured as follows:
 \item \textbf{Crafting Custom Prompts}: For each target group, formulate specific prompts that guide the model in generating explanations tailored to the audience segment. These prompts can explicitly signal the intended audience or level of complexity, such as "Explain this propaganda technique as if I am a five-year-old" or "Provide an in-depth explanation suitable for a legal professional." These audience-aware prompts aid in directing the model's response to align with the cognitive abilities and knowledge base of the specified group.
 
 \item \textbf{Evaluation Mechanism}: The evaluation hinges on the cosine similarity metric, which measures the semantic alignment of AI-generated explanations to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One potent mechanism to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its capability needs to be extended. The aim is to harness the TSDAE to generate embeddings that can encapsulate the richer semantic content of entire paragraphs. This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This structured approach provides a tangible and quantifiable means to assess the fidelity and effectiveness of the AI explanations.
+
+\item \textbf{Bias Correction via Reinforcement Learning (RL)}: Given the inherent biases that AI models, especially pre-trained ones, might have, it's crucial to correct these biases for generating more neutral and accurate explanations. This correction can be achieved through reinforcement learning:
+
+\begin{itemize}
+\item \textit{Reward Mechanism}: Design a reward mechanism where the model receives positive feedback when it produces explanations that are in line with human expert annotations and less biased, and a penalty for biased or misaligned explanations.
+\item \textit{Feedback Loop}: Introduce a continuous feedback loop where domain experts or crowd-sourced evaluators assess the generated explanations. Their feedback serves as a signal to adjust the model's outputs, reducing bias iteratively.
+
+\item \textit{Fine-Tuning}: Use the feedback and rewards from the RL process to fine-tune the model's parameters, guiding it towards generating better and unbiased explanations over time.
+
+\end{itemize}
 
 \end{enumerate}
 
