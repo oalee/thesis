@@ -1,10 +1,13 @@
 \chapter{Explaining Persuasion Techniques With LLMs}
 \label{sec:ptc}
 
+Persuasion and propaganda, while distinct in their goals and application intricacies, share overlapping techniques and detection mechanisms \cite{JRC132862}. This chapter delves into the background of Natural Language Processing (NLP) and Large Language Models (LLMs). Subsequent sections introduce background information in explainable AI, Explainable AI with natural language, followed by related work in explainable propaganda detection and automated AI-generated explanations. Details regarding the dataset and the methodology for generating explanations using ChatGPT are presented. 
+Results focus on the model's accuracy in label prediction while it was trained on generating explanations as well as labels. Additionally, a methodology for the development and assessment of PropagandaTeacherGPT is proposed.
 
 \section{Background Information and Related Work}
 
 
+Building on the foundational concepts of Natural Language Processing (NLP) and Large Language Models (LLMs), this section delves deeper into the principles of Explainable AI, especially its integration with natural language. Further, a review is conducted on related work in the domain of explainable propaganda and the emerging realm of AI-generated explanations.
 
 
 \subsection{Natural Language Processing}
@@ -167,7 +170,7 @@ However, despite its promising results, the study did acknowledge certain limita
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda. The distinguishing factor frequently resides in the intent.
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda, the distinguishing factor frequently resides in the intent \cite{JRC132862}.
 
 % Below are some of the categorized persuasion techniques \cite{piskorski-etal-2023-semeval,martino2020survey}:
 
@@ -494,12 +497,13 @@ This section aims to detail a methodology for the development and assessment of 
 
 \item \textbf{Crafting Custom Prompts}: For each target group, formulate specific prompts that guide the model in generating explanations tailored to the audience segment. These prompts can explicitly signal the intended audience or level of complexity, such as "Explain this propaganda technique as if I am a five-year-old" or "Provide an in-depth explanation suitable for a legal professional." These audience-aware prompts aid in directing the model's response to align with the cognitive abilities and knowledge base of the specified group.
 
-\item \textbf{Evaluation Mechanism}: The evaluation hinges on the cosine similarity metric, which measures the semantic alignment of AI-generated explanations to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One potent mechanism to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its capability needs to be extended. The aim is to harness the TSDAE to generate embeddings that can encapsulate the richer semantic content of entire paragraphs. This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This structured approach provides a tangible and quantifiable means to assess the fidelity and effectiveness of the AI explanations.
+\item \textbf{Evaluation Mechanism}: The evaluation hinges on the cosine similarity metric, which measures the semantic alignment of AI-generated explanations to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One potent mechanism to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its capability needs to be extended. The aim is to harness the TSDAE to generate embeddings encapsulating the richer semantic content of entire paragraphs. This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This structured approach provides a tangible and quantifiable means to assess the fidelity and effectiveness of the AI explanations.
 
-\item \textbf{Bias Correction via Reinforcement Learning (RL)}: Given the inherent biases that AI models, especially pre-trained ones, might have, it's crucial to correct these biases for generating more neutral and accurate explanations. This correction can be achieved through reinforcement learning:
+\item \textbf{Bias Correction via Reinforcement Learning (RL)}: Given the inherent biases that AI models, especially pre-trained ones, might have, it's crucial to correct these biases to generate more neutral and accurate explanations. This correction can be achieved through reinforcement learning:
 
 \begin{itemize}
-\item \textit{Reward Mechanism}: Design a reward mechanism where the model receives positive feedback when it produces explanations that are in line with human expert annotations and less biased, and a penalty for biased or misaligned explanations.
+\item \textit{Reward Mechanism}: Design a reward mechanism where the model receives positive feedback when it produces explanations that align with human expert annotations and are less biased and a penalty for biased or misaligned explanations.
+
 \item \textit{Feedback Loop}: Introduce a continuous feedback loop where domain experts or crowd-sourced evaluators assess the generated explanations. Their feedback serves as a signal to adjust the model's outputs, reducing bias iteratively.
 
 \item \textit{Fine-Tuning}: Use the feedback and rewards from the RL process to fine-tune the model's parameters, guiding it towards generating better and unbiased explanations over time.
@@ -508,5 +512,5 @@ This section aims to detail a methodology for the development and assessment of 
 
 \end{enumerate}
 
-By adhering to this methodological blueprint, the endeavor is to yield explanations that harmonize with human thought processes, ensuring clarity and minimized biases, while resonating effectively with a spectrum of audience profiles.
+By adhering to this methodological blueprint, the endeavor is to yield explanations that harmonize with human explanation processes, ensuring clarity and minimized biases, while resonating effectively with a spectrum of audience profiles.
 

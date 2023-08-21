@@ -1,6 +1,7 @@
 \chapter{Computational Propaganda: Technologies, Challenges, and Countermeasures}
-
-This chapter delves into computational propaganda, which uses algorithms and automation to manipulate public opinion. It examines historical propaganda techniques and the challenges of detecting and countering this digital manipulation. The text explores two main detection perspectives: analyzing the content and analyzing network behavior. The future outlook suggests an integrated approach combining both perspectives, addressing multimedia propaganda, and fostering public awareness.
+\label{chap:computional_propaganda}
+In the digital age, computational propaganda has emerged as a sophisticated tool, harnessing the power of algorithms, AI and automation to influence public opinion on an unprecedented scale \cite{woolley2017computational}. 
+This chapter delves into computational propaganda, which uses algorithms and automation to manipulate public opinion. It examines historical propaganda definition, techniques, and the challenges of detecting and countering this digital manipulation. The text explores two main detection perspectives: analyzing the content and analyzing network behavior. The future outlook suggests an integrated approach combining both perspectives, addressing multimedia propaganda, and fostering public awareness.
 
 \section{Propaganda and its Techniques}
 Propaganda exhibits various characteristics, prominently its persuasive function, a vast target audience, representation of a certain group's agenda, and the employment of either faulty reasoning or emotional appeals \cite{miller1939}. Originating in the 17th century, the term "propaganda" was initially affiliated with promoting the Catholic faith in the New World \cite{jowett2012}. However, it soon garnered a negative connotation, extending its meaning to oppose Protestantism. A definition by the Institute for Propaganda Analysis \cite{institute1938detect} defines propaganda as: \begin{quote}
@@ -74,7 +75,6 @@ problems and concerns:
 \item \textbf{Social Polarization:} By reinforcing existing viewpoints and contributing to the formation of echo chambers, computational propaganda may intensify social divisions \cite{sunstein2018republic}.
 \end{itemize}
 
-Navigating the outlined challenges, the research landscape primarily divides into two core areas: the textual analysis perspective, examining linguistic intricacies of propaganda, and the network analysis perspective, focusing on its propagation patterns. In the subsequent sections, we'll delve into these two approaches to understanding and combating computational propaganda.
 
 \subsection{Challenges in Addressing Computational Propaganda}
 
@@ -91,6 +91,9 @@ Propaganda is not limited to textual information. Images, videos, and speech oft
 
 \item \textbf{Automated Propaganda Generation and Neural Language Models}:
 Modern language models can manipulate text output and even transfer styles between domains. These capabilities mean that automatically-generated propaganda, indistinguishable from human-created content, may soon become prevalent. The challenge is to develop detection methods that can keep pace with these evolving synthetic techniques \cite{martino2020survey}.
+
+\item \textbf{Deep Fakes and Multimedia Propaganda}:
+The surge in deep learning has given rise to "deep fakes," a technique that utilizes neural networks to create realistic-looking video footage, making it appear that a particular individual said or did something they did not. Deep fakes present a monumental challenge in the realm of computational propaganda, as they can potentially spread misinformation and propaganda with a high degree of believability \cite{rana2022deepfake}. The implications of this technology in the sphere of misinformation and propaganda are profound, requiring not only technological solutions for detection but also heightened public awareness and education. 
 
 \item \textbf{Understanding Strategy and Goals of Propaganda Campaigns}:
 While there has been significant progress in detecting and classifying propaganda campaigns, much less has been done to comprehend the underlying strategies and goals of propaganda campaigns. Understanding these aspects is not only essential for a more profound insight into how propaganda functions but also for developing targeted interventions and countermeasures. Without grasping the overarching objectives, merely detecting individual instances may fall short of addressing the problem comprehensively. This challenge calls for a broader, interdisciplinary approach that synergizes efforts in both detection and strategic understanding of propaganda. The current research landscape in this area is fragmented, and cohesive methodologies for analyzing strategies are largely unsolved \cite{ martino2020survey}.
@@ -110,6 +113,8 @@ As of 2023, major platforms such as Twitter have halted their Academic API, intr
 "Twitter is making researchers delete data it gave them unless they pay \$42,000", Independent, May 25, 2023. \url{https://inews.co.uk/news/twitter-researchers-delete-data-unless-pay-2364535}}. On the other hand, the European Union's Digital Services Act (DSA) represents a step forward in addressing platform accountability and transparency. It mandates a more structured and open approach to content moderation and data sharing.
 
 \end{itemize}
+
+Navigating the outlined challenges, the research landscape primarily divides into two core areas: the textual analysis perspective, examining linguistic intricacies of propaganda, and the network analysis perspective, focusing on its propagation patterns. In the subsequent sections, we will delve into these two approaches to understanding and combating computational propaganda.
 
 \subsection{Textual Analysis Perspective}
 Textual analysis provides a critical lens to unravel the intricacies of digital propaganda. Charting from early computational studies to refined technique-based research, this perspective offers insights into the evolving landscape of text-based propaganda detection.
@@ -152,10 +157,10 @@ One crucial observation from the evolution of detection techniques is the reacti
 
 \subsection{Future Outlook}
 
-The computational landscape of propaganda detection is poised for notable advancements, shaped by the nuanced techniques of propaganda dissemination and the technological strides in its detection. Drawing from the anticipated directions and challenges discussed, several pertinent trajectories in the realm of propaganda research and counter-strategies can be discerned.
+The computational landscape of propaganda detection is poised for notable advancements, shaped by the nuanced techniques of propaganda dissemination and the technological strides in its detection as computational propaganda evolves. Drawing from the challenges discussed, several pertinent trajectories in the realm of propaganda research and counter-strategies can be discerned.
 
 Da San Martino et al. \cite{martino2020survey} emphasize an emergent requirement for an amalgamated approach, one that combines both textual and network analysis approaches for efficacious propaganda detection. The advent of refined tools, such as GPT, which can adeptly craft propaganda, underscores the vulnerability of depending exclusively on linguistic attributes. Therefore, a more integrative strategy, which delves into the network dynamics underlying content distribution, is imperative. This strategy would necessitate a focus on both the content and its dissemination channels, posing a formidable challenge to covert propagandist activities.
 
-Furthermore, the shift towards multimedia propaganda is especially highlighted by Da San Martino et al. \cite{martino2020survey}. With a growing inclination among the millennial generation to consume information through visuals rather than text, propagandists are capitalizing on this trend. This transition underscores the urgent need for research to pivot from being primarily text-focused to adopting a multimodal perspective, enabling a thorough analysis across diverse data modalities.
+Furthermore, the shift towards computational propaganda is especially highlighted by Da San Martino et al. \cite{martino2020survey}. With a growing inclination among the millennial generation to consume information through visuals rather than text, propagandists are capitalizing on this trend. This transition underscores the urgent need for research to pivot from being primarily text-focused to adopting a multimodal perspective, enabling a thorough analysis across diverse data modalities. One of the most concerning developments in computational propaganda is the rise of deep fakes. Using advanced artificial neural networks, propagandists can now generate hyper-realistic but entirely fictitious audiovisual content. These deep fakes can potentially deceive viewers, distort facts, and manipulate public opinion at an unprecedented scale. Thus, a critical trajectory for future research would be the development of robust deep fake detection mechanisms with the aim of detecting computational propaganda.
 
-Another salient trajectory for future endeavors is the confluence of technology and public awareness. An informed populace holds intrinsic value in this battle. Hence, future research could strategically leverage technology to apprise and educate the general public about computational propaganda, equipping them with the tools to assess and counter such content critically.
+Another salient trajectory for future endeavors is the confluence of technology and public education. An informed populace holds intrinsic value in this battle. Hence, future research could strategically leverage technology to apprise and educate the general public about computational propaganda, equipping them with the tools to assess, learn and counter such content critically.

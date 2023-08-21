@@ -1,6 +1,7 @@
 
 \section{Background Information and Related Work}
 
+ This section elucidates the core methodologies in topic analysis and social network analysis (SNA). A primary focus is on topic analysis techniques, encompassing both statistical modeling and direct thematic identification from textual datasets. The discussion subsequently shifts to SNA, emphasizing the application of graph theory to discern patterns in social structures. Through an examination of key scholarly contributions, practical applications of these methodologies are highlighted. 
 
 \subsection{Topic Analysis}
 
@@ -55,24 +56,26 @@ Lemmatization, in NLP, reduces words to their base or dictionary form. Unlike st
  
 
 
-\subsection{Social Network Analysis}
+\subsection{Social Network Analysis (SNA)}
 
 
 
-Social network analysis (SNA) is an interdisciplinary analytical approach utilized for examining social structures via networks and graph theory. \cite{wasserman1994social} Social networks consist of nodes (actors or entities) connected by edges (relationships or interactions). SNA provides both a visual and mathematical analysis of human relationships and has become a vital tool in fields such as sociology, economics, psychology, and computer science. SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network. \cite{wasserman1994social,fortunato2010community}
+Social network analysis is an interdisciplinary analytical approach utilized for examining social structures via networks and graph theory. \cite{wasserman1994social} Social networks consist of nodes (actors or entities) connected by edges (relationships or interactions). SNA provides both a visual and mathematical analysis of human relationships and has become a vital tool in fields such as sociology, economics, psychology, and computer science. SNA measures and maps the relationships and flows between entities, positions, and affiliations. It aims to understand networks of relations as a whole (sociocentric) or around focal entities (egocentric). Essential metrics in SNA include centrality measures, such as degree centrality, betweenness centrality, and closeness centrality, which provide insights into the most influential nodes within a network. \cite{wasserman1994social,fortunato2010community}
 
 \subsection*{Community Detection}
 
 One key aspect of social network analysis is the detection of communities or clusters within a network. These communities represent groups of nodes that are more densely connected with each other than with the rest of the network. Identifying these communities can reveal significant structures and hidden patterns in social networks, leading to a better understanding of complex network dynamics. \cite{newman2004detecting,fortunato2010community,rosvall2008maps}
 
-The Louvain method is a popular heuristic for community detection that relies on the optimization of modularity, a measure quantifying the density of links inside communities compared to links between communities. The algorithm works iteratively, first assigning each node to its community and then moving nodes between communities to optimize modularity. Despite its efficiency and effectiveness on large networks, the Louvain method is sensitive to small changes and has a resolution limit, which can impede the detection of smaller communities \cite{blondel2008fast}. 
+The Girvan-Newman method is a hierarchical approach to community detection developed by Michelle Girvan and Mark Newman \cite{girvan2002community}. It identifies communities by progressively removing edges from the network based on their "betweenness centrality," a measure of their importance in connecting different parts of the network. Specifically, edges that are least central (i.e., least frequently part of the shortest paths between node pairs) and thus most likely to lie between communities, are removed first. This removal process continues iteratively until the network splits into distinct communities. A drawback of the Girvan-Newman method is its computational intensity, especially for large networks. Despite this, it offers valuable hierarchical insights into community structures, revealing both larger clusters and more refined sub-communities.
+
+Furthermore, the Louvain method is a popular heuristic for community detection that relies on the optimization of modularity, a measure quantifying the density of links inside communities compared to links between communities. The algorithm works iteratively, first assigning each node to its community and then moving nodes between communities to optimize modularity. Despite its efficiency and effectiveness on large networks, the Louvain method is sensitive to small changes and has a resolution limit, which can impede the detection of smaller communities \cite{blondel2008fast}. 
 
 In response to some limitations of the Louvain method, the Leiden algorithm was developed \cite{traag2019louvain}. It improves upon the Louvain method by incorporating a refinement phase, which allows for the movement of individual nodes to enhance the quality of partitions. This inclusion leads to higher modularity and more stable community detection. Furthermore, the Leiden algorithm has been shown to be robust against the resolution limit problem that hampers the Louvain method. These improvements make the Leiden algorithm an attractive choice for community detection in social network analysis.
 
 
  
 
-\subsection{Related Work}
+\subsection{Related Work in SNA}
 
 Gargiulo et al. \cite{gargiulo2015topology}
  analyzed Twitter activity related to ``Occupy Wall Street'' using a network-centric methodology. They formed a bipartite graph of Users-\#Hashtags and examined its two major projections: the ``semantic network'', with hashtags as nodes, and the ``users interest network'', representing users as nodes. They used the Louvain community detection algorithm on the ``semantic network" to find semantic communities. Their findings indicate that the discussion topics, represented by semantic networks (\#hashtags), showed notable structural heterogeneity.
@@ -84,11 +87,13 @@ Gargiulo et al. \cite{gargiulo2015topology}
  Alieva et al. \cite{alieva2022investigating} conducted a case study to examine a Russian disinformation campaign centered around the topic of U.S. biolabs and alleged biological weapon development in Ukraine by investigating disinformation narrative that was officially propagated by the Russian government and disseminated through state-funded media. The study employed various methods, including network, super influencer, spread, coordination, and qualitative data analysis. They used the Leiden clustering method to identify communities participating in these conversations. To detect coordination, the researchers defined a network based on activities that occurred within a tight five-minute interval, with a focus on actions such as tweets that shared the same user mentions, hashtags, URLs. 
 
 Gu et al. \cite{gu2017ideology} proposed a method to detect numerical ideology positions for Twitter users by evaluating their interactions, specifically follow, mention, and retweet links, with a selected set of politicians.  
-% Schuhbauer et al. \cite{schuhbauerquantitative}
-%  in the study "A Quantitative Social Network Analysis of Politicians’ Tweets to Explore Political Communication," analyzed German MPs' Twitter interactions around the 2021 federal election. They utilized cluster analysis, social network analysis, and sentiment analysis to identify shifts in political communication. Interactions, including mentions, retweets, and replies, were examined collectively and separately using the Girvan-Newman Algorithm to determine clusters. 
+
+Schuhbauer et al. \cite{schuhbauerquantitative} analyzed German MPs' Twitter interactions around the 2021 federal election. They utilized cluster analysis, social network analysis, and sentiment analysis to identify shifts in political communication. Interactions, including mentions, retweets, and replies, were examined collectively and separately using the Girvan-Newman Algorithm to determine clusters. 
 
 
 Luber et al. \cite{luber2021community} proposed a methodology for community detection in large networks using hashtag-graphs and semi-supervised Non-Negative Matrix Factorization (NMF) topic models. The authors construct hashtag-graphs by considering hashtags as nodes and co-occurrence relationships between hashtags as edges. They then apply semi-supervised NMF topic models to extract topics from the hashtag-graphs, incorporating labeled data to enhance the accuracy of community detection. 
+
+\subsection{Related Work in Iranian Tweetersphere Propaganda Analysis}
 
 Rahmanian \cite{rahmanian2021enemy}
  investigated the Iranian state's narrative on Twitter post the Flight PS752 incident, shedding light on how authoritarian regimes exploit social media for manipulating public opinion. The study employs an integrated approach encompassing thematic analysis and narrative analysis. The study identifies four key narratives in the Islamic Republic network: the enemy narrative, intimidation narrative, threat narrative, and fake news narrative. These narratives are strategically harnessed to construct a fabricated reality and stifle opposing voices. The enemy narrative portrays critics as aligned with foreign adversaries, suppressing opposition. The threat narrative seeks to quash dissent by projecting strength and promising retaliation. The fake news narrative entails disseminating misinformation to manipulate perceptions of the incident. This paper underscores the potency of social media as a tool for shaping propaganda narratives, controlling discourse, and influencing public sentiment, even in the context of individual events like the Flight PS752 incident.
