@@ -99,9 +99,9 @@
 
 Social media platforms are key players in global communication, activism, and information sharing \cite{castells2015networks}. They have the power to bring together diverse communities, highlight marginalized voices, and facilitate large-scale movements for social and political change \cite{tufekci2017twitter,castells2015networks}. However, alongside these benefits, dissemination of misinformation and propaganda on these platforms has emerged as a significant challenge, creating a potential for misrepresentation of facts and influencing public opinion on a broad scale \cite{woolley2017computational}.
 
- How does online propaganda manifest, and how can it be detected and analyzed? To answer this, the exploration is bifurcated into two dimensions. Chapter \ref{sec:snap} pivots towards a Network Analysis lens, examining the propagation of propaganda within the Women Life Freedom movement. This section adopts a network-centric analytical methodology to dissect the intricate web of propaganda networks and their pervasive influence on public discourse within the Iranian Twittersphere. Chapter \ref{sec:ptc} embarks on an understanding from the perspective of Natural Language Processing (NLP) - it delves into the capabilities of Large Language Models (LLMs) to classify and explain propaganda techniques in natural language. 
+ How does online propaganda manifest, and how can it be detected and analyzed? To answer this, the exploration is bifurcated into two dimensions. Chapter \ref{sec:snap} pivots towards a Network Analysis lens, examining the propagation of propaganda within the Women Life Freedom also known as the Mahsa Amini movement. This section adopts a network-centric analytical methodology to dissect the intricate web of propaganda networks and their pervasive influence on public discourse within the Iranian Twittersphere. Chapter \ref{sec:ptc} embarks on an understanding from the perspective of Natural Language Processing (NLP) - it delves into the capabilities of Large Language Models (LLMs) to classify and explain propaganda techniques in natural language. 
 
-To set the foundation for these explorations, Chapter \ref{chap:computional_propaganda} lays out the background information on computational propaganda, its mechanisms, and potential countermeasures. Chapter \ref{chap:digital_dissidence_iran} provides context about the social movement in Iran, specifically focusing on the Women Life Freedom movement. Chapter \ref{chap:dataset} delves into the dataset used in this research, detailing its collection and structure. Finally, Chapter \ref{chap:disscussion} presents a conclusion and directions for future research in this domain.
+To set the foundation for these explorations, Chapter \ref{chap:computional_propaganda} lays out the background information on computational propaganda, its mechanisms, and potential countermeasures. Chapter \ref{chap:digital_dissidence_iran} provides context about the social movement in Iran, specifically focusing on the Women's movement. Chapter \ref{chap:dataset} delves into the dataset used in this research, detailing its collection and structure. Finally, Chapter \ref{chap:disscussion} presents a conclusion and directions for future research in this domain.
 
 
 % \section{Problem Statement}
@@ -125,42 +125,63 @@ While social media platforms have emerged as dominant channels for global commun
 
 This research aims to answer the following research questions:
  
+\begin{quote}
+    \textbf{RQ1:} \emph{Who are the political-ideological groupings active on Twitter in the wake of the Women Life Freedom movement?}
 
+    \textbf{RQ2:} \emph{How do these ideologically conflicting groupings use the hashtags, and how do they relate to propaganda techniques?}
 
-\begin{itemize}
-\item Who are the ideological groupings active on Twitter in the wake of the Mahsa Amini/Women.Life.Freedom movement?
-\item How do these ideologically conflicting groupings use the hashtags related to the movement?
-\item What are the dominant propaganda strategies these groupings use over time, and what are the successful strategies in redirecting public discourse? 
-\item While chatGPT-like tools can contribute to online manipulation by lowering the cost of creating content, how can we leverage it for good?
+    \textbf{RQ3:} \emph{What are the propaganda strategies and techniques these groupings use dominantly over time in their discourse, and what strategies have exerted the most significant influence on public discourse?}
 
-\end{itemize}
+    \textbf{RQ4:} \emph{While ChatGPT-like tools can contribute to online manipulation by lowering the cost of creating content, how can we leverage it to counter computational propaganda?}
+\end{quote}
+
 
 
 This thesis makes the following contributions: 
+
+\begin{enumerate}
+    \item \textbf{Algorithm for Ideological Affiliation Assignment}:
+    \begin{itemize}
+        \item Proposed an algorithm to determine ideological affiliations utilizing selected Twitter hashtags, which were identified through unsupervised clustering methodology and subsequently labeled.
+        \item Applied this algorithm to the discourse surrounding the ``Women Life Freedom'' movement in the Iranian Twittersphere.
+    \end{itemize}
+    
+    \item \textbf{Analysis of Political Ideological Communities in Iran}:
+    \begin{itemize}
+        \item Identified three primary political ideological communities within Iran.
+        \item Analyzed the usage of specific hashtags by each community, relating several to established propaganda techniques.
+        \item Observed that different ideological groups utilized identical hashtags for their respective agendas.
         \begin{enumerate}
-
-            \item We propose an algorithm to assign ideological affiliation based on a small set of Twitter hashtags identified by an unsupervised clustering methodology and labeled.
-            \item We applied this technique in the context of the Women Life Freedom movement discussion on Iranian Tweetersphere
-            \item We discovered three main political ideological communities in Iran, we discovered hashtags each community is using to promote their ideology. We discovered some of these hashtags maps to propaganda techniques well-established in academia. While ideologically opposite, these groupings are using the same hashtags to push their agendas.
-
-            \begin{enumerate}
-                \item All groups use Mahsa Amini hashtags (different variations)
-                \item Manipulative misspelling of hashtag to dilute the movement's online presence and exploit the auto-suggestion algorithm. 
-                \item Confirm Kermani's finding on Mahsa Amini hashtag variations introduced by I.R to dilute the movements online present, we find the same tactic is used with hashtag of OpIran by using `l' instead of I.
-                \item We observe that after Mahsa Amini's death, hashtags in all these three communities change to more radical and use the Mahsa Amini hashtag.
-                \item Women.Life.Freedom is used by M in their top 10 hashtags, used less by IR in their top 50, especially to denigrate the movement, and is not used by MEK in their top 50.
-                \item MEK and M are using hashtags with the names of the victims to incite emotions via use of propaganda techniques (such as Loaded Language), while IR is using the victims of the Shah Cheragh attack in the same manner and to blame the movement 
-                \item We observed that each community employs similar combinations of propaganda techniques: Reducto at hilterum (Guilt By Association), Slogan, Flag Waving, Loaded Language, Name Calling / Labeling, Virtue (Glistering Generalities). Furthermore we observe they use a persuasion technique known as Appeal To Time, indicating the time has come for action, as a propaganda technique.
-            \end{enumerate}
+            \item \textit{Mahsa Amini Hashtag Utilization}: All communities prominently used Mahsa Amini hashtags. However, the Islamic Republic used the hashtag to denigrate, promote restrictive ideologies such as state forced Hijab and Morality Police, and associate blame, employing the Reductio ad Hitlerum (Guilt By Association) propaganda technique to the movement for the Shah Cheragh terrorist attacks. Conversely, both the MEK and Monarchy employ an ``Appeal To Time" strategy, merging this hashtag with those of nationwide protests and strikes and appealing that time has come for this action, implying urgency. MEK distinctively couples it with hashtags like ``Death to oppressor whether king or leader" and connects this hashtag to their leader, ``Masoud Rajavi". The Monarchy, meanwhile, use the hashtag with a conjunction of the ``Everlasting King" hashtag and `I Will Give Attorneyship` a campaign endorsing Prince Reza Pahlavi's power of attorneyship for the people of Iran on change.org. 
             
-            \item we propose a methodology for finding dominant topics and trend analysis of discourse over a period of time using N-grams.
-            \begin{enumerate}
-                \item We show that Monarchy affiliated users insert Men Homeland Prosperity (M.H.P) that spreads with Sherwin Hajipour's Grammy award-winning song, composed of tweets. We show that the initial disseminator of M.H.P uses Guilt By Association propaganda technique by connecting Women Life Freedom to communism and suggests its 'incomplete' without 'Men Homeland Prosperity'.
-                \item 
-                We show that Reza Pahlavi became the most frequently used Bi-Gram in People's topics of discussion for seven weeks after the launch of an attorneyship campaign on change.org and in the first week, people's topic of discussion, reflect the monarchy's most frequently used propaganda terms and techniques in their discussions, namely appeal to fear by separationism and territorial integrity 
-            \end{enumerate}
-
-            
-            \item We can employ large language models to counterattack computational propaganda by training them to identify and explain propaganda techniques --- we propose a methodology for PropagandaTeacherGPT, an educational tool for the public.
+            \item \textit{Manipulative Hashtag Variations}: Confirmed Kermani's \cite{kermani2023mahsaamini} observation regarding the Islamic Republic's intentional misspellings of the Mahsa Amini hashtag to dilute the movement's online presence. A similar approach was identified with the OpIran hashtag, using `l' instead of `I'.
+            \item \textit{Post Mahsa Amini's Death Hashtag Evolution}: Identified a discernible increase in activity and shift towards more radical hashtags after Mahsa Amini's death.
+            \item \textit{Differential Hashtag Usage of ``Women.Life.Freedom''}: This hashtag showed varying usage levels among the communities. It is used by the Monarchy in their top 10 hashtags, used less by the Islamic Republic in their top 50—especially to promote Shia Ideology, blame, and denigrate the movement—and is not used by MEK in their top 50.
+            \item \textit{Emotionally Loaded Hashtags}: Both the Monarchy and MEK groups utilized hashtags related to victims to evoke emotions, while the Islamic Republic invoked the Shah Cheragh attack similarly.
+            \item \textit{Common Propaganda Techniques}: Several propaganda techniques were identified across the groups, including Reductio ad Hitlerum (Guilt By Association), Dictatorship, Slogan, Flag Waving, Appeal To Authority, Loaded Language, Name Calling/Labeling, and Virtue (Glistering Generalities). Furthermore, it was observed that these groups employ the Appeal To Time persuasion technique, here as a propaganda technique, calling for immanent action.
         \end{enumerate}
+    \end{itemize}
+    
+    \item \textbf{N-gram-based Trend Analysis}:
+    \begin{itemize}
+        \item Proposed a methodology for identifying dominant discourse topics and tracking discourse trends over time using N-gram analysis.
+        \begin{enumerate}
+            \item \textit{Monarchy Propaganda}: Dictatorship, Appeal To Fear, and Name Calling/Labeling propaganda techniques were observed in Monarchy dominant discourse.
+            \item \textit{Islamic Republic Propaganda}: Identified the Name Calling/Labeling propaganda technique and the persuasion technique of Appeal To Values, especially in Shia-related discourse, as propaganda.
+            \item \textbf{Influence of Propaganda Networks on Public Discourse}: The analysis identified that only the monarchy network had a noticeable influence in shifting public discourse.
+            \begin{enumerate}
+                \item \textit{Emergence of M.H.P}: Monarchy-affiliated users introduced the ``Men Homeland Prosperity (M.H.P)" slogan, which gained traction with Sherwin Hajipour's Grammy award-winning song, composed of tweets. It was shown that the primary propagator of M.H.P employs the Reductio ad Hitlerum (Guilt By Association) propaganda technique by connecting Women Life Freedom to communism and suggesting it's `incomplete' without `Men Homeland Prosperity'.
+                \item \textit{Reza Pahlavi's Bi-Gram Sudden Peak}: Reza Pahlavi emerged as a dominant bi-gram in discussions for seven weeks following the initiation of a change.org campaign. During the first week, public discourse mirrored the monarchy's propaganda terms, especially the ``Appeal To Fear" associated with separatism and territorial integrity. 
+            \end{enumerate}
+        \end{enumerate}
+    \end{itemize}
+    
+    \item \textbf{AI Generation of Natural Language Explanations of Their Label Prediction}:
+    \begin{itemize}
+    \item Proposed a data augmentation methodology using ChatGPT to generate explanations with varied objectives. This augmented data was then used to fine-tune LaMMA 2 for three distinct tasks: generating explanations using two different prompts and objectives and standalone label prediction. Empirical findings suggest that not many data annotations with explanations are required to fine-tune large language models in line with the findings of Zhou et al. \cite{zhou2023lima} that fine-tuning LLMs on a carefully curated limited training set can achieve comparable results with SoTA.
 
+        \item Acknowledging the limitations and inherent biases in AI-generated explanations, a methodology was outlined for the development and assessment of PropagandaTeacherGPT, an educational AI reinforced with human explanation annotations tailored for various audiences.
+    \end{itemize}
+\end{enumerate}
+
+ 

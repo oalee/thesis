@@ -170,62 +170,62 @@ However, despite its promising results, the study did acknowledge certain limita
 The research utilizes the SemEval 2023 Task 3 dataset \cite{piskorski-etal-2023-semeval}
  hereafter called PTD (Persuasion Technique Detection) dataset. Within this dataset, three distinct subtasks are offered, focusing on news articles in six languages: English, French, German, Italian, Polish, and Russian. For this study, the focus is primarily on the third subtask, Persuasion Techniques Detection.
 
-The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda, the distinguishing factor frequently resides in the intent \cite{JRC132862}.
+The Persuasion Techniques Detection subtask involves identifying persuasion techniques in every paragraph of a news article. It is a multi-label task at the paragraph level, classifying 23 persuasion techniques. Notably, the methodology and annotations in the PTD dataset are extensions of a previous SemEval 2021 contest that concentrated on propaganda detection \cite{da-san-martino-etal-2020-semeval}. Propaganda is often marked by its intention to disseminate biased or skewed information. Persuasion, on the other hand, is a broader term encompassing all attempts to influence people's beliefs, attitudes, intentions, motivations, or behaviors. It's a neutral term that doesn't necessarily imply misinformation or malintent. While all propaganda can be classified as persuasive, not all persuasion falls under propaganda, the distinguishing factor frequently resides in the intent and the technique \cite{JRC132862}.
 
-% Below are some of the categorized persuasion techniques \cite{piskorski-etal-2023-semeval,martino2020survey}:
+Below are the categorized persuasion techniques defined by Piskorski et al. \cite{piskorski-etal-2023-semeval}:
 
-% \begin{itemize}
-%     \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
-% \begin{itemize}
-%     \item \textit{Name Calling or Labelling}: Using specific labels to characterize an individual, group, object, or activity, often in a derogatory manner, but sometimes using terms the audience views positively.
-%     \item \textit{Guilt by Association}: Criticizing someone or something by linking them with another group, action, or idea that is viewed negatively by the audience.
-%     \item \textit{Casting Doubt}: Challenging the integrity or characteristics of a person or entity to cast suspicion on their overall trustworthiness or value.
-%     \item \textit{Appeal to Hypocrisy}: Attacking the subject by highlighting their inconsistencies or hypocritical behavior.
-%     \item \textit{Questioning the Reputation}: Targeting an entity by making negative assertions about them, particularly attacking their character and moral integrity, rather than focusing on the primary topic.
-% \end{itemize}
+\begin{itemize}
+    \item \textbf{Attack on Reputation}: The argument targets the participant's personality, experience, or deeds to question or undermine credibility. This can also apply to groups, organizations, objects, or activities.
+\begin{itemize}
+    \item \textit{Name Calling or Labelling}: Using specific labels to characterize an individual, group, object, or activity, often in a derogatory manner, but sometimes using terms the audience views positively.
+    \item \textit{Guilt by Association}: Criticizing someone or something by linking them with another group, action, or idea that is viewed negatively by the audience.
+    \item \textit{Casting Doubt}: Challenging the integrity or characteristics of a person or entity to cast suspicion on their overall trustworthiness or value.
+    \item \textit{Appeal to Hypocrisy}: Attacking the subject by highlighting their inconsistencies or hypocritical behavior.
+    \item \textit{Questioning the Reputation}: Targeting an entity by making negative assertions about them, particularly attacking their character and moral integrity, rather than focusing on the primary topic.
+\end{itemize}
 
-%     \item \textbf{Justification}: Comprises a statement and an explanation or appeal, where the latter justifies or supports the statement.
-%    \begin{itemize}
-%     \item \textit{Flag Waiving}: Evoking patriotism or identity, and endorsing a concept by emphasizing a group's pride or the benefits for that group.
-%     \item \textit{Appeal to Authority}: Lending credence to a statement or idea by attributing it to a recognized authoritative figure or entity.
-%     \item \textit{Appeal to Popularity}: Supporting an argument by claiming it is the popular view or that the majority holds this perspective.
-%     \item \textit{Appeal to Values}: Giving importance to an idea by associating it with values cherished by the audience.
-%     \item \textit{Appeal to Fear, Prejudice}: Advancing or rejecting a notion based on eliciting fear or prejudice in the audience.
-% \end{itemize}
+    \item \textbf{Justification}: Comprises a statement and an explanation or appeal, where the latter justifies or supports the statement.
+   \begin{itemize}
+    \item \textit{Flag Waiving}: Endorsing a concept by emphasizing a group's pride or the benefits for that group.
+    \item \textit{Appeal to Authority}: Lending credence to a statement or idea by attributing it to a recognized authoritative figure or entity.
+    \item \textit{Appeal to Popularity}: Supporting an argument by claiming it is the popular view or that the majority holds this perspective.
+    \item \textit{Appeal to Values}: Giving importance to an idea by associating it with values cherished by the audience.
+    \item \textit{Appeal to Fear, Prejudice}: Advancing or rejecting a notion based on eliciting fear or prejudice in the audience.
+\end{itemize}
         
-%     \item \textbf{Simplification}: Excessively simplifies a problem, usually regarding the cause, consequence, or existence of choices.
+    \item \textbf{Simplification}: Excessively simplifies a problem, usually regarding the cause, consequence, or existence of choices.
     
-%      \begin{itemize}
-%     \item \textit{Causal Oversimplification}: Attributing a situation to a singular cause when multiple factors may be at play.
-%     \item \textit{False Dilemma or No Choice}: Presenting only two possible options when more exist. At its peak, it prescribes a specific course of action, negating all alternatives.
-%     \item \textit{Consequential Oversimplification}: Describing a chain reaction from an initial event that leads to increasingly unlikely outcomes, often in a dramatic manner.
-% \end{itemize}
+     \begin{itemize}
+    \item \textit{Causal Oversimplification}: Attributing a situation to a singular cause when multiple factors may be at play.
+    \item \textit{False Dilemma or No Choice}: Presenting only two possible options when more exist. At its peak, it prescribes a specific course of action, negating all alternatives.
+    \item \textit{Consequential Oversimplification}: Describing a chain reaction from an initial event that leads to increasingly unlikely outcomes, often in a dramatic manner.
+\end{itemize}
 
 
-%     \item \textbf{Distraction}: Diverts focus away from the main topic or argument to distract the reader.
+    \item \textbf{Distraction}: Diverts focus away from the main topic or argument to distract the reader.
 
-%    \begin{itemize}
-%     \item \textit{Strawman}: Creating a distorted version of an opponent's argument to easily refute it, while avoiding the actual issue.
-%     \item \textit{Red Herring}: Introducing an unrelated or irrelevant topic to divert the audience's attention from the main discussion.
-%     \item \textit{Whataboutism}: Challenging an opponent's stance by pointing out their perceived hypocrisy, without addressing their original argument.
-% \end{itemize}
-%     \item \textbf{Call}: Not an argument, but encouragement to act or think in a particular way.
-%      \begin{itemize}
-%     \item \textit{Slogans}: A memorable phrase, often with emotional resonance, that can include categorization or generalizations.
-%     \item \textit{Conversation Killer}: Terms that stifle in-depth discussion or critical analysis on a subject.
-%     \item \textit{Appeal to Time}: An argument built around the notion that the moment is right for a specific action or change.
-% \end{itemize}
+   \begin{itemize}
+    \item \textit{Strawman}: Creating a distorted version of an opponent's argument to easily refute it, while avoiding the actual issue.
+    \item \textit{Red Herring}: Introducing an unrelated or irrelevant topic to divert the audience's attention from the main discussion.
+    \item \textit{Whataboutism}: Challenging an opponent's stance by pointing out their perceived hypocrisy, without addressing their original argument.
+\end{itemize}
+    \item \textbf{Call}: Not an argument, but encouragement to act or think in a particular way.
+     \begin{itemize}
+    \item \textit{Slogans}: A memorable phrase, often with emotional resonance, that can include categorization or generalizations.
+    \item \textit{Conversation Killer}: Terms that stifle in-depth discussion or critical analysis on a subject.
+    \item \textit{Appeal to Time}: An argument built around the notion that the moment is right for a specific action or change.
+\end{itemize}
 
-%     \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
-%    \begin{itemize}
-%     \item \textit{Loaded Language}: Employing words with strong emotional connotations to sway audience opinion.
-%     \item \textit{Obfuscation, Intentional Vagueness, Confusion}: Using intentionally unclear or ambiguous language, allowing for varied audience interpretations.
-%     \item \textit{Exaggeration or Minimisation}: Amplifying or downplaying something beyond its actual scale or significance.
-%     \item \textit{Repetition}: Reiterating a phrase or idea with the intent of instilling it in the audience's mind.
-% \end{itemize}
+    \item \textbf{Manipulative Wording}: Specific language is used to impact the reader emotionally, containing non-neutral, confusing, exaggerating, or loaded words or phrases.
+   \begin{itemize}
+    \item \textit{Loaded Language}: Employing words with strong emotional connotations to sway audience opinion.
+    \item \textit{Obfuscation, Intentional Vagueness, Confusion}: Using intentionally unclear or ambiguous language, allowing for varied audience interpretations.
+    \item \textit{Exaggeration or Minimisation}: Amplifying or downplaying something beyond its actual scale or significance.
+    \item \textit{Repetition}: Reiterating a phrase or idea with the intent of instilling it in the audience's mind.
+\end{itemize}
 
         
-% \end{itemize}
+\end{itemize}
 
 
 \begin{figure}[htbp]
@@ -248,7 +248,7 @@ The Persuasion Techniques Detection subtask involves identifying persuasion tech
 \end{figure}
 
 \section{Methodology}
-
+This section delineates the methodology employed for this section of the study, encompassing four main facets: first, the process of augmenting the PTD dataset with explanations with ChatGPT; second, the curation of the training dataset; third the experimental configurations for model training; and finally, the method used for evaluation of the accuracy of the label prediction.
 
 \subsection{Augmenting PTD with GPT3.5 Explanations}
 
@@ -356,9 +356,11 @@ Addressing class imbalances in multi-lingual, multi-label datasets is especially
 \subsection{Experimental Setting}
 The research utilized the chat-optimized variant of LLaMA 2 for fine-tuning. This training took place on the DSRI cluster provided by Maastricht University, using one Tesla V100 - 32GB GPU. The context length of 1024 tokens was chosen for training efficiency as each individual input and output paragraph in the training set is less than 1024 tokens. The model was trained in batches of 16, with a learning rate of 2e-5.
 
+\subsection{Evaluation}
+The ``instruction\_only\_labels" prompt is employed for evaluations. A temperature setting of 0, top probability of 1, and number of beans of 1 were utilized to sample from the transformer model in a more deterministic manner. Predictions were submitted to the organizers of SemEval 2023 \cite{piskorski-etal-2023-semeval} through their submission portal for evaluation.\footnote{The results are accessible from \url{https://propaganda.math.unipd.it/semeval2023task3/leaderboard.php} under team name oalee.} The organizers present two surprise languages, Georgian and Greek, for the test set. In these evaluations, two key metrics are considered: F1 Micro and F1 Macro. The F1 score measures a test's accuracy, considering precision and recall \cite{sokolova2009systematic}. Specifically, {F1 Micro} computes the F1 score globally by aggregating true positives, false negatives, and false positives across multiple classes, providing a view of the overall performance across all classes. In contrast, F1 Macro calculates the F1 score individually for each class and then takes their average. While the model is designed for a dual task of prediction and generating explanation, it's important to acknowledge that since these examples are generated using ChatGPT, they inherit the biases of the underlying model. Such outputs necessitate human validation to ensure validity and cannot be trusted standalone.
 
 \section{Results}
-
+This section is organized into two main parts. The initial segment provides an overview of the dataset derived from the explanation augmentation methodology. Subsequently, the outcomes from the LLaMA2 model, fine-tuned on this dataset, are presented in terms of prediction accuracy.
 
 % Second figure with explanation augmented distributions
 
@@ -390,11 +392,10 @@ The explanation augmented label distributions provide a visualization of the num
 
 Below are randomly selected English samples of generated explanations from the augmented dataset. Each sample's explanation is sampled twice.
 
-\begin{itemize}
-
-\item
+\begin{enumerate}
+ \item
 \textbf{Input:}
-"Once again the media are blaming the messenger instead of dealing with Islamic violence."
+``Once again the media are blaming the messenger instead of dealing with Islamic violence."
 
 \textbf{Labels:} Whataboutism
 
@@ -402,11 +403,11 @@ Below are randomly selected English samples of generated explanations from the a
 The text exhibits the propaganda technique of Whataboutism. Whataboutism is employed when the speaker deflects criticism or blames another party instead of addressing the main issue at hand. In this case, the author of the text accuses the media of blaming the messenger instead of addressing Islamic violence. By using Whataboutism, the author attempts to divert attention away from the topic of Islamic violence and shift the blame onto the media. This technique aims to manipulate the audience's perception and avoid addressing the actual issue.
 
 \textbf{Generated Explanation 2:}
-The text contains the propaganda technique of 'Whataboutism.' This technique is employed by diverting attention from the main issue, which is the media's blame on the messenger, and shifting the focus to another issue, namely Islamic violence. By doing so, the text aims to undermine the legitimacy of the media's criticism and deflect attention away from the original topic.
+The text contains the propaganda technique of `Whataboutism.' This technique is employed by diverting attention from the main issue, which is the media's blame on the messenger, and shifting the focus to another issue, namely Islamic violence. By doing so, the text aims to undermine the legitimacy of the media's criticism and deflect attention away from the original topic.
 
 \item
 \textbf{Input:}
-"Share their articles on your own social media accounts. If they can’t get their work out there, we can help."
+``Share their articles on your own social media accounts. If they can’t get their work out there, we can help."
 
 \textbf{Labels:} False Dilemma No Choice
 
@@ -418,7 +419,7 @@ The text contains the propaganda technique known as False Dilemma-No Choice. Thi
 
 \item
 \textbf{Input:}
-"Then suddenly, those illegal aliens claimed they were being denied an opportunity to file for asylum or were not receiving due process. They filed a case in the Federal courts and were assigned to a Kritarch, Patti Saris, who apparently thinks she runs immigration policy, even after aliens have had their day in court. Saris thinks she can usurp the Constitution of the United States based on her whims regarding immigration policy."
+``Then suddenly, those illegal aliens claimed they were being denied an opportunity to file for asylum or were not receiving due process. They filed a case in the Federal courts and were assigned to a Kritarch, Patti Saris, who apparently thinks she runs immigration policy, even after aliens have had their day in court. Saris thinks she can usurp the Constitution of the United States based on her whims regarding immigration policy."
 
 \textbf{Labels:} Causal Oversimplification, Repetition
 
@@ -452,7 +453,7 @@ The text contains the propaganda technique of Appeal to Authority. This techniqu
 
 \item
 \textbf{Input:}
-"Human beings are naturally ordered towards the truth, and we have to work at assuming a lie. This is why confidence tricksters can be successful, why lying works for getting what you want; people don’t see it coming. The first natural assumption is trust, at least at the basic level of expecting truth most of the time. We therefore instinctively see lying as a betrayal of trust."
+``Human beings are naturally ordered towards the truth, and we have to work at assuming a lie. This is why confidence tricksters can be successful, why lying works for getting what you want; people don’t see it coming. The first natural assumption is trust, at least at the basic level of expecting truth most of the time. We therefore instinctively see lying as a betrayal of trust."
 
 \textbf{Labels:} None
 
@@ -462,24 +463,226 @@ The provided text does not contain any propaganda labels. It appears to be a sta
 \textbf{Generated Explanation 2:}
 No propaganda techniques were identified in the text. The text primarily discusses human nature and the instinctive expectation of truth. It explores how lying can be successful due to people's natural assumption of trust and the subsequent betrayal of that trust when lies are detected. The absence of propaganda labels in the text indicates that it focuses more on general observations and insights rather than employing specific propaganda techniques.
 
-\end{itemize}
+\end{enumerate}
 
 \subsection{Evaluation}
 
-\arnote{I'm re-running the training to get the accuracy metric over checkpoints. We'll have an interesting finding, after 500 steps (8000 training samples) we  almost reach the best accuracy, showcasing the power of pre-trained LLMs, and less data necessary to be labeled by human annotators}
+
+
+In a handful of scenarios, the model exhibited tendencies to hallucinate labels such as Appeal\_to\_Happiness, Appeal\_to\_Uncertainty, Dilemma, Appeal\_to\_Futuro\footnote{From the Italian test set.}, Appeal\_to\_Fear (the correct label is Appeal\_to\_Fear-Prejudice), and Appeal\_to\_Science. When such anomalies occurred, these hallucinated labels were removed. This occasional behavior can be attributed to the model's token-sampling nature and the lack of mechanisms such as standalone tokens for techniques and reinforcement learning to ensure the model predicts only valid labels.
+
+Figure \ref{fig:train_loss} illustrates the training loss, with the noticeable dip corresponding to the completion of one epoch, indicating overfitting of the model. Figure \ref{fig:accuracy_p} displays the F1 Scores at each checkpoint of the model. Tables \ref{tab:en} through \ref{tab:ka} present the model's accuracy in comparison to state-of-the-art (SoTA) models; the model of this research is presented as \textbf{ExLLaMA} and for each language, the checkpoint with the highest F1 Micro is used. From an accuracy standpoint, after 700 steps (equivalent to 11,200 samples), the model, on average, achieves its near-peak F1 Micro score and overall accuracy. This research serves as a proof of concept, showcasing that large language models can be optimized for the dual tasks of prediction and generating explanations and can attain top-tier accuracy even with a limited training set. This observation aligns with the findings of Zhou et al. \cite{zhou2023lima}. In their work, the authors demonstrated that with a carefully curated set of merely 1,000 samples, LLaMA could be fine-tuned and showcase robust performance comparable to models trained with much more data.
+ 
+Acknowledging the limitation of AI-generated explanations, the subsequent section proposes a methodology for the development and assessment of PropagandaTeacherGPT using human annotations of explanations tailored for various audiences.
+
+
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{sections/images/train_loss.png}
+    \caption{Train loss}
+    \label{fig:train_loss}
+\end{figure}
+
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=\textwidth]{sections/images/ptc.png}
+    \caption{F1 Scores of Training Checkpoints. The SoTA F1  Macro Score is set from the SoTA Micro F1 Score model.}
+    \label{fig:accuracy_p}
+\end{figure}
+
+\noindent
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+vera & 0.44937 & 0.21698 \\ \hline
+\textbf{ExLLaMA} & 0.41206 & 0.18622 \\ \hline
+KInIT & 0.40515 & 0.17044 \\ \hline
+DSHacker & 0.39029 & 0.15887 \\ \hline
+ACS & 0.38628 & 0.17360 \\ \hline
+NAP & 0.38148 & 0.17247 \\ \hline
+APatt & 0.37562 & 0.12919 \\ \hline
+ReDASPersuasion & 0.36553 & 0.09843 \\ \hline
+QCRITeam & 0.36490 & 0.19847 \\ \hline
+NLUBot101 & 0.36058 & 0.19722 \\ \hline
+TeamAmpa & 0.35951 & 0.18471 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the English language.}\label{tab:en}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+vera & 0.59919 & 0.28122 \\ \hline
+KInIT & 0.58544 & 0.28580 \\ \hline
+\textbf{ExLLaMA} & 0.57122 & 0.27299 \\ \hline
+ReDASPersuasion & 0.56486 & 0.17531 \\ \hline
+DSHacker & 0.56480 & 0.23300 \\ \hline
+MarsEclipse & 0.54888 & 0.23192 \\ \hline
+NAP & 0.53879 & 0.26609 \\ \hline
+TeamAmpa & 0.52597 & 0.27214 \\ \hline
+QCRITeam & 0.51661 & 0.24156 \\ \hline
+SharoffAndLepekhin & 0.51582 & 0.17610 \\ \hline
+SinaaAI & 0.48048 & 0.17531 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Italian language.}\label{tab:it}
+\end{minipage}
+\vspace{2em}
+\noindent
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+KInIT & 0.43343 & 0.24205 \\ \hline
+vera & 0.42635 & 0.25979 \\ \hline
+MarsEclipse & 0.39550 & 0.22110 \\ \hline
+DSHacker & 0.38588 & 0.20209 \\ \hline
+\textbf{ExLLaMA} & 0.38032 & 0.22600 \\ \hline
+TeamAmpa & 0.37781 & 0.22740 \\ \hline
+QCRITeam & 0.36828 & 0.21594 \\ \hline
+ReDASPersuasion & 0.35965 & 0.15988 \\ \hline
+ACS & 0.33136 & 0.18251 \\ \hline
+NAP & 0.32841 & 0.15809 \\ \hline
+NLUBot101 & 0.32298 & 0.20052 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Russian language.}\label{tab:ru}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+KInIT & 0.49699 & 0.32169 \\ \hline
+vera & 0.49238 & 0.34815 \\ \hline
+NAP & 0.46869 & 0.32171 \\ \hline
+\textbf{ExLLaMA} & 0.46401 & 0.28958 \\ \hline
+ReDASPersuasion & 0.46311 & 0.26952 \\ \hline
+DSHacker & 0.46249 & 0.25999 \\ \hline
+MarsEclipse & 0.43601 & 0.25006 \\ \hline
+TeamAmpa & 0.43442 & 0.30544 \\ \hline
+QCRITeam & 0.42566 & 0.27344 \\ \hline
+NLUBot101 & 0.39580 & 0.25431 \\ \hline
+ACS & 0.39364 & 0.25458 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the French language.}\label{tab:fr}
+\end{minipage}
+\vspace{2em}
+\noindent
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+KInIT & 0.27928 & 0.16332 \\ \hline
+DSHacker & 0.27827 & 0.13809 \\ \hline
+vera & 0.27668 & 0.19865 \\ \hline
+QCRITeam & 0.27261 & 0.15614 \\ \hline
+NAP & 0.25803 & 0.16394 \\ \hline
+TeamAmpa & 0.24098 & 0.19388 \\ \hline
+ACS & 0.23529 & 0.09411 \\ \hline
+SinaaAI & 0.23422 & 0.06936 \\ \hline
+MaChAmp & 0.21465 & 0.12929 \\ \hline
+\textbf{ExLLaMA} & 0.20398 & 0.04842 \\ \hline
+Riga & 0.16391 & 0.03632 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the German language.}\label{tab:gr}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+vera & 0.44964 & 0.20228 \\ \hline
+KInIT & 0.43105 & 0.24194 \\ \hline
+NAP & 0.42180 & 0.24577 \\ \hline
+TeamAmpa & 0.41164 & 0.26631 \\ \hline
+DSHacker & 0.40753 & 0.15872 \\ \hline
+MarsEclipse & 0.40604 & 0.17569 \\ \hline
+ReDASPersuasion & 0.39677 & 0.16817 \\ \hline
+QCRITeam & 0.38687 & 0.17241 \\ \hline
+\textbf{ExLLaMA} & 0.37851 & 0.19896 \\ \hline
+ACS & 0.37195 & 0.23262 \\ \hline
+APatt & 0.36570 & 0.14969 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Polish language.}\label{tab:po}
+\end{minipage}
+\vspace{2em}
+\noindent
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+vera & 0.40674 & 0.19466 \\ \hline
+KInIT & 0.39869 & 0.20301 \\ \hline
+\textbf{ExLLaMA} & 0.39620 & 0.16316 \\ \hline
+TeamAmpa & 0.38106 & 0.24366 \\ \hline
+DSHacker & 0.37605 & 0.16803 \\ \hline
+QCRITeam & 0.37191 & 0.17515 \\ \hline
+NAP & 0.36996 & 0.18065 \\ \hline
+ACS & 0.31730 & 0.13934 \\ \hline
+NLUBot101 & 0.30459 & 0.15092 \\ \hline
+SinaaAI & 0.30169 & 0.13920 \\ \hline
+SharoffAndLepekhin & 0.28149 & 0.07445 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Spanish language.}\label{tab:es}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+vera & 0.54174 & 0.25994 \\ \hline
+KInIT & 0.53086 & 0.26292 \\ \hline
+MarsEclipse & 0.52962 & 0.24197 \\ \hline
+DSHacker & 0.52006 & 0.21069 \\ \hline
+NAP & 0.50953 & 0.27195 \\ \hline
+ReDASPersuasion & 0.50750 & 0.21182 \\ \hline
+QCRITeam & 0.50207 & 0.24889 \\ \hline
+\textbf{ExLLaMA} & 0.49351 & 0.24382 \\ \hline
+TeamAmpa & 0.48811 & 0.28106 \\ \hline
+APatt & 0.48375 & 0.17692 \\ \hline
+ACS & 0.46133 & 0.24149 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Greek language.}\label{tab:ge}
+\end{minipage}
+\vspace{2em}
+\noindent
+\begin{minipage}{0.5\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Team & F1 Micro & F1 Macro \\ \hline
+KInIT & 0.46023 & 0.37995 \\ \hline
+vera & 0.44800 & 0.32019 \\ \hline
+SinaaAI & 0.43243 & 0.22689 \\ \hline
+DSHacker & 0.42657 & 0.29866 \\ \hline
+QCRITeam & 0.42368 & 0.29951 \\ \hline
+NAP & 0.41261 & 0.30615 \\ \hline
+TeamAmpa & 0.40816 & 0.25854 \\ \hline
+Riga & 0.36190 & 0.20869 \\ \hline
+\textbf{ExLLaMA} & 0.35032 & 0.23003 \\ \hline
+ACS & 0.33544 & 0.24818 \\ \hline
+MaChAmp & 0.30100 & 0.22056 \\ \hline
+\end{tabular}
+\captionof{table}{Comparison of F1 Scores for the Georgian language.}\label{tab:ka}
+\end{minipage}
 
 \section{A Methodology for PropagandaTeacherGPT}
 
 Explaining the decisions made by neural networks has emerged as a pivotal focus within modern AI research. While the methodology presented does not elucidate the inner workings of the model in the manner classical explainable AI does, it offers a pragmatic approach to explain model prediction. Moreover, even when AI models are interpretable, such as those utilizing game theory or other mathematical frameworks, they aren't necessarily explainable to the general public. These interpretations are often deeply entrenched in technical jargon and complex theoretical constructs. To make AI truly understandable, the explanations must be rendered in layman's terms, with the audience's background and knowledge level considered \cite{reiter2019nlg}.
 
-This research empirically demonstrated, as a proof of concept, that LLMs can be effectively trained on various objectives to deliver natural language explanations in conjunction with their predictions. Nonetheless, caution is warranted: GPT-generated label explanations cannot be deemed reliable without proper validation, as they carry inherent biases of the AI model.
+This research empirically demonstrated, as a proof of concept, that LLMs can be effectively trained on various objectives to deliver natural language explanations in conjunction with their predictions. Nonetheless, caution is warranted: AI-generated label explanations cannot be deemed reliable without proper validation, as they carry inherent biases of the AI model.
 
 This section aims to detail a methodology for the development and assessment of `PropagandaTeacherGPT'. The proposed methodology is structured as follows:
 
 \begin{enumerate}
 \item \textbf{Identification of Target Groups}: Initiate by distinguishing the primary audience segments. These segments should encompass academia, policymakers, and various subdivisions within the general public, which can be categorized by age brackets like young children, adolescents, adults, and seniors. Each group's distinct cognitive abilities and baseline knowledge will guide the crafting of age-appropriate and context-relevant explanations.
 
-\item \textbf{Dataset Curation}: Compile a dataset prioritizing an equal distribution for each propaganda technique across multiple languages. The emphasis should not primarily be on the volume of the dataset but rather on achieving a balanced representation of all techniques to ensure comprehensive training. This is in line with the empirical findings of this research that 11200 samples were sufficient for attaining the targeted model accuracy. This aligns with findings from the "LIMA: Less Is More for Alignment" \cite{zhou2023lima} study, which indicates that LLMs can perform effectively with a limited dataset of even 1,000 carefully curated samples. 
+\item \textbf{Dataset Curation}: Compile a dataset prioritizing an equal distribution for each propaganda technique across multiple languages. The emphasis should not primarily be on the volume of the dataset but rather on achieving a balanced carefully curated representation of all techniques across various languages.  
 
 
 \item \textbf{Human Annotation}: Collaborate with domain experts to annotate and explain these techniques. Given the predetermined target groups:
@@ -490,19 +693,19 @@ This section aims to detail a methodology for the development and assessment of 
 \begin{itemize}
 \item \textit{Positive Targets}: Those who stand to benefit or are portrayed favorably through the use of the propaganda technique.
 \item \textit{Negative Targets}: Those who are depicted in a negative light or stand to suffer due to the propaganda technique.
-\item \textit{Objective}: What is the objective of the propaganda within the input? This provides a neutral, unbiased description of the propaganda technique's intention.
+\item \textit{Objective}: What is the objective of the propaganda within the text? This provides a neutral, unbiased description of the propaganda technique's intention.
 \end{itemize}
 \end{itemize}
 
 
-\item \textbf{Crafting Custom Prompts}: For each target group, formulate specific prompts that guide the model in generating explanations tailored to the audience segment. These prompts can explicitly signal the intended audience or level of complexity, such as "Explain this propaganda technique as if I am a five-year-old" or "Provide an in-depth explanation suitable for a legal professional." These audience-aware prompts aid in directing the model's response to align with the cognitive abilities and knowledge base of the specified group.
+\item \textbf{Fine-Tuning with Custom Prompts}: For distinct objectives, it's essential to curate specific prompts that guide the model in generating explanations tailored to various audience segments or tasks. These prompts not only signal the intended audience or the depth of complexity but also the nature of the response and task. For instance, a prompt might be structured as ``Explain propaganda techniques with a child-friendly approach", ``Provide a detailed breakdown suitable for an expert in legal studies", or ``Identify targets and objective of propaganda for policy-makers''. Moreover, standalone tokens need to be introduced for different propaganda techniques. This then is used to fine-tune a pre-trained LLM. Subsequently, a reinforcement learning phase is implemented to ensure the model restricts its predictions to only valid labels. 
 
-\item \textbf{Evaluation Mechanism}: The evaluation hinges on the cosine similarity metric, which measures the semantic alignment of AI-generated explanations to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One potent mechanism to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its capability needs to be extended. The aim is to harness the TSDAE to generate embeddings encapsulating the richer semantic content of entire paragraphs. This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This structured approach provides a tangible and quantifiable means to assess the fidelity and effectiveness of the AI explanations.
+\item \textbf{Evaluation Mechanism}: The evaluation is based on the cosine similarity metric, set to measure the semantic alignment of AI-generated explanations and predictions to a gold-standard human-annotated test set. To effectively apply this metric, it is essential to convert the textual data into numerical representations, commonly known as embeddings. One approach to obtain these embeddings is the Transformer-based Denoising AutoEncoder (TSDAE) \cite{wang2021tsdae}. While TSDAE has traditionally been used for creating sentence-level embeddings, which condense the semantic essence of a sentence into a compact vector, for the scope of this methodology, its utility in this research is extended to both sentence and paragraph levels. This ensures that individual propaganda targets\footnote{Targets of propaganda cannot be easily defined in a finite set. Terms such as `Barack Obama', `Barack Hossein Obama', and `Obama' refer to the same entity. Moreover, depending on the context and language, targets vary.} (at the sentence level) and broader objectives and explanations (at the paragraph level) are adequately captured.  This adaptation ensures that the complex narratives of explanations, which often span several sentences, are adequately represented in the generated embeddings. Once both AI and human explanations, targets, or objectives are represented in this format, their cosine similarity is calculated. A higher cosine similarity value indicates closer semantic alignment, suggesting that the AI's generated explanation closely mirrors the human expert's interpretation. This approach provides a quantifiable metric to assess the fidelity and effectiveness of AI explanations and predictions.
 
 \item \textbf{Bias Correction via Reinforcement Learning (RL)}: Given the inherent biases that AI models, especially pre-trained ones, might have, it's crucial to correct these biases to generate more neutral and accurate explanations. This correction can be achieved through reinforcement learning:
 
 \begin{itemize}
-\item \textit{Reward Mechanism}: Design a reward mechanism where the model receives positive feedback when it produces explanations that align with human expert annotations and are less biased and a penalty for biased or misaligned explanations.
+\item \textit{Reward Mechanism}: Design a reward mechanism where the model receives positive feedback when it produces labels, objectives, targets, and explanations that align with human annotations and are less biased and a penalty for biased or misaligned predictions.
 
 \item \textit{Feedback Loop}: Introduce a continuous feedback loop where domain experts or crowd-sourced evaluators assess the generated explanations. Their feedback serves as a signal to adjust the model's outputs, reducing bias iteratively.
 
@@ -512,5 +715,5 @@ This section aims to detail a methodology for the development and assessment of 
 
 \end{enumerate}
 
-By adhering to this methodological blueprint, the endeavor is to yield explanations that harmonize with human explanation processes, ensuring clarity and minimized biases, while resonating effectively with a spectrum of audience profiles.
+By adhering to this methodological blueprint, the endeavor is to yield explanations that harmonize with human explanation processes, ensuring clarity and minimizing biases while resonating effectively with a spectrum of audience profiles.
 
