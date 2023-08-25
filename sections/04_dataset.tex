@@ -4,7 +4,7 @@
 
 The rapid digitization and growth of social media platforms have facilitated the emergence of various socio-political movements worldwide \cite{castells2015networks}. Among these platforms, Twitter stands out due to its microblogging nature, enabling users to express opinions, mobilize support, and document live events \cite{java2007we}. The Women Life Freedom movement, which burgeoned in Iran, is one such example of how socio-political sentiments manifest on digital platforms \cite{kermani2023mahsaamini}. This chapter delves into the dataset compiled from Twitter, capturing tweets related to this movement. This chapter presents a comprehensive understanding of the data collection methodology, the reasoning behind choosing specific search queries, and an overview of the results that provide a snapshot of the movement's digital footprint.
 
-\section{Methdology}
+\section{Data Collection}
 
 
 This study's primary data source is Twitter, focusing on Women.Life.Freedom movement. The data was collected using snscrape\footnote{\url{https://github.com/JustAnotherArchivist/snscrape}}, a Python library that scrapes Twitter data without the need for API access. This approach was chosen because Twitter recently discontinued its Academic API, which previously allowed researchers to access historical and real-time Twitter data. 
@@ -17,7 +17,7 @@ The rationale behind selecting these specific queries for gathering a user pool 
 
 Unfortunately, the dataset could not be updated beyond April 2023 as snscrape also ceased functioning. Furthermore, due to the limitations of snscrape and the unavailability of Twitter's Academic API, the follower, retweets, and like data could not be collected. This represents a significant limitation in the data collection process, affecting the ability to fully understand the dissemination of information and the structure of interactions among the Twitter users involved in the movement.
 
-\section{Result}
+\section{Data Characteristics}
 
  
 
@@ -35,10 +35,10 @@ When analyzing the distributions of user tweet counts from Figure \ref{fig:users
     \end{subfigure}
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\textwidth]{sections/images/user_date_month_year.png}
-        \caption{Monthly User Account Creation Dates Distribution Post-September 2022}
+        \caption{Monthly User Account Creation Dates Distribution Post 2022}
         \label{fig:user-month-creation}
     \end{subfigure}
-    \caption{User Account Creation Dates Distribution}
+    \caption{User Account Creation Date Distribution}
     \label{fig:user-creation-dates}
 \end{figure}
 \begin{figure}[h]
@@ -53,7 +53,7 @@ When analyzing the distributions of user tweet counts from Figure \ref{fig:users
         \caption{Tweets Distribution of Accounts Created After Mahsa (after September 14, 2022)}
         \label{fig:users-after-mahsa-tweet-count}
     \end{subfigure}
-    \caption{Distribution of Users' Tweet Counts Before and After Mahsa}
+    \caption{Distribution of Users' Tweet Counts Before and After Mahsa. Both x and y axes are set to log scale.}
     \label{fig:users-tweet-count-mahsa}
 \end{figure}
 

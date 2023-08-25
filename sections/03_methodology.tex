@@ -19,13 +19,10 @@ This research adopts a mixed-methods approach to rigorously investigate the infl
 Here the objective is to cluster community networks to find ideological hashtag network clusters.
 This step involves clustering the data and identifying hashtags from clusters to enable data analysis. The process involves a cycle of constructing a bipartite graph, applying the Leiden algorithm, and analyzing the resulting clusters for ideological overlaps. The graph is created with user and hashtag nodes. A user node is connected to a hashtag node if the user has used that hashtag during a selected period, with the edge weight equal to the number of times the user has used the hashtag. The top $n$ hashtags are included in the analysis, with $n$ being determined through experimentation to optimize the clarity of ideological distinctions among clusters.
 
-This process is conducted over two distinct periods, termed "Before Mahsa" (January 2022 to September 14, 2022) and "After Mahsa" (September 14, 2022 to April 1, 2023). The period "Before Mahsa" is selected to identify pre-existing networks. These results are then evaluated by comparing the consistency between these two periods.
-
-\vspace{0.1em}
-
+This process is conducted over two distinct periods, termed ``Before Mahsa" (January 2022 to September 14, 2022) and ``After Mahsa" (September 14, 2022 to April 1, 2023). The period ``Before Mahsa" is designed to identify pre-existing networks. These results are then evaluated by comparing the consistency between these two periods. \\ \\
 \textit{Procedure:}
 \begin{enumerate}
-\item Choose a study period: "Before Mahsa" or "After Mahsa" and select an initial number of top hashtags ($n$).
+\item Choose a study period: ``Before Mahsa" or ``After Mahsa" and select an initial number of top hashtags ($n$).
 \item Construct a bipartite graph with users and the top $n$ hashtags as nodes for the selected period. An edge connects a user node to a hashtag node if that user has used the corresponding hashtag during the selected period. The weight of an edge between a user and a hashtag node is set to the number of times the user has used the hashtag.
 \item Apply the Leiden community detection algorithm to the bipartite graph to cluster the users and hashtags.
 \item Analyze the top hashtags within each cluster from both periods for ideological overlaps. If minimal ideological overlap is observed, the algorithm is done. If not, adjust the number of top hashtags ($n$) and repeat steps 1-4. 
@@ -38,12 +35,10 @@ In the early stages of this study, various methodologies were explored to optimi
 
 
 Here, the objective is to label hashtags associated with ideologies in the dataset for a deterministic clustering of the propaganda networks. 
-The common approach to assigning ideological affiliation involves labeling data and training a model on the labeled data. However, when done by a single individual, this process is methodologically flawed due to potential bias and a limited perspective. Hashtags, commonly found in digital communications, particularly on platforms like Twitter, have increasingly been employed as tools for propaganda; specifically, they can serve as slogans that capture and convey political tenets, sentiments, or affiliations. \cite{kreis2017refugeesnotwelcome}. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
+The common approach to assigning ideological affiliation involves labeling data and training a model on the labeled data. However, when done by a single individual, this process is methodologically flawed due to potential bias and a limited perspective. Hashtags, commonly found in digital communications, particularly on platforms like Twitter, have increasingly been employed as tools for propaganda; specifically, they can serve as slogans that capture and convey political tenets, sentiments, or affiliations~\cite{kreis2017refugeesnotwelcome}. Given these factors, this study opts for an alternative methodology of labeling a minimal set of hashtags. A set of a couple of hundred of these hashtags can be labeled and then verified by other experts in the field. This approach allows for a less biased and more manageable process while maintaining scientific rigor.
 
 Following the unsupervised clustering process, the cluster's usage of hashtags is analyzed in both the Before and After Mahsa periods, with the most frequently and exclusively used hashtag in each community identified and those associated with specific ideologies labeled. Notably, this labeling also includes hashtags that are negatively oriented towards ideologies but do not belong to specific ideologies. These are categorized as ``negative towards."
-
-\vspace{0.1em}
-
+\\ \\
 \textit{Procedure:}
 \begin{enumerate}
 \item Find the most frequently and exclusively used hashtags in each community to identify potential ideological affiliation hashtags.
@@ -61,7 +56,7 @@ After the labeling process, the labeled hashtags are analyzed in terms of their 
 \subsubsection{Assigning Ideological Affiliation}
 
 The objective in this phase is to deterministically assign an ideological affiliation to each user in the dataset, following unsupervised clustering and hashtag labeling. The methodology employs a filtering algorithm that considers various factors. These include the frequency of specific hashtag usage, the exclusivity of certain hashtags to specific affiliations, the usage of hashtags negatively against certain affiliations, and a predefined threshold count for considering a user's affiliation. The procedure for assigning ideological affiliations is predicated on the assumption that propagandists use hashtags as a tool for promoting their content and that frequent usage of these hashtags without concurrent negative references suggests support for the corresponding ideology. While not all users employ hashtags to articulate their ideology, this approach helps in potentially identifying frequent members who propagate specific ideological hashtags, indicating a higher likelihood of them being affiliated with certain ideologies or propaganda networks.
-
+\\ \\
 \textit{Procedure:}
 \begin{enumerate}
 
@@ -87,7 +82,7 @@ The goal of this analysis is to explore the evolution of the topics of discussio
 
 \paragraph{Pipeline Overview}
 The data processing pipeline is as follows:
-
+\\
 \begin{enumerate}
   \item \textbf{Cleaning:} The tweet text is cleaned by removing mentions, the five most frequently used hashtags (e.g., \#MahsaAmini), Persian punctuation, mentions and URLs.
   \item \textbf{Normalization and Stop Words Removal:} The tweets are normalized and stop words, in both Persian and English, are removed using the StopWordsCleaner from the sparknlp library.
